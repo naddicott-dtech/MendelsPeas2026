@@ -42,7 +42,7 @@ Editor inspected: https://scratch.mit.edu/projects/367288279/editor/
 
 ## User-supplied 2025 Forms
 
-Provenance: text pasted by Neal into the 2026-12-02 chat; source Form URLs and image files were not supplied. No form definitions or responses fetched. Image-based parent arrangements were inferred only where accompanying text specifies them.
+Provenance: text pasted by Neal into the 2026-12-02 chat; source Form URLs were not supplied. No form definitions or responses fetched. Three pedigree screenshots were subsequently supplied in chat and visually reviewed: first cross shows the two starters; second uses a yellow round offspring with a wrinkled green pea; third uses a green round offspring with a wrinkled green pea. They show branching ancestry but do not explicitly label the repeated starter's identity. The clipped next-day debrief text was also supplied; use it as instructional context rather than a complete transcription.
 
 - Part A: self-cross starters to identify true breeding; predict starter cross's shape/color; gather roughly 100 offspring; compare with prediction and explain using the Pigeon game; save one offspring of each color.
 - Part B: choose dominance-dependent shorthand; hypothesize genotypes and predicted proportions for yellow-child × wrinkled-green starter, then green-child × wrinkled-green starter; gather roughly 100 each; assess consistency with hypotheses. Finally design a cross with different proportions and document ancestry/genotypes.
@@ -69,3 +69,13 @@ Read screened PLAN.md, CLAUDE.md, package.json, src/report.ts, and .github/workf
 - NHGRI centimorgan glossary, for subsequent linkage terminology review: https://www.genome.gov/genetics-glossary/Centimorgan-cM
 
 The final engine/model documentation will need a fuller biology-reference check, especially mapping assumptions and limits. No empirical pea chromosome map was verified; the Scratch linkage should be treated as an authored teaching model.
+
+## Pigeonetics direct play-through
+
+Source: https://learn.genetics.utah.edu/content/pigeons/pigeonetics/
+
+Reviewed through computer use on 2026-12-02. Followed the introduction and completed the first breeding puzzle, selecting Z from one parent and W from the other, then hatching the female offspring and observing success. Entered the next puzzle; no later multi-generation or multi-trait puzzles were completed in this review.
+
+Observed interaction: first select the parent pigeons, which brings enlarged allele-choice displays into the foreground; click the actual letters to contribute them to the offspring; the contributions move toward the egg; a Hatch action turns the egg into a pigeon. Parents, contributions, and offspring share a continuous visual scene, and the game leads attention with motion. This supports borrowing spatial continuity and progressive disclosure rather than copying its art or building a conventional permanently labeled pedigree dashboard.
+
+Neal reports that later puzzles can span generations and uses the game's divided/pie-slice representation as a reference. He specifically highlighted letters moving with the pigeons' head bobs as an effective attention cue. Treat later-puzzle mechanics and the pie-slice reference as teacher-supplied context, not independently observed features of this limited play-through.

@@ -12,6 +12,14 @@ Updated 2026-12-02. Planning only; the proposed flow and implementation choices 
 - Original core goal: analyze and interpret simulation data to infer the genes of the original peas. Honors also explores linkage, mapping, and recombination frequency.
 - Neal does not want a literal port of the nested Scratch conditionals. Use the predecessors to recover intended behavior, express it in pseudocode, and design a modern architecture.
 - No current grading rubric for this revised activity has been specified. The old custom-cross prompt's reference to a level 4 is historical, not an adopted scoring rule for this version.
+- Neal rejected student-facing individual IDs such as A/B/C/D: they compete with allele letters and increase cognitive load. Use Cross 1 / Cross 2 / Cross 3 and arrows showing which actual seeds were selected. Internal IDs may still preserve individual identity.
+- Cognitive-load priority: make the familiar biological sequence easy to chunk (seed is planted, grows, flowers, and produces offspring seeds), reserving working memory for inferring the genetic information inside peas. Borrow Pigeonetics' visual continuity and interaction language.
+- Incorporate the former next-day debrief into the lesson flow. Neal supplied three cross diagrams and clipped debrief text in chat on 2026-12-02; the earlier text-only Forms did not include those diagrams.
+
+### Teacher suggestions still under discussion
+
+- Zoom into fertilization in a flower; show a hidden `?` contribution from each parent, potentially using pie-slice representations like Pigeonetics.
+- Use subtle coordinated motion to direct attention, following the way Pigeonetics' allele letters move with the pigeons' head bobs. Exact representation and animation remain proposals, not implementation requirements.
 
 ## Proposed instructional spine
 
@@ -21,7 +29,7 @@ Begin with the familiar Pigeonetics mechanism, but change who controls allele se
 
 Ask for an initial dominance hypothesis before any help that could resolve it. Explain dominance with an unrelated or neutral example: appearance when two different versions occur together. Do not define it as common, stronger, better, or more likely to be inherited. Avoid revealing that yellow or round is dominant through labels or uppercase letters at the outset.
 
-Use parent allele slots or chromosome cards and a simple random-transmission illustration. A Punnett square is not a prerequisite. Let students first express hypotheses in words or neutral symbols; introduce conventional letter notation after they have evidence for the dominance relationship. Preserve their original hypothesis and later revision in the report.
+Use a continuous seed-to-plant-to-offspring scene as the primary interface. Reveal allele-model controls when the reasoning requires them rather than surrounding the garden with permanent panels. A Punnett square is not a prerequisite. A short guided single-trait square and later translation of student notation to conventional letters have been proposed but not agreed. Preserve students' original hypotheses and later revisions.
 
 ## Proposed 60-minute sequence
 
@@ -31,27 +39,45 @@ These are design budgets, not measured completion times. Verify through a timed 
 |---|---:|---|
 | 1. From pigeons to peas | 5 | Brief bridge; predict which appearances will show when versions differ; record initial reasoning, including commonness if chosen. |
 | 2. Investigate the starting seeds | 7 | Cross each starter with itself, sample a small batch then enlarge it, and decide which appears true breeding for both traits. Treat a small uniform sample as evidence, not absolute proof. |
-| 3. Cross the two starters | 10 | Predict color and shape separately, collect about 100 offspring in batches, and explain why color splits while shape does not. Save one offspring of each color with its ancestry. |
-| 4. Test the model | 13 | Cross each saved offspring type with the wrinkled green starter. Predict before each experiment; compare the two results together and revise allele models. Use one substantive synthesis prompt rather than repeated paragraphs. |
-| 5. Design a new cross | 10 | Choose actual saved peas, predict a different expected pattern, run the cross, and explain what the result says about the model. |
-| 6. Explain and export | 7 | Infer starting genotypes with evidence from named crosses; explain one revision and the difference between an expected proportion and a finite sample. Copy/download report. |
-| 7. Same-day debrief | 8 | Compare initial dominance claims with evidence; reconnect to random transmission and sample size. |
+| 3. Cross the two starters | 12 | Predict color and shape separately, collect about 100 offspring in batches, and explain why color splits while shape does not. Save one offspring of each color with its ancestry. Embed the dominance checkpoint. |
+| 4. Test the model | 15 | Cross each saved offspring type with the wrinkled green starter. Predict before each experiment; compare results and revise allele models. Embed notation/transmission support and a comparison of predictions with finite samples. |
+| 5. Design a new cross | 12 | Choose actual saved peas, predict a different expected pattern, run the cross, and explain what the result says about the model. |
+| 6. Explain and export | 9 | Infer starting genotypes with evidence from named crosses; explain one revision and the difference between expected proportion and finite sample. Copy/download report. |
 
 If timing fails, shorten repeated setup/writing first. Protect the student-designed cross and the synthesis. A second full honors investigation should not simply be appended to this 60-minute core.
 
 ## Proposed interface and time savings
 
-- Garden alongside a compact notebook: predictions and results remain together.
+- One active cross is the primary scene. Present one immediate decision at a time; keep the relevant prediction beside its result when comparing them. Notebook/history can expand when needed instead of competing with the garden throughout.
 - Brief grow/flower/pollinate/harvest sequence to retain the biological context; then batch sampling (for example 10 and 100) instead of a click for each pea.
 - Random inheritance with genuine sampling variation. Do not force exactly 50:50 or 3:1; do not mark a plausible sample wrong because it misses an exact ratio.
 - Automatic counts, percentages, sample size, and saved experiment history. Show both separate trait totals and joint phenotype categories where relevant.
 - Saved peas are persistent individual records, with inherited genotype and parentage. Identical appearances do not imply identical hidden genotypes, especially after custom crosses.
-- Automatic family tree with human-readable labels such as “yellow offspring from Cross 1.” Do not require students to reconstruct provenance on paper.
+- Automatic family tree organized by numbered crosses, with arrows from selected offspring to their new parent positions. Use a small seed thumbnail and wording such as “from Cross 1” only as needed. Never add A/B/C/D individual labels. Do not require students to reconstruct provenance on paper.
 - Question-mark help for allele, two copies, inheritance, dominant/recessive, true breeding, and expected proportions. Help should be available without a forced tutorial or disclosure of mystery pea genotypes.
 - Keyboard/touch alternatives to dragging; text/shape labels as well as color; reduced motion; Chromebook layout.
 - Preserve first predictions, later revisions, selected parents, outcomes, and substantive explanations. Avoid a prose requirement for every harvest batch.
 - Autosave in this browser, visible resume/start-new choice on shared devices, plain-text copy/download report. Export should remain available even if some work is incomplete, with missing sections labeled honestly.
 - Clear completion state and clearly optional further exploration, following the osmosis lesson about students unnecessarily repeating trials after meeting the goal.
+
+### Proposed visual sequence after Pigeonetics review
+
+1. Select the parent seeds. In Cross 2/3, show the relevant saved seeds from Cross 1 above the new pots; selecting one traces its origin and moves it to the pot. The original wrinkled-green starter is selected from the starting stock, with its source made clear. The selected offspring retains its own hidden genotype internally.
+2. Plant and grow. The same seed becomes a plant in place; show seed → sprout → flowering plant as a brief continuous transition. Reserve space so growth does not move controls unexpectedly.
+3. Zoom into a flower. Show pollen from one plant meeting an egg in the other's flower. Both parents contribute genetic information; this is not a mixing of the parents' visible colors or shapes.
+4. Optional representation under discussion: each parental contribution is a small divided token with one slice for shape and one for color, both marked `?`. Bring two contributions together while preserving the fact that the new seed receives one allele per gene from each parent. The complete parental allele sets remain with the plants; moving tokens represent transmitted copies, not depleted genes. Do not expose hidden genotype through token colors, proportions, or different animations.
+5. Follow the fertilized ovule into an offspring seed, then pull back to the pod and a small harvest. Make the generational transition explicit: the pea being harvested is the offspring and may itself be planted later.
+6. After the first detailed walkthrough, allow batch harvests and a replay option. Independently sample inheritance for each offspring seed; the illustrated fertilization is one example, not a single allele choice applied to an entire pod or batch.
+7. Use short, purposeful flower/token movement to cue the current action. Avoid continuous bouncing across multiple objects. Honor reduced motion and retain static source arrows/captions so understanding does not depend on catching motion.
+
+This replaces the letter-labeled pedigree mockup as a design direction. The earlier conversation visualization is an obsolete exploratory sketch, not an approved interface.
+
+### Embedded debrief guardrails
+
+- After self-crossing, distinguish evidence of matching allele copies (homozygous) from evidence that an appearance is recessive. True breeding alone does not settle uppercase versus lowercase.
+- Preserve alternative dominance hypotheses and internally consistent notation until students use crosses to revise them. Keep observed outcomes separate from predictions calculated from the student's proposed model.
+- Reveal the shared two-locus genotype of wrinkled-green peas only after the recessive relationships are established. Identical genotype at these loci does not mean identical individual or entire genome.
+- Do not turn the clipped debrief into an unreviewed transcript. Repair incomplete text and qualify ratio claims, especially linkage, during content authoring.
 
 ## Proposed report
 
