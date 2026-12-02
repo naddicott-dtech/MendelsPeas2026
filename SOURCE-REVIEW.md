@@ -39,6 +39,7 @@ Editor inspected: https://scratch.mit.edu/projects/367288279/editor/
 - Conventional description: RRYYPP × rryypp; hybrid RrYyPp with linked phase RP/rp, using P/p here as explanatory notation. This differs from the core simulation's heterozygous starting pea color.
 - Page recommends making a hybrid and testcrossing to the wrinkled green white-flowered starter to calculate RF.
 - Page describes 0% and 50% endpoints. A rewrite should refine “functionally the same gene” at 0% into distinct loci co-inherited in the model, and avoid equating RF with unrestricted physical distance.
+- Teacher clarification, 2026-12-02: flower color was selected because suitable flower sprites already existed. The modeled shape/flower linkage was not intended as a claim to reproduce Mendel's empirical chromosome map. Neal has proposed tall/short as a replacement trait now that new assets can be created. Keep this proposed new design separate from observations of the original.
 
 ## User-supplied 2025 Forms
 
