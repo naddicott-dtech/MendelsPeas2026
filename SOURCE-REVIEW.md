@@ -79,3 +79,15 @@ Reviewed through computer use on 2026-12-02. Followed the introduction and compl
 Observed interaction: first select the parent pigeons, which brings enlarged allele-choice displays into the foreground; click the actual letters to contribute them to the offspring; the contributions move toward the egg; a Hatch action turns the egg into a pigeon. Parents, contributions, and offspring share a continuous visual scene, and the game leads attention with motion. This supports borrowing spatial continuity and progressive disclosure rather than copying its art or building a conventional permanently labeled pedigree dashboard.
 
 Neal reports that later puzzles can span generations and uses the game's divided/pie-slice representation as a reference. He specifically highlighted letters moving with the pigeons' head bobs as an effective attention cue. Treat later-puzzle mechanics and the pie-slice reference as teacher-supplied context, not independently observed features of this limited play-through.
+
+## Historical honors assignment supplied in chat
+
+Neal supplied the instructions on 2026-12-02. They combine exploration in the advanced Scratch simulation, Khan reading and practice, then an advanced task setting RF to a value other than 10, 0, or 50 and verifying it through collected offspring data and a shown calculation. Screenshot/photo evidence was submitted in a Google Doc. References to Flex next week are historical wording, not a current schedule.
+
+Exact supplied links:
+- Reading: https://www.khanacademy.org/science/biology/classical-genetics/chromosomal-basis-of-genetics/a/linkage-mapping
+- Practice: https://www.khanacademy.org/science/biology/classical-genetics/chromosomal-basis-of-genetics/e/recombination-frequency-and-gene-mapping
+
+Both links were opened with web retrieval, but neither yielded readable page content. No individual practice items or current score interface were inspected. The proposal is based on Neal's supplied assignment and the independently inspected Scratch behavior, not a claimed review of Khan's current exercise set.
+
+Teacher report: integrating honors into OsmosisCaseStudy was appealing, but its math-practice page was not very effective. The cause was not established. Embedding RF calculations directly alongside student-generated data is an assistant proposal, not a validated remedy.
