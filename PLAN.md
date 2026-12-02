@@ -1,0 +1,102 @@
+# Mendel's Peas 2026 — initial proposal
+
+Updated 2026-12-02. Planning only; the proposed flow and implementation choices below are not yet teacher-approved specifications.
+
+## Teacher decisions and context
+
+- Build toward a modern, self-contained web-native replacement for the Scratch activity plus Google Forms. Several stages and a final report students can copy/paste into a document are desirable. OsmosisCaseStudy is an acceptable deployment/hosting reference.
+- Target **60 minutes**, including the learning/debrief currently spread over about 1.5–2 days.
+- Students have **not learned Punnett squares**. They play Pigeonetics the previous day: select the allele passed on with a click, sometimes planning across several generations to obtain a target cross. Alleles are mentioned, but understanding should be retaught or supported through question-mark help buttons and a mini-glossary.
+- Neal's bridge: peas work like Pigeonetics, but students choose parents instead of manually choosing which allele enters an egg. Transmission is random, giving a somewhat more realistic inheritance simulation.
+- Preserve the productive misconception that green grocery-store peas are common, so green must be dominant. Initial guesses are often wrong; Neal values the resulting investigation.
+- Original core goal: analyze and interpret simulation data to infer the genes of the original peas. Honors also explores linkage, mapping, and recombination frequency.
+- Neal does not want a literal port of the nested Scratch conditionals. Use the predecessors to recover intended behavior, express it in pseudocode, and design a modern architecture.
+- No current grading rubric for this revised activity has been specified. The old custom-cross prompt's reference to a level 4 is historical, not an adopted scoring rule for this version.
+
+## Proposed instructional spine
+
+**Choose parents → predict → sample random offspring → compare with the prediction → revise a model → test it with another cross.**
+
+Begin with the familiar Pigeonetics mechanism, but change who controls allele selection. A brief animation can show each parent contributing one of its two copies without exposing the pea parents' actual alleles. Students control the experiment, not the outcome of each transmission.
+
+Ask for an initial dominance hypothesis before any help that could resolve it. Explain dominance with an unrelated or neutral example: appearance when two different versions occur together. Do not define it as common, stronger, better, or more likely to be inherited. Avoid revealing that yellow or round is dominant through labels or uppercase letters at the outset.
+
+Use parent allele slots or chromosome cards and a simple random-transmission illustration. A Punnett square is not a prerequisite. Let students first express hypotheses in words or neutral symbols; introduce conventional letter notation after they have evidence for the dominance relationship. Preserve their original hypothesis and later revision in the report.
+
+## Proposed 60-minute sequence
+
+These are design budgets, not measured completion times. Verify through a timed play-through and classroom pilot.
+
+| Stage | Minutes | Thinking and evidence |
+|---|---:|---|
+| 1. From pigeons to peas | 5 | Brief bridge; predict which appearances will show when versions differ; record initial reasoning, including commonness if chosen. |
+| 2. Investigate the starting seeds | 7 | Cross each starter with itself, sample a small batch then enlarge it, and decide which appears true breeding for both traits. Treat a small uniform sample as evidence, not absolute proof. |
+| 3. Cross the two starters | 10 | Predict color and shape separately, collect about 100 offspring in batches, and explain why color splits while shape does not. Save one offspring of each color with its ancestry. |
+| 4. Test the model | 13 | Cross each saved offspring type with the wrinkled green starter. Predict before each experiment; compare the two results together and revise allele models. Use one substantive synthesis prompt rather than repeated paragraphs. |
+| 5. Design a new cross | 10 | Choose actual saved peas, predict a different expected pattern, run the cross, and explain what the result says about the model. |
+| 6. Explain and export | 7 | Infer starting genotypes with evidence from named crosses; explain one revision and the difference between an expected proportion and a finite sample. Copy/download report. |
+| 7. Same-day debrief | 8 | Compare initial dominance claims with evidence; reconnect to random transmission and sample size. |
+
+If timing fails, shorten repeated setup/writing first. Protect the student-designed cross and the synthesis. A second full honors investigation should not simply be appended to this 60-minute core.
+
+## Proposed interface and time savings
+
+- Garden alongside a compact notebook: predictions and results remain together.
+- Brief grow/flower/pollinate/harvest sequence to retain the biological context; then batch sampling (for example 10 and 100) instead of a click for each pea.
+- Random inheritance with genuine sampling variation. Do not force exactly 50:50 or 3:1; do not mark a plausible sample wrong because it misses an exact ratio.
+- Automatic counts, percentages, sample size, and saved experiment history. Show both separate trait totals and joint phenotype categories where relevant.
+- Saved peas are persistent individual records, with inherited genotype and parentage. Identical appearances do not imply identical hidden genotypes, especially after custom crosses.
+- Automatic family tree with human-readable labels such as “yellow offspring from Cross 1.” Do not require students to reconstruct provenance on paper.
+- Question-mark help for allele, two copies, inheritance, dominant/recessive, true breeding, and expected proportions. Help should be available without a forced tutorial or disclosure of mystery pea genotypes.
+- Keyboard/touch alternatives to dragging; text/shape labels as well as color; reduced motion; Chromebook layout.
+- Preserve first predictions, later revisions, selected parents, outcomes, and substantive explanations. Avoid a prose requirement for every harvest batch.
+- Autosave in this browser, visible resume/start-new choice on shared devices, plain-text copy/download report. Export should remain available even if some work is incomplete, with missing sections labeled honestly.
+- Clear completion state and clearly optional further exploration, following the osmosis lesson about students unnecessarily repeating trials after meeting the goal.
+
+## Proposed report
+
+Concise, readable evidence: initial hypothesis; each cross's parent identities/ancestry, prediction, sample size and observed counts; initial and revised allele models; the custom-cross rationale and result; final claim about the starting peas supported by specific data.
+
+Generated tables document the experiment; student explanations document reasoning. The browser report supports review of activity and understanding but is editable and does not certify authorship. Do not invent an anti-cheating guarantee or a new mastery rubric.
+
+## Honors direction
+
+Use a shared inheritance engine with a separate linkage investigation/path. The inspected honors predecessor has a different starting setup: both starters are true breeding across three traits, and shape is linked to flower color while pea color is independently inherited.
+
+Possible investigation: make a hybrid → testcross it to the triple-recessive starter → compare paired-trait counts → identify parental/recombinant classes → calculate RF = recombinant offspring / total offspring × 100 → explain a simple two-locus map. Larger batches should be available for low RF. Hide the answer-setting RF control until an estimate is committed; later allow 0%, an intermediate value, and 50% comparisons.
+
+Keep distinction between two loci inherited together and “the same gene”; RF 0 does not make two genes one gene. At the other endpoint, 50% does not establish that loci are on different chromosomes. Model phase explicitly. A full three-point mapping investigation would require additional design; it is not established by the third independently assorting trait in this predecessor.
+
+Whether honors substitutes this investigation for some core stages, receives a shorter core, or uses another session remains open. Do not promise both full investigations in one 60-minute period.
+
+## Technical direction, proposed
+
+Reuse OsmosisCaseStudy's architecture patterns: Vite, TypeScript, Preact, staged UI, local persistence, pure simulation engine, and plain-text report. This is a project-local proposal, not a recommendation to upgrade the reference project's dependencies.
+
+The engine should generate gametes and offspring rather than hard-code outcomes for each prescribed cross. Store two alleles per locus and, for linkage, chromosome phase. Keep scientific expectation calculations separate from the student's hypothesis and random observed sample.
+
+Conceptual model, not implementation:
+
+```text
+makeGamete(parent, inheritanceRules, randomSource)
+  choose one allele per independently assorting locus
+  for linked loci, choose a chromosome and apply the modeled recombination rule
+  return one copy of each locus
+
+cross(parentA, parentB)
+  gameteA = makeGamete(parentA)
+  gameteB = makeGamete(parentB)
+  offspring = combine(gameteA, gameteB)
+  derive appearance from offspring genotype and dominance rules
+  retain offspring identity and both parent identities
+```
+
+Represent inheritance rules and dominance rules separately from interface labels, instructional stages, student hypotheses, and report formatting. The Scratch conditionals are evidence for behavior, not code to translate line by line.
+
+Use a reproducible random seed internally for debugging, without turning a run ID into a claim of submission authenticity. Test inheritance invariants, known crosses, linked phase, RF endpoints, individual saved-seed persistence, ancestry, and report fidelity; check finite sampling statistically without flaky exact-count assertions.
+
+Deploy eventually as a separate GitHub Pages project. No backend is needed for the proposed core. Keep responses local until the student copies/downloads and submits them. GitHub's ordinary hosting logs are separate from app response collection.
+
+## Next build decision
+
+Agree on the core flow and honors scope, then build one complete vertical slice: starting seeds → predictions → one cross → saved results → report. Validate the random inheritance model and the discovery experience before expanding to all stages or polishing art.

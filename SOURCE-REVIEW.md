@@ -1,0 +1,71 @@
+# Source review — 2026-12-02
+
+Scope: public Scratch UI and selected code blocks via computer use; screened local teacher context and OsmosisCaseStudy source. Neither Scratch project was edited or saved. No Google Form response retrieval. This was a focused review, not a complete code audit or timed classroom trial.
+
+## Core Scratch simulation
+
+Source: https://scratch.mit.edu/projects/43261172/
+Editor inspected: https://scratch.mit.edu/projects/43261172/editor/
+
+- Played the starting cross through planting, growth, flowering, pods, and a small harvest. Observed five round offspring: two yellow, three green. This tiny sample illustrates the interaction, not statistical validation.
+- Instructions describe two pots, repeated harvest clicks, four saved-seed positions, and a reset of counts/extra offspring. Attempted saving via automated dragging was not conclusively successful; do not claim the saved-seed path was fully tested.
+- Inspected `RRYy`, `rryy2`, `Seed`, and selected `Plant 2` blocks.
+- Yellow round starter initializes shape to `11` and color to `12`; green wrinkled starter initializes both to `22`. Seed phenotype code treats `11` or `12` as dominant appearance and `22` as recessive. Conventional translation: **RRYy × rryy**.
+- Offspring shape and color are sampled separately with random choices for relevant genotype combinations. Actual genotype states exist beyond phenotype.
+- Stage displays separate Round/Wrinkled and Yellow/Green totals.
+
+### Derived expectations, not observed large-sample results
+
+| Cross | Expected shape | Expected color |
+|---|---|---|
+| RRYy self-cross | All round | 3 yellow : 1 green |
+| rryy self-cross | All wrinkled | All green |
+| RRYy × rryy | All round | 1 yellow : 1 green |
+| Yellow child RrYy × rryy | 1 round : 1 wrinkled | 1 yellow : 1 green |
+| Green child Rryy × rryy | 1 round : 1 wrinkled | All green |
+| Example custom cross: RrYy × RrYy | 3 round : 1 wrinkled | 3 yellow : 1 green |
+
+The yellow-child testcross yields four joint phenotypes with expected equal frequencies under the model. The example custom cross has expected joint proportions 9:3:3:1. These are teacher-facing notes; exposing them at the start would defeat the intended investigation.
+
+## Honors Scratch simulation
+
+Source: https://scratch.mit.edu/projects/367288279/
+Editor inspected: https://scratch.mit.edu/projects/367288279/editor/
+
+- Started the project and used `show links`; inspected starter and Seed code. Did not complete a large-sample testcross.
+- Visible RF setting was 10. Additional displays included Purple/White, PurpleRound/PurpleWrinkled/WhiteRound/WhiteWrinkled, and RoundYellow/RoundGreen/WrinkledYellow/WrinkledGreen.
+- Despite the starter sprite name `RRyy`, its initialization sets shape, pea color, and flower color all to `11`, with link map `1111`. Other starter sets all three to `22`, with link map `2222`. Use initialization rather than sprite name as evidence.
+- Seed code samples pea color separately. It constructs parental gametes from linked maps, chooses intact or recombined pairs according to RF, then derives shape from positions 1/3 and flower color from positions 2/4 of the offspring map. Thus the linked pair is **shape + flower color**.
+- Conventional description: RRYYPP × rryypp; hybrid RrYyPp with linked phase RP/rp, using P/p here as explanatory notation. This differs from the core simulation's heterozygous starting pea color.
+- Page recommends making a hybrid and testcrossing to the wrinkled green white-flowered starter to calculate RF.
+- Page describes 0% and 50% endpoints. A rewrite should refine “functionally the same gene” at 0% into distinct loci co-inherited in the model, and avoid equating RF with unrestricted physical distance.
+
+## User-supplied 2025 Forms
+
+Provenance: text pasted by Neal into the 2026-12-02 chat; source Form URLs and image files were not supplied. No form definitions or responses fetched. Image-based parent arrangements were inferred only where accompanying text specifies them.
+
+- Part A: self-cross starters to identify true breeding; predict starter cross's shape/color; gather roughly 100 offspring; compare with prediction and explain using the Pigeon game; save one offspring of each color.
+- Part B: choose dominance-dependent shorthand; hypothesize genotypes and predicted proportions for yellow-child × wrinkled-green starter, then green-child × wrinkled-green starter; gather roughly 100 each; assess consistency with hypotheses. Finally design a cross with different proportions and document ancestry/genotypes.
+- Part C: repeats/develops the custom-cross task, explanation of parental letters against offspring proportions, and final data-table/family-tree submission.
+- Original wording has inconsistencies/typos and different paper/digital directions. Preserve the reasoning rather than reproduce the Forms' procedural duplication.
+
+## OsmosisCaseStudy reference
+
+Local source: `../../../OsmosisCaseStudy/` relative to this folder.
+Live source: https://naddicott-dtech.github.io/OsmosisCaseStudy/
+Repository documented by its agent guide: https://github.com/naddicott-dtech/OsmosisCaseStudy
+
+Read screened PLAN.md, CLAUDE.md, package.json, src/report.ts, and .github/workflows/pages.yml. Local branch was `ship-now`; do not assume every local detail is deployed. The live report interface confirmed staged navigation and copy/download/print options. Existing browser-saved answers were encountered incidentally, not analyzed, copied into project notes, or used as evidence for the proposal; no saved work was reset.
+
+- Vite + TypeScript + Preact; pure engine separated from UI; answers persist locally.
+- Report code retains first hypotheses/checks, attempts, experiment choices/outcomes, final models, and explanations.
+- Existing workflow builds/tests on main pushes and deploys dist to GitHub Pages through Actions.
+- Teacher-reported osmosis lessons: repeated writing after every treatment round became frustrating; students continued optional trials after succeeding when the next step was unclear. Preserve meaningful reasoning while making the finish line explicit.
+- Accessibility requirements include keyboard operation, reduced motion, labeled visualizations, and Chromebook performance.
+
+## External references checked
+
+- GitHub Pages static hosting and project URL conventions: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+- NHGRI centimorgan glossary, for subsequent linkage terminology review: https://www.genome.gov/genetics-glossary/Centimorgan-cM
+
+The final engine/model documentation will need a fuller biology-reference check, especially mapping assumptions and limits. No empirical pea chromosome map was verified; the Scratch linkage should be treated as an authored teaching model.
