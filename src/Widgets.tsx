@@ -4,13 +4,17 @@ import { aggregateCounts, phenotype, type Seed } from "./genetics";
 import { Garden, Pea } from "./Garden";
 import { Lineage, CrossOrigin } from "./Lineage";
 import {
+  AlleleModel,
+  ModelNextAction,
+  HypothesisInAction,
+} from "./AlleleModel";
+import {
   modelPercent,
   upgradePrediction,
-  compactAlleles,
-  alleleIssue,
   type AlleleIssue,
   type AlleleField,
   modelReady,
+  modelConsistent,
   ordinaryPredictionReady,
   type Experiment,
   type Prediction,
@@ -326,130 +330,6 @@ const colorOptions: [string, string][] = [
   ["0% yellow", "All green"],
   ["blended color", "An in-between color"],
 ];
-function GeneChoice({
-  name,
-  value,
-  onChange,
-  letter,
-  disabled,
-  onInvalid,
-}: {
-  name: string;
-  value: string;
-  onChange: (v: string) => void;
-  letter: string;
-  disabled: boolean;
-  onInvalid: (value: string, issue: AlleleIssue) => void;
-}) {
-  const [touched, setTouched] = useState(false);
-  const issue = alleleIssue(value, letter),
-    show = touched && !disabled && !!issue;
-  const trait = name.includes("shape") ? "shape" : "color",
-    clean = compactAlleles(value);
-  return (
-    <div class="gene-entry">
-      <label class="field" for={name}>
-        <span>{trait === "shape" ? "Shape alleles" : "Color alleles"}</span>
-        <input
-          id={name}
-          data-testid={name}
-          value={value}
-          disabled={disabled}
-          type="text"
-          autoComplete="off"
-          autoCapitalize="off"
-          spellcheck={false}
-          maxLength={16}
-          placeholder="Type your hypothesis"
-          aria-invalid={show ? "true" : undefined}
-          aria-describedby={show ? name + "-feedback" : undefined}
-          onInput={(ev) => onChange(ev.currentTarget.value)}
-          onBlur={(ev) => {
-            setTouched(true);
-            const problem = alleleIssue(ev.currentTarget.value, letter);
-            if (problem) onInvalid(ev.currentTarget.value, problem);
-          }}
-        />
-      </label>
-      {show && (
-        <div
-          class="allele-feedback"
-          id={name + "-feedback"}
-          data-testid={name + "-feedback"}
-          role="status"
-        >
-          {issue !== "notation" && (
-            <svg
-              class="allele-copy-pie"
-              width="90"
-              height="90"
-              viewBox="0 0 90 90"
-              role="img"
-              aria-label={
-                "Your proposed " +
-                trait +
-                " alleles: " +
-                (clean[0] ?? "missing") +
-                " and " +
-                (clean[1] ?? "missing second copy")
-              }
-            >
-              <circle
-                cx="45"
-                cy="45"
-                r="36"
-                fill="#e7ecd9"
-                stroke="#648150"
-                stroke-width="2"
-              />
-              <path d="M45 9A36 36 0 0 1 45 81Z" fill="#faf7e9" />
-              <path d="M45 9V81" stroke="#648150" stroke-width="2" />
-              <text x="27" y="54">
-                {clean[0] ?? "?"}
-              </text>
-              <text x="63" y="54">
-                {clean[1] ?? "?"}
-              </text>
-            </svg>
-          )}
-          <div>
-            {issue === "one-copy" ? (
-              <>
-                <strong>One letter shows only one copy.</strong>
-                <p>
-                  A plant has two copies of this gene, one from each parent.
-                  Think of the two contributions in Pigeonetics. Add the second
-                  allele; it can be the same version or a different one.
-                </p>
-              </>
-            ) : issue === "copy-count" ? (
-              <>
-                <strong>Count the copies for just this trait.</strong>
-                <p>
-                  This model gives a plant two copies of the {trait} gene: one
-                  from each parent. Use the other field for the other trait.
-                </p>
-              </>
-            ) : (
-              <>
-                <strong>Keep your gene letters consistent.</strong>
-                <p>
-                  You chose {letter}/{letter.toLowerCase()} for {trait}. Use
-                  those letters here, keeping the case you intend. Letters from
-                  a different gene belong in its own field.
-                </p>
-              </>
-            )}
-            <small>
-              This checks how your model is written—not which alleles the pea
-              really carries.
-            </small>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 export function PredictionEditor({
   experiment: e,
   onChange,
@@ -521,59 +401,20 @@ export function PredictionEditor({
               ]}
             />
           </div>
-          {p.shapeDominant &&
-            p.colorDominant &&
-            e.parents.map((parent, i) => (
-              <fieldset disabled={locked}>
-                <legend>
-                  {i ? "Other parent" : "Selected offspring"} ·{" "}
-                  {phenotype(parent).shape} {phenotype(parent).color}
-                </legend>
-                <div class="two-fields">
-                  <GeneChoice
-                    name={`${e.id}-${i ? "right" : "left"}-shape`}
-                    value={i ? p.rightShape : p.leftShape}
-                    onChange={(v) => set(i ? "rightShape" : "leftShape", v)}
-                    letter={a}
-                    onInvalid={(value, issue) =>
-                      record(i ? "rightShape" : "leftShape", value, issue)
-                    }
-                    disabled={locked}
-                  />
-                  <GeneChoice
-                    name={`${e.id}-${i ? "right" : "left"}-color`}
-                    value={i ? p.rightColor : p.leftColor}
-                    onChange={(v) => set(i ? "rightColor" : "leftColor", v)}
-                    letter={b}
-                    onInvalid={(value, issue) =>
-                      record(i ? "rightColor" : "leftColor", value, issue)
-                    }
-                    disabled={locked}
-                  />
-                </div>
-              </fieldset>
-            ))}
-          {modelReady(p) && (
-            <div class="model-prediction" data-testid="model-prediction">
-              <strong>Your model predicts</strong>
-              <span>
-                {modelPercent(
-                  p.leftShape,
-                  p.rightShape,
-                  p.shapeDominant,
-                  "round",
-                )}
-                % round ·{" "}
-                {modelPercent(
-                  p.leftColor,
-                  p.rightColor,
-                  p.colorDominant,
-                  "yellow",
-                )}
-                % yellow
-              </span>
-              <Punnett prediction={p} />
-            </div>
+          {p.shapeDominant && p.colorDominant && (
+            <AlleleModel
+              experiment={e}
+              prediction={p}
+              onSet={set}
+              onInvalid={record}
+              locked={locked}
+            />
+          )}
+          {modelConsistent({ ...e, prediction: p }) && !locked && (
+            <p class="model-ready-note">
+              Your model is ready to test. Plant to see your predicted letters
+              in action.
+            </p>
           )}
         </>
       ) : (
@@ -612,70 +453,6 @@ export function PredictionEditor({
     </details>
   ) : (
     content
-  );
-}
-function Punnett({ prediction: p }: { prediction: Prediction }) {
-  const [open, setOpen] = useState(false),
-    [trait, setTrait] = useState<"shape" | "color">("shape");
-  const chars = (v: string) => compactAlleles(v).split("");
-  const left = chars(trait === "shape" ? p.leftShape : p.leftColor),
-    right = chars(trait === "shape" ? p.rightShape : p.rightColor);
-  return (
-    <>
-      <button class="text-button" onClick={() => setOpen(true)}>
-        See how my prediction works
-      </button>
-      {open && (
-        <Modal title="One copy from each parent" close={() => setOpen(false)}>
-          <p>
-            This square organizes the possible contributions in{" "}
-            <strong>your hypothesis</strong>. It does not reveal the plants’
-            actual genes.
-          </p>
-          <div class="segmented">
-            <button
-              aria-pressed={trait === "shape"}
-              onClick={() => setTrait("shape")}
-            >
-              Shape
-            </button>
-            <button
-              aria-pressed={trait === "color"}
-              onClick={() => setTrait("color")}
-            >
-              Color
-            </button>
-          </div>
-          <table class="punnett">
-            <caption>
-              Outside: possible contributions. Inside: possible offspring pairs.
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Parent contributions</th>
-                {right.map((c) => (
-                  <th scope="col">{c}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {left.map((c) => (
-                <tr>
-                  <th scope="row">{c}</th>
-                  {right.map((d) => (
-                    <td>{[c, d].sort().join("")}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>
-            Each box is an equally likely pairing here, not one guaranteed pea.
-            This arrangement is called a <strong>Punnett square</strong>.
-          </p>
-        </Modal>
-      )}
-    </>
   );
 }
 export function Results({ experiment: e }: { experiment: Experiment }) {
@@ -868,7 +645,18 @@ export function ExperimentPanel({
       {(e.id === "cross-2" || e.id === "cross-3") && (
         <CrossOrigin experiment={e} session={s} onSeen={onLineageSeen} />
       )}
-      <Garden experiment={e} onSeeCounts={seeCounts} />
+      <div
+        class={
+          (e.id === "cross-2" || e.id === "cross-3") && e.phase !== "choose"
+            ? "garden-and-prediction"
+            : "garden-stage"
+        }
+      >
+        <Garden experiment={e} onSeeCounts={seeCounts} />
+        {(e.id === "cross-2" || e.id === "cross-3") && e.phase !== "choose" && (
+          <HypothesisInAction experiment={e} />
+        )}
+      </div>
       {e.id !== "cross-2" && e.id !== "cross-3" && (
         <div class="parentage-action">
           <Lineage experiment={e} session={s} />
@@ -898,13 +686,15 @@ export function ExperimentPanel({
                 ? "Plant this seed"
                 : "Plant these seeds"}
             </button>
-            {!ready && (
-              <span class="gate-hint">
-                {e.id === "cross-2" || e.id === "cross-3"
-                  ? "Choose the dominant versions, then type your allele hypotheses for both parents."
-                  : "Make both predictions first. An uncertain prediction is welcome."}
-              </span>
-            )}
+            {!ready &&
+              (e.id === "cross-2" || e.id === "cross-3" ? (
+                <ModelNextAction experiment={e} />
+              ) : (
+                <span class="gate-hint">
+                  Make both predictions first. An uncertain prediction is
+                  welcome.
+                </span>
+              ))}
             {honors && !e.prediction.reason.trim() && (
               <span class="gate-hint">
                 Record a prediction before you plant.

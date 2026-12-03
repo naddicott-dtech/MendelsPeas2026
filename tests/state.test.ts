@@ -7,6 +7,10 @@ import {
   getExperiment,
   modelPercent,
   modelReady,
+  modelFieldProblem,
+  modelConsistent,
+  modelNextStep,
+  ordinaryPredictionReady,
   alleleCount,
   alleleIssue,
   upgradePrediction,
@@ -80,6 +84,79 @@ describe("lesson integrity", () => {
     expect(modelReady({ ...p, leftShape: "RY" })).toBe(false);
     expect(modelReady({ ...p, shapeDominant: "wrinkled" })).toBe(false);
     expect(alleleIssue("Ww", "R")).toBe("notation");
+  });
+  it("flags R on a wrinkled parent immediately under a round-dominant key", () => {
+    const e = makeExperiment("cross-2", "Cross 2", coreSeeds());
+    e.prediction = {
+      ...emptyPrediction(),
+      shapeDominant: "round",
+      colorDominant: "green",
+      leftShape: "R",
+      leftColor: "G",
+      rightShape: "R",
+      rightColor: "G",
+    };
+    expect(modelFieldProblem(e, "leftShape")?.kind).toBe("one-copy");
+    expect(modelFieldProblem(e, "rightShape")?.kind).toBe("key-conflict");
+    expect(modelFieldProblem(e, "rightShape")?.message).toContain(
+      "R round; this parent is wrinkled",
+    );
+    expect(modelFieldProblem(e, "leftColor")?.kind).toBe("key-conflict");
+    expect(modelFieldProblem(e, "rightColor")?.kind).toBe("one-copy");
+    expect(ordinaryPredictionReady(e)).toBe(false);
+  });
+  it("keeps internally consistent but scientifically wrong dominance hypotheses testable", () => {
+    const e = makeExperiment("cross-2", "Cross 2", coreSeeds());
+    e.prediction = {
+      ...emptyPrediction(),
+      shapeDominant: "wrinkled",
+      colorDominant: "green",
+      leftShape: "ww",
+      leftColor: "gg",
+      rightShape: "WW",
+      rightColor: "GG",
+    };
+    expect(modelConsistent(e)).toBe(true);
+    expect(ordinaryPredictionReady(e)).toBe(true);
+    expect(modelPercent("ww", "WW", "wrinkled", "round")).toBe(0);
+  });
+  it("uses visible phenotype, not hidden genotype, to check consistency", () => {
+    let s = session();
+    s = harvest(s, getExperiment(s, "cross-1"), 100);
+    const e = getExperiment(s, "cross-2");
+    e.prediction = {
+      ...emptyPrediction(),
+      shapeDominant: "round",
+      colorDominant: "yellow",
+      leftShape: "RR",
+      leftColor: "YY",
+      rightShape: "rr",
+      rightColor: "yy",
+    };
+    // Both homozygous claims for this hybrid are biologically wrong, but fit its appearance.
+    expect(modelConsistent(e)).toBe(true);
+    expect(ordinaryPredictionReady(e)).toBe(true);
+    e.prediction.leftShape = "rr";
+    expect(modelFieldProblem(e, "leftShape")?.kind).toBe("key-conflict");
+  });
+  it("does not infer a missing second recessive copy; gives a specific focus target", () => {
+    const e = makeExperiment("cross-2", "Cross 2", coreSeeds());
+    e.prediction = {
+      ...emptyPrediction(),
+      shapeDominant: "round",
+      colorDominant: "yellow",
+      leftShape: "r",
+      leftColor: "Yy",
+      rightShape: "rr",
+      rightColor: "yy",
+    };
+    expect(modelFieldProblem(e, "leftShape")?.kind).toBe("one-copy");
+    expect(modelNextStep(e)?.target).toBe("cross-2-left-shape");
+    expect(modelNextStep(e)?.message).toContain("Add a second shape allele");
+    e.prediction.leftShape = "RR";
+    e.prediction.rightShape = "Rr";
+    expect(modelNextStep(e)?.target).toBe("cross-2-right-shape");
+    expect(modelNextStep(e)?.message).toContain("other parent");
   });
   it("migrates old dropdown records without interpreting newly typed digits as alleles", () => {
     const legacy = {

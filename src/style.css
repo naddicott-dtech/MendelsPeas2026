@@ -1827,3 +1827,354 @@ dialog::backdrop {
     height: 75px;
   }
 }
+/* One shared model guide replaces repeated corrective cards. */
+.model-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 22px;
+}
+.model-parent-fields fieldset {
+  margin-top: 0;
+}
+.model-parent-fields legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.model-parent-fields legend svg {
+  flex-shrink: 0;
+}
+.model-parent-fields .two-fields {
+  gap: 14px;
+}
+.model-guide {
+  position: sticky;
+  top: 20px;
+  padding: 17px;
+  background: #f3f1e5;
+  border: 1px solid #dddcc7;
+  border-radius: 11px;
+}
+.model-guide .segmented {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.model-guide .segmented button {
+  flex: 1;
+  padding: 7px;
+  font-size: 14px;
+}
+.your-key {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.field-nudge {
+  font-size: 13px;
+  color: #78551c;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding-left: 8px;
+  border-left: 2px solid #b29651;
+}
+.shared-model-hint {
+  display: flex;
+  gap: 9px;
+  align-items: start;
+  border-top: 1px solid #d7d0b6;
+  padding-top: 13px;
+  margin-top: 13px;
+  font-size: 13px;
+}
+.shared-model-hint strong {
+  display: block;
+}
+.shared-model-hint p {
+  margin: 7px 0 0;
+}
+.shared-model-hint .allele-copy-pie {
+  width: 48px;
+  height: 48px;
+}
+.setup-note,
+.square-source {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #62705b;
+  margin-bottom: 9px;
+}
+.contribution-square .setup-square {
+  table-layout: fixed;
+  margin: 7px 0;
+  width: 100%;
+}
+.setup-square th,
+.setup-square td {
+  border: 1px solid #bdc8ad;
+  padding: 8px;
+  height: 48px;
+  text-align: center;
+  text-transform: none;
+}
+.setup-square th {
+  font:
+    600 22px ui-monospace,
+    monospace;
+  background: #e5edd9;
+  color: #3e5a34;
+}
+.setup-square .square-corner {
+  font:
+    11px/1.3 ui-sans-serif,
+    sans-serif;
+  color: #62705b;
+  background: transparent;
+}
+.setup-square td {
+  background: #fffef9;
+  font:
+    600 23px ui-monospace,
+    monospace;
+}
+.model-next-action {
+  max-width: 580px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 14px;
+}
+.model-next-action > span {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.model-next-action button {
+  text-align: left;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.model-ready-note {
+  font-size: 14px;
+  color: #57704b;
+  margin: 18px 0 0;
+}
+.garden-and-prediction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 20px;
+  align-items: start;
+}
+.hypothesis-in-action {
+  padding: 18px;
+  background: #f7f1dd;
+  border: 1px solid #d8cdab;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.hypothesis-in-action .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  color: #76643b;
+}
+.hypothesis-in-action h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+.hypothesis-in-action .segmented {
+  margin-bottom: 12px;
+  width: 100%;
+  background: #e9e6d4;
+}
+.hypothesis-in-action .segmented button {
+  flex: 1;
+  padding: 7px;
+  font-size: 13px;
+}
+.pairing-explanation {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.animated-model-result {
+  padding: 12px;
+  background: #e9edda;
+  border-radius: 7px;
+  font-size: 14px;
+  animation: model-result 0.3s ease-out 3s both;
+}
+.animated-model-result strong,
+.animated-model-result span {
+  display: block;
+}
+.hypothesis-in-action > .small {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.joining-pair {
+  display: inline-flex;
+  gap: 1px;
+}
+.joining-pair .from-top {
+  display: inline-block;
+  animation: copy-from-top 0.65s ease-out var(--pair-delay) both;
+}
+.joining-pair .from-side {
+  display: inline-block;
+  animation: copy-from-side 0.65s ease-out var(--pair-delay) both;
+}
+.square-in-action .top-copy-0 {
+  animation: source-glow 3s linear both;
+}
+.square-in-action .side-copy-0 {
+  animation: source-glow 1.4s linear 0.4s both;
+}
+.square-in-action .side-copy-1 {
+  animation: source-glow 1.4s linear 1.7s both;
+}
+@keyframes copy-from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes copy-from-side {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes model-result {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes source-glow {
+  0%,
+  100% {
+    background: #e5edd9;
+  }
+  40% {
+    background: #d9c77e;
+  }
+}
+@media (max-width: 950px) {
+  .garden-and-prediction {
+    grid-template-columns: 1fr;
+  }
+  .hypothesis-in-action {
+    max-width: 550px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hypothesis-in-action .contribution-square {
+    max-width: 320px;
+    margin: auto;
+  }
+  .model-workbench {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 15px;
+  }
+  .model-parent-fields .two-fields {
+    grid-template-columns: 1fr;
+  }
+  .model-guide {
+    padding: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .model-workbench {
+    grid-template-columns: 1fr;
+  }
+  .model-parent-fields .two-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .model-guide {
+    position: static;
+    max-width: none;
+  }
+  .model-guide .contribution-square {
+    max-width: 300px;
+    margin: auto;
+  }
+  .model-parent-fields legend {
+    font-size: 13px;
+  }
+  .model-next-action {
+    font-size: 13px;
+  }
+  .model-next-action button {
+    font-size: 13px;
+  }
+  .model-parent-fields .field > span {
+    font-size: 13px;
+  }
+  .model-parent-fields fieldset {
+    padding: 13px;
+  }
+  .gene-entry input {
+    font-size: 20px;
+    min-width: 0;
+  }
+  .gene-entry input::placeholder {
+    font-size: 12px;
+  }
+  .field-nudge {
+    font-size: 12px;
+  }
+}
+.square-in-action .top-copy-0 {
+  animation: column-source-glow 3.3s linear both;
+}
+.square-in-action .top-copy-1 {
+  animation: column-source-glow 3.3s linear 0.65s both;
+}
+@keyframes column-source-glow {
+  0%,
+  11%,
+  31%,
+  50%,
+  70%,
+  100% {
+    background: #e5edd9;
+  }
+  12%,
+  30%,
+  51%,
+  69% {
+    background: #d9c77e;
+  }
+}
+.copy-first-setup {
+  display: flex;
+  gap: 14px;
+  justify-content: space-around;
+  padding: 20px 0;
+}
+.copy-first-setup > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  font-size: 12px;
+}
+.copy-first-setup .allele-copy-pie {
+  width: 82px;
+  height: 82px;
+}

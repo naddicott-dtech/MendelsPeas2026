@@ -14,7 +14,11 @@ export type AlleleField =
   | "rightShape"
   | "leftColor"
   | "rightColor";
-export type AlleleIssue = "one-copy" | "copy-count" | "notation";
+export type AlleleIssue =
+  | "one-copy"
+  | "copy-count"
+  | "notation"
+  | "key-conflict";
 export type Prediction = {
   format?: 2;
   attempts?: { field: AlleleField; value: string; issue: AlleleIssue }[];
@@ -81,13 +85,26 @@ export const emptyPrediction = (): Prediction => ({
   reason: "",
 });
 export function newSession(): Session {
+  const params =
+    typeof location === "undefined"
+      ? null
+      : new URLSearchParams(location.search);
+  const requestedSeed = params?.get("studySeed");
+  const controlledSeed =
+    !!params?.get("trial") &&
+    requestedSeed !== null &&
+    requestedSeed !== undefined &&
+    /^\d+$/.test(requestedSeed) &&
+    Number(requestedSeed) <= 4294967295
+      ? Number(requestedSeed)
+      : null;
   return {
     version: 1,
     startedAt: new Date().toISOString(),
     route: "regular",
     step: 0,
     maxStep: 0,
-    rngSeed: crypto.getRandomValues(new Uint32Array(1))[0],
+    rngSeed: controlledSeed ?? crypto.getRandomValues(new Uint32Array(1))[0],
     initial: { color: "", reason: "" },
     experiments: {},
     savedSeeds: [],
@@ -309,9 +326,166 @@ export function modelReady(raw: Prediction): boolean {
     alleleCount(p.rightColor, color) !== null
   );
 }
+export const alleleFields: AlleleField[] = [
+  "leftShape",
+  "leftColor",
+  "rightShape",
+  "rightColor",
+];
+export function alleleFieldId(
+  experimentId: string,
+  field: AlleleField,
+): string {
+  return (
+    experimentId +
+    "-" +
+    (field.startsWith("left") ? "left" : "right") +
+    "-" +
+    (field.endsWith("Shape") ? "shape" : "color")
+  );
+}
+export type ModelProblem = {
+  kind: AlleleIssue | "missing";
+  field: AlleleField;
+  message: string;
+  action: string;
+  explanation: string;
+};
+/** Compare with visible appearance under the student's key, never with hidden genotype. */
+export function modelFieldProblem(
+  e: Experiment,
+  field: AlleleField,
+): ModelProblem | null {
+  const p = upgradePrediction(e.prediction),
+    trait = field.endsWith("Shape") ? "shape" : "color",
+    side = field.startsWith("left") ? 0 : 1;
+  const dominant = trait === "shape" ? p.shapeDominant : p.colorDominant;
+  if (!dominant) return null;
+  const letter =
+    trait === "shape"
+      ? dominant === "round"
+        ? "R"
+        : "W"
+      : dominant === "yellow"
+        ? "Y"
+        : "G";
+  const recessive =
+    trait === "shape"
+      ? dominant === "round"
+        ? "wrinkled"
+        : "round"
+      : dominant === "yellow"
+        ? "green"
+        : "yellow";
+  const observed = phenotype(e.parents[side])[trait],
+    who = side ? "the other parent" : "the selected offspring",
+    value = compactAlleles(p[field]);
+  const result = (
+    kind: ModelProblem["kind"],
+    message: string,
+    action: string,
+    explanation: string,
+  ): ModelProblem => ({ kind, field, message, action, explanation });
+  if (!value)
+    return result(
+      "missing",
+      "Type your allele hypothesis.",
+      "Enter " + trait + " alleles for " + who + ".",
+      "Use your chosen key to describe the genetic information you think this parent carries.",
+    );
+  const syntax = alleleIssue(value, letter);
+  if (syntax === "notation")
+    return result(
+      "notation",
+      "Your " +
+        trait +
+        " key uses " +
+        letter +
+        "/" +
+        letter.toLowerCase() +
+        ".",
+      "Use your " +
+        letter +
+        "/" +
+        letter.toLowerCase() +
+        " key in " +
+        who +
+        "’s " +
+        trait +
+        " field.",
+      "Use one letter family for this gene, keeping the case you intend. You can change your key if you mean a different dominant version.",
+    );
+  if (syntax === "copy-count")
+    return result(
+      "copy-count",
+      "Use two letters for this trait.",
+      "Check the number of " + trait + " alleles for " + who + ".",
+      "A plant has two copies of this gene, one from each parent. The other gene has its own field.",
+    );
+  const predicted = value.includes(letter)
+    ? dominant
+    : value.length === 2
+      ? recessive
+      : null;
+  if (predicted && predicted !== observed)
+    return result(
+      "key-conflict",
+      "Your key makes " +
+        (value.includes(letter) ? letter : value) +
+        " " +
+        predicted +
+        "; this parent is " +
+        observed +
+        ".",
+      "Review " + who + "’s " + trait + " alleles or your " + trait + " key.",
+      (value.includes(letter)
+        ? "Under your key, one uppercase " +
+          letter +
+          " is enough for " +
+          dominant +
+          ". "
+        : "Under your key, two lowercase copies predict " + recessive + ". ") +
+        "The typed model needs to agree with this parent’s visible appearance. You decide which letters or key to revise.",
+    );
+  if (syntax === "one-copy")
+    return result(
+      "one-copy",
+      "Add the second copy.",
+      "Add a second " + trait + " allele for " + who + ".",
+      "Like the two contributions in Pigeonetics: this plant has one copy from each parent. The second version can match the first or differ.",
+    );
+  return null;
+}
+export function modelConsistent(e: Experiment): boolean {
+  return (
+    modelReady(e.prediction) &&
+    alleleFields.every((field) => !modelFieldProblem(e, field))
+  );
+}
+export function modelNextStep(
+  e: Experiment,
+): { target: string; message: string } | null {
+  const p = upgradePrediction(e.prediction);
+  if (!p.shapeDominant)
+    return {
+      target: e.id + "-shape-dominant",
+      message: "Choose which shape you think is dominant.",
+    };
+  if (!p.colorDominant)
+    return {
+      target: e.id + "-color-dominant",
+      message: "Choose which color you think is dominant.",
+    };
+  for (const field of alleleFields) {
+    const issue = modelFieldProblem(e, field);
+    if (issue)
+      return { target: alleleFieldId(e.id, field), message: issue.action };
+  }
+  return null;
+}
 export function ordinaryPredictionReady(e: Experiment): boolean {
   return e.id === "cross-2" || e.id === "cross-3"
-    ? modelReady(e.prediction)
+    ? modelConsistent(e)
     : !!(e.prediction.shape && e.prediction.color);
 }
 export function noteReady(value: string | undefined): boolean {
@@ -372,6 +546,8 @@ export function predictionLines(raw: Prediction): string[] {
           "one-copy": "one copy entered",
           "copy-count": "number of copies needed revision",
           notation: "notation needed revision",
+          "key-conflict":
+            "entry conflicted with the selected key and visible parent",
         };
         return `Earlier allele entry: ${fieldNames[x.field]} = "${x.value}" (${issueNames[x.issue]}). Revised before planting.`;
       }),
