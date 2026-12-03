@@ -5,6 +5,11 @@ import { Garden, Pea } from "./Garden";
 import { Lineage, CrossOrigin } from "./Lineage";
 import {
   modelPercent,
+  upgradePrediction,
+  compactAlleles,
+  alleleIssue,
+  type AlleleIssue,
+  type AlleleField,
   modelReady,
   ordinaryPredictionReady,
   type Experiment,
@@ -327,26 +332,122 @@ function GeneChoice({
   onChange,
   letter,
   disabled,
+  onInvalid,
 }: {
   name: string;
   value: string;
   onChange: (v: string) => void;
   letter: string;
   disabled: boolean;
+  onInvalid: (value: string, issue: AlleleIssue) => void;
 }) {
+  const [touched, setTouched] = useState(false);
+  const issue = alleleIssue(value, letter),
+    show = touched && !disabled && !!issue;
+  const trait = name.includes("shape") ? "shape" : "color",
+    clean = compactAlleles(value);
   return (
-    <SelectField
-      label={name.includes("shape") ? "Shape alleles" : "Color alleles"}
-      id={name}
-      value={value}
-      onChange={onChange}
-      disabled={disabled}
-      options={[
-        ["2", `${letter}${letter} · two uppercase`],
-        ["1", `${letter}${letter.toLowerCase()} · one of each`],
-        ["0", `${letter.toLowerCase().repeat(2)} · two lowercase`],
-      ]}
-    />
+    <div class="gene-entry">
+      <label class="field" for={name}>
+        <span>{trait === "shape" ? "Shape alleles" : "Color alleles"}</span>
+        <input
+          id={name}
+          data-testid={name}
+          value={value}
+          disabled={disabled}
+          type="text"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellcheck={false}
+          maxLength={16}
+          placeholder="Type your hypothesis"
+          aria-invalid={show ? "true" : undefined}
+          aria-describedby={show ? name + "-feedback" : undefined}
+          onInput={(ev) => onChange(ev.currentTarget.value)}
+          onBlur={(ev) => {
+            setTouched(true);
+            const problem = alleleIssue(ev.currentTarget.value, letter);
+            if (problem) onInvalid(ev.currentTarget.value, problem);
+          }}
+        />
+      </label>
+      {show && (
+        <div
+          class="allele-feedback"
+          id={name + "-feedback"}
+          data-testid={name + "-feedback"}
+          role="status"
+        >
+          {issue !== "notation" && (
+            <svg
+              class="allele-copy-pie"
+              width="90"
+              height="90"
+              viewBox="0 0 90 90"
+              role="img"
+              aria-label={
+                "Your proposed " +
+                trait +
+                " alleles: " +
+                (clean[0] ?? "missing") +
+                " and " +
+                (clean[1] ?? "missing second copy")
+              }
+            >
+              <circle
+                cx="45"
+                cy="45"
+                r="36"
+                fill="#e7ecd9"
+                stroke="#648150"
+                stroke-width="2"
+              />
+              <path d="M45 9A36 36 0 0 1 45 81Z" fill="#faf7e9" />
+              <path d="M45 9V81" stroke="#648150" stroke-width="2" />
+              <text x="27" y="54">
+                {clean[0] ?? "?"}
+              </text>
+              <text x="63" y="54">
+                {clean[1] ?? "?"}
+              </text>
+            </svg>
+          )}
+          <div>
+            {issue === "one-copy" ? (
+              <>
+                <strong>One letter shows only one copy.</strong>
+                <p>
+                  A plant has two copies of this gene, one from each parent.
+                  Think of the two contributions in Pigeonetics. Add the second
+                  allele; it can be the same version or a different one.
+                </p>
+              </>
+            ) : issue === "copy-count" ? (
+              <>
+                <strong>Count the copies for just this trait.</strong>
+                <p>
+                  This model gives a plant two copies of the {trait} gene: one
+                  from each parent. Use the other field for the other trait.
+                </p>
+              </>
+            ) : (
+              <>
+                <strong>Keep your gene letters consistent.</strong>
+                <p>
+                  You chose {letter}/{letter.toLowerCase()} for {trait}. Use
+                  those letters here, keeping the case you intend. Letters from
+                  a different gene belong in its own field.
+                </p>
+              </>
+            )}
+            <small>
+              This checks how your model is written—not which alleles the pea
+              really carries.
+            </small>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 export function PredictionEditor({
@@ -356,10 +457,26 @@ export function PredictionEditor({
   experiment: Experiment;
   onChange: (e: Experiment) => void;
 }) {
-  const p = e.prediction,
+  const p = upgradePrediction(e.prediction),
     locked = e.phase !== "choose";
   const set = (key: keyof Prediction, v: string) =>
     onChange({ ...e, prediction: { ...p, [key]: v } });
+  const record = (field: AlleleField, value: string, issue: AlleleIssue) => {
+    const attempts = p.attempts ?? [];
+    if (
+      !attempts.some(
+        (x) => x.field === field && x.value === value && x.issue === issue,
+      )
+    )
+      onChange({
+        ...e,
+        prediction: {
+          ...p,
+          [field]: value,
+          attempts: [...attempts, { field, value, issue }],
+        },
+      });
+  };
   const isModel = e.id === "cross-2" || e.id === "cross-3";
   const a = p.shapeDominant === "wrinkled" ? "W" : "R",
     b = p.colorDominant === "green" ? "G" : "Y";
@@ -418,6 +535,9 @@ export function PredictionEditor({
                     value={i ? p.rightShape : p.leftShape}
                     onChange={(v) => set(i ? "rightShape" : "leftShape", v)}
                     letter={a}
+                    onInvalid={(value, issue) =>
+                      record(i ? "rightShape" : "leftShape", value, issue)
+                    }
                     disabled={locked}
                   />
                   <GeneChoice
@@ -425,6 +545,9 @@ export function PredictionEditor({
                     value={i ? p.rightColor : p.leftColor}
                     onChange={(v) => set(i ? "rightColor" : "leftColor", v)}
                     letter={b}
+                    onInvalid={(value, issue) =>
+                      record(i ? "rightColor" : "leftColor", value, issue)
+                    }
                     disabled={locked}
                   />
                 </div>
@@ -494,21 +617,7 @@ export function PredictionEditor({
 function Punnett({ prediction: p }: { prediction: Prediction }) {
   const [open, setOpen] = useState(false),
     [trait, setTrait] = useState<"shape" | "color">("shape");
-  const dominant = trait === "shape" ? p.shapeDominant : p.colorDominant;
-  const letter =
-    trait === "shape"
-      ? dominant === "round"
-        ? "R"
-        : "W"
-      : dominant === "yellow"
-        ? "Y"
-        : "G";
-  const chars = (v: string) =>
-    v === "2"
-      ? [letter, letter]
-      : v === "1"
-        ? [letter, letter.toLowerCase()]
-        : [letter.toLowerCase(), letter.toLowerCase()];
+  const chars = (v: string) => compactAlleles(v).split("");
   const left = chars(trait === "shape" ? p.leftShape : p.leftColor),
     right = chars(trait === "shape" ? p.rightShape : p.rightColor);
   return (
@@ -792,7 +901,7 @@ export function ExperimentPanel({
             {!ready && (
               <span class="gate-hint">
                 {e.id === "cross-2" || e.id === "cross-3"
-                  ? "Choose a dominance hypothesis for each trait, then all four parent allele pairs."
+                  ? "Choose the dominant versions, then type your allele hypotheses for both parents."
                   : "Make both predictions first. An uncertain prediction is welcome."}
               </span>
             )}

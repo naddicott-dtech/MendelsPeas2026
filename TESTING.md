@@ -4,10 +4,10 @@ Updated 2026-12-02. All browser trial answers were synthetic; no student records
 
 ## Automated checks
 
-`npm test`: 112 tests in three files.
+`npm test`: 116 tests in three files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
-- Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, and storage round-trip.
+- Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
 - Discovery graphics: every biological phase in core/honors renders without a genotype text reveal or masking layer. Contribution question marks are fixed geometry with no text nodes beneath them.
 
 `npm run build`: TypeScript and Vite production build pass. Dependency audit returned zero known vulnerabilities after lockfile updates on 2026-12-02.
@@ -34,7 +34,10 @@ Fixes prompted by testing/live review:
 - Require 10 then 90, including starter tests; compare cumulative sample with the first ten.
 - Direct students to the second starter before revealing comparison questions.
 - Delay explicit sample-size reasoning until Cross 2.
+- Replace pair dropdowns with typed allele hypotheses; correct copy-count/notation issues with contextual feedback while allowing wrong but complete genotype hypotheses.
 - Keep the earlier Cross 1 pedigree visible above Crosses 2/3, with a highlighted chosen offspring and prominent first-use ancestry cue.
+
+A subsequent root UI run completed the revised regular sequence through its report. In Cross 3, `R` produced the two-copy visual and blocked planting; changing it to the biologically incorrect but complete `RR` enabled planting and predicted 100% round. The actual sample yielded 52 round and 48 wrinkled green offspring. The completed report retained the original `R` entry, the later `RR` hypothesis, the first-ten comparison, and the student's subsequent revision. A custom cross also completed with its own stored note.
 
 These are synthetic workflow checks, not evidence of real student learning or class duration. Keyboard/screen-reader usability has not had a dedicated assistive-technology audit. The target remains a classroom pilot within 60 minutes.
 
@@ -52,7 +55,7 @@ Use an isolated URL such as `http://127.0.0.1:5173/?trial=student-new` so synthe
 | Resume | `resume` |
 | Shape/color predictions | `{experiment-id}-predict-shape`, `{experiment-id}-predict-color` |
 | Model dominance choices | `cross-2-shape-dominant`, `cross-2-color-dominant` (or `cross-3`) |
-| Proposed parent pairs | `{cross-id}-left-shape`, `-right-shape`, `-left-color`, `-right-color` |
+| Typed parent allele hypotheses (text inputs; use fill, not selectOption) | `{cross-id}-left-shape`, `-right-shape`, `-left-color`, `-right-color` |
 | Biological steps | `plant-seeds`, `grow-plants`, `fertilize` |
 | First 10 / larger batch | `harvest-10`, `harvest-batch` (not present until permitted) |
 | Active scene and explanation | `garden-scene` with `data-phase`, `phase-description` |

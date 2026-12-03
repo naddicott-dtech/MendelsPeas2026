@@ -7,6 +7,10 @@ import {
   getExperiment,
   modelPercent,
   modelReady,
+  alleleCount,
+  alleleIssue,
+  upgradePrediction,
+  predictionLines,
   emptyPrediction,
   reportText,
   loadSession,
@@ -26,10 +30,10 @@ describe("lesson integrity", () => {
     expect(
       modelReady({
         ...p,
-        leftShape: "1",
-        rightShape: "0",
-        leftColor: "1",
-        rightColor: "0",
+        leftShape: "Ww",
+        rightShape: "ww",
+        leftColor: "Gg",
+        rightColor: "gg",
       }),
     ).toBe(false);
     expect(
@@ -37,18 +41,82 @@ describe("lesson integrity", () => {
         ...p,
         shapeDominant: "wrinkled",
         colorDominant: "green",
-        leftShape: "1",
-        rightShape: "0",
-        leftColor: "1",
-        rightColor: "0",
+        leftShape: "Ww",
+        rightShape: "ww",
+        leftColor: "Gg",
+        rightColor: "gg",
       }),
     ).toBe(true);
   });
   it("interprets alternative dominance models consistently, including zero uppercase", () => {
-    expect(modelPercent("1", "1", "green", "yellow")).toBe(25);
-    expect(modelPercent("1", "1", "yellow", "yellow")).toBe(75);
-    expect(modelPercent("0", "0", "green", "yellow")).toBe(100);
-    expect(modelPercent("", "0", "green", "yellow")).toBeNull();
+    expect(modelPercent("Gg", "Gg", "green", "yellow")).toBe(25);
+    expect(modelPercent("Yy", "Yy", "yellow", "yellow")).toBe(75);
+    expect(modelPercent("gg", "gg", "green", "yellow")).toBe(100);
+    expect(modelPercent("", "gg", "green", "yellow")).toBeNull();
+  });
+  it("catches one-copy entries without choosing the missing allele", () => {
+    expect(alleleIssue("R", "R")).toBe("one-copy");
+    expect(alleleCount("R", "R")).toBeNull();
+    expect(alleleCount("RR", "R")).toBe(2);
+    expect(alleleCount("Rr", "R")).toBe(1);
+    expect(alleleCount("rR", "R")).toBe(1);
+    expect(alleleCount("rr", "R")).toBe(0);
+    expect(alleleCount(" R r ", "R")).toBe(1);
+    expect(alleleIssue("RRR", "R")).toBe("copy-count");
+  });
+  it("checks the notation, not whether the proposed genotype matches the hidden plant", () => {
+    const p = {
+      ...emptyPrediction(),
+      shapeDominant: "round",
+      colorDominant: "yellow",
+      leftShape: "RR",
+      rightShape: "RR",
+      leftColor: "YY",
+      rightColor: "YY",
+    };
+    expect(modelReady(p)).toBe(true);
+    expect(modelPercent("RR", "RR", "round", "round")).toBe(100);
+    expect(modelReady({ ...p, leftShape: "1" })).toBe(false);
+    expect(modelReady({ ...p, leftShape: "RY" })).toBe(false);
+    expect(modelReady({ ...p, shapeDominant: "wrinkled" })).toBe(false);
+    expect(alleleIssue("Ww", "R")).toBe("notation");
+  });
+  it("migrates old dropdown records without interpreting newly typed digits as alleles", () => {
+    const legacy = {
+      ...emptyPrediction(),
+      format: undefined,
+      shapeDominant: "round",
+      colorDominant: "yellow",
+      leftShape: "1",
+      rightShape: "0",
+      leftColor: "1",
+      rightColor: "0",
+    };
+    const upgraded = upgradePrediction(legacy);
+    expect(upgraded.leftShape).toBe("Rr");
+    expect(upgraded.rightShape).toBe("rr");
+    expect(modelReady(upgraded)).toBe(true);
+    expect(modelReady({ ...legacy, format: 2 })).toBe(false);
+  });
+  it("records a one-copy attempt separately from the student's completed hypothesis", () => {
+    const p = {
+      ...emptyPrediction(),
+      shapeDominant: "round",
+      colorDominant: "yellow",
+      leftShape: "RR",
+      rightShape: "rr",
+      leftColor: "Yy",
+      rightColor: "yy",
+      attempts: [
+        { field: "leftShape" as const, value: "R", issue: "one-copy" as const },
+      ],
+    };
+    const lines = predictionLines(p).join("\n");
+    expect(lines).toContain("Parent 1: RRYy");
+    expect(lines).toContain(
+      'Selected offspring shape = "R" (one copy entered)',
+    );
+    expect(lines).toContain("100% round");
   });
   it("wrong student predictions cannot alter biological results", () => {
     const s = session(),

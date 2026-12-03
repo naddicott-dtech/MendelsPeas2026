@@ -9,7 +9,15 @@ import {
 } from "./genetics";
 
 export type Phase = "choose" | "planted" | "grown" | "fertilized" | "harvested";
+export type AlleleField =
+  | "leftShape"
+  | "rightShape"
+  | "leftColor"
+  | "rightColor";
+export type AlleleIssue = "one-copy" | "copy-count" | "notation";
 export type Prediction = {
+  format?: 2;
+  attempts?: { field: AlleleField; value: string; issue: AlleleIssue }[];
   shape: string;
   color: string;
   leftShape: string;
@@ -61,6 +69,7 @@ export const STORAGE_KEY =
         .slice(0, 40)
     : "");
 export const emptyPrediction = (): Prediction => ({
+  format: 2,
   shape: "",
   color: "",
   leftShape: "",
@@ -222,24 +231,82 @@ export function harvest(s: Session, e: Experiment, n: number): Session {
     }
   return { ...s, experiments: { ...s.experiments, [e.id]: next }, savedSeeds };
 }
+/** Migration is explicit: a student typing a numeric character is never interpreted as an allele count. */
+export function upgradePrediction(p: Prediction): Prediction {
+  if (p.format === 2) return p;
+  const next = { ...p, format: 2 as const };
+  for (const field of [
+    "leftShape",
+    "rightShape",
+    "leftColor",
+    "rightColor",
+  ] as AlleleField[]) {
+    const letter = field.endsWith("Shape")
+      ? p.shapeDominant === "wrinkled"
+        ? "W"
+        : "R"
+      : p.colorDominant === "green"
+        ? "G"
+        : "Y";
+    const v = p[field];
+    next[field] =
+      v === "2"
+        ? letter + letter
+        : v === "1"
+          ? letter + letter.toLowerCase()
+          : v === "0"
+            ? letter.toLowerCase().repeat(2)
+            : v;
+  }
+  return next;
+}
+export function compactAlleles(value: string): string {
+  return value.replace(/\s+/g, "");
+}
+export function alleleIssue(value: string, letter: string): AlleleIssue | null {
+  const v = compactAlleles(value);
+  if (!v) return null;
+  if ([...v].some((c) => c.toUpperCase() !== letter)) return "notation";
+  if (v.length === 1) return "one-copy";
+  if (v.length !== 2) return "copy-count";
+  return null;
+}
+export function alleleCount(value: string, letter: string): number | null {
+  const v = compactAlleles(value);
+  if (v.length !== 2 || alleleIssue(v, letter)) return null;
+  return [...v].filter((c) => c === letter).length;
+}
 export function modelPercent(
   a: string,
   b: string,
   dominantAppearance: string,
   appearance: string,
 ): number | null {
-  if (!a || !b) return null;
-  const p = 1 - (1 - Number(a) / 2) * (1 - Number(b) / 2);
+  const letter: Record<string, string> = {
+    round: "R",
+    wrinkled: "W",
+    yellow: "Y",
+    green: "G",
+  };
+  const symbol = letter[dominantAppearance];
+  if (!symbol) return null;
+  const first = alleleCount(a, symbol),
+    second = alleleCount(b, symbol);
+  if (first === null || second === null) return null;
+  const p = 1 - (1 - first / 2) * (1 - second / 2);
   return Math.round(100 * (dominantAppearance === appearance ? p : 1 - p));
 }
-export function modelReady(p: Prediction): boolean {
-  return !!(
-    p.shapeDominant &&
-    p.colorDominant &&
-    p.leftShape &&
-    p.rightShape &&
-    p.leftColor &&
-    p.rightColor
+export function modelReady(raw: Prediction): boolean {
+  const p = upgradePrediction(raw),
+    shape = p.shapeDominant === "round" ? "R" : "W",
+    color = p.colorDominant === "yellow" ? "Y" : "G";
+  return (
+    !!p.shapeDominant &&
+    !!p.colorDominant &&
+    alleleCount(p.leftShape, shape) !== null &&
+    alleleCount(p.rightShape, shape) !== null &&
+    alleleCount(p.leftColor, color) !== null &&
+    alleleCount(p.rightColor, color) !== null
   );
 }
 export function ordinaryPredictionReady(e: Experiment): boolean {
@@ -285,20 +352,29 @@ export const noteLabels: Record<string, string> = {
   honorsMap:
     "What does your RF estimate tell you about how often the two genes are separated?",
 };
-export function predictionLines(p: Prediction): string[] {
+export function predictionLines(raw: Prediction): string[] {
+  const p = upgradePrediction(raw);
   if (modelReady(p)) {
     const a = p.shapeDominant === "round" ? "R" : "W",
       b = p.colorDominant === "yellow" ? "Y" : "G";
-    const letters = (v: string, c: string) =>
-      v === "2"
-        ? c + c
-        : v === "1"
-          ? c + c.toLowerCase()
-          : c.toLowerCase().repeat(2);
     return [
       `Hypothesis: ${a} means ${p.shapeDominant}; ${b} means ${p.colorDominant}.`,
-      `Parent 1: ${letters(p.leftShape, a)}${letters(p.leftColor, b)}; Parent 2: ${letters(p.rightShape, a)}${letters(p.rightColor, b)}.`,
+      `Parent 1: ${compactAlleles(p.leftShape)}${compactAlleles(p.leftColor)}; Parent 2: ${compactAlleles(p.rightShape)}${compactAlleles(p.rightColor)}.`,
       `Model predicts ${modelPercent(p.leftShape, p.rightShape, p.shapeDominant, "round")}% round and ${modelPercent(p.leftColor, p.rightColor, p.colorDominant, "yellow")}% yellow.`,
+      ...(p.attempts ?? []).map((x) => {
+        const fieldNames: Record<AlleleField, string> = {
+          leftShape: "Selected offspring shape",
+          leftColor: "Selected offspring color",
+          rightShape: "Other parent shape",
+          rightColor: "Other parent color",
+        };
+        const issueNames: Record<AlleleIssue, string> = {
+          "one-copy": "one copy entered",
+          "copy-count": "number of copies needed revision",
+          notation: "notation needed revision",
+        };
+        return `Earlier allele entry: ${fieldNames[x.field]} = "${x.value}" (${issueNames[x.issue]}). Revised before planting.`;
+      }),
     ];
   }
   if (p.reason && !p.shape && !p.color)

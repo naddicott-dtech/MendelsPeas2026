@@ -1767,3 +1767,63 @@ dialog::backdrop {
     width: 100%;
   }
 }
+.gene-entry .field {
+  margin-bottom: 0;
+}
+.gene-entry input {
+  font-family: ui-monospace, monospace;
+  font-size: 21px;
+  letter-spacing: 0.08em;
+}
+.gene-entry input::placeholder {
+  font:
+    14px ui-sans-serif,
+    sans-serif;
+  letter-spacing: 0;
+}
+.gene-entry input[aria-invalid="true"] {
+  border-color: #ae843b;
+  background: #fffdf4;
+}
+.allele-feedback {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  margin-top: 12px;
+  border-left: 3px solid #b99a51;
+  padding: 14px;
+  background: #fbf5e2;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.allele-feedback p {
+  margin: 6px 0 10px;
+}
+.allele-feedback strong {
+  display: block;
+}
+.allele-feedback small {
+  font-size: 12px;
+  color: #71664e;
+}
+.allele-copy-pie {
+  flex-shrink: 0;
+}
+.allele-copy-pie text {
+  fill: #335237;
+  font:
+    bold 27px ui-monospace,
+    monospace;
+  text-anchor: middle;
+  text-transform: none;
+}
+@media (max-width: 850px) {
+  .allele-feedback {
+    flex-direction: column;
+  }
+  .allele-copy-pie {
+    width: 75px;
+    height: 75px;
+  }
+}
