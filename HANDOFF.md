@@ -75,3 +75,7 @@ Students now collect the testcross, compare the same offspring in two compact jo
 Spoilers removed from the source-family emphasis and honors footer; the existing neutral About text stays. Generated report/export paths no longer give the linked-pair answer or initial RF away before their respective gates. The initial explanation repeats actual counts, and the completed observation garden collapses beside the comparison. Two new responses replace the two older honors responses. No engine changes, hosted deployment, or fresh virtual-student study in this pass.
 
 Validation and browser trial results: TESTING.md, honors puzzle section. Local preview remains running for Neal’s review. The next useful instructional check is a novice honors playthrough of the optional clue and keep/revise explanation; human timing and actual learning remain unvalidated.
+
+## Separate self-pollination draws, 2026-12-03
+
+Selfing now visibly rerolls twice in sequence: pollen draw → pollen waits at flower → fresh egg shuffle/draw → seed develops. Parent retains both hidden copies; caption states the same version can be passed on twice. The engine already samples gametes separately and was unchanged. Cross-pollination stays as before. Browser timing and reduced-motion checks pass;163 tests/build pass. See TESTING.md and docs/qa/serial-selfing for observed frames. Preview remains running.

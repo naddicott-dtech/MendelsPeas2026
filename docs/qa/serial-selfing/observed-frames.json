@@ -1,0 +1,95 @@
+[
+  {
+    "tag": "second-shuffle",
+    "ms": 2205,
+    "frame": [
+      {
+        "class": "copy-shuffle",
+        "opacity": "1",
+        "transform": "matrix(-0.95701, 0.290053, -0.290053, -0.95701, 0, 0)"
+      },
+      {
+        "class": "developing-seed",
+        "opacity": "0",
+        "transform": "matrix(0.25, 0, 0, 0.25, 0, 0)"
+      },
+      {
+        "class": "contribution pollen",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, -17, 105)"
+      },
+      {
+        "class": "contribution egg",
+        "opacity": "0",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "class": "seed-result-label",
+        "opacity": "0",
+        "transform": "none"
+      }
+    ]
+  },
+  {
+    "tag": "egg-draw",
+    "ms": 3097,
+    "frame": [
+      {
+        "class": "copy-shuffle",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "class": "developing-seed",
+        "opacity": "0",
+        "transform": "matrix(0.25, 0, 0, 0.25, 0, 0)"
+      },
+      {
+        "class": "contribution pollen",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, -17, 105)"
+      },
+      {
+        "class": "contribution egg",
+        "opacity": "0.998175",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "class": "seed-result-label",
+        "opacity": "0",
+        "transform": "none"
+      }
+    ]
+  },
+  {
+    "tag": "finished",
+    "ms": 4897,
+    "frame": [
+      {
+        "class": "copy-shuffle",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "class": "developing-seed",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "class": "contribution pollen",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, -17, 105)"
+      },
+      {
+        "class": "contribution egg",
+        "opacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 17, 105)"
+      },
+      {
+        "class": "seed-result-label",
+        "opacity": "1",
+        "transform": "none"
+      }
+    ]
+  }
+]

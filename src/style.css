@@ -947,6 +947,44 @@ dialog::backdrop {
 .developing-seed {
   animation: develop-seed 3.4s ease-in-out both;
 }
+/* Selfing is two independent draws, not dealing the two copies as a pair.
+   Pollen: shuffle 0–1.12s, deliver by 1.99s.
+   Egg: fresh shuffle 2.09–3.21s, deliver by 4.08s; only then form the seed.
+   The parent retains both copies throughout. Static styles show the result. */
+.self-pollination .copy-shuffle { animation: self-two-draws 5.1s ease-in-out both; }
+.self-pollination .pollen { animation-name: self-pollen-draw; animation-duration: 5.1s; }
+.self-pollination .egg { animation-name: self-egg-draw; animation-duration: 5.1s; }
+.self-pollination .seed-flower { animation-name: self-flower-to-pod; animation-duration: 5.1s; }
+.self-pollination .developing-seed { animation-name: self-develop-seed; animation-duration: 5.1s; }
+.self-pollination .pollen-draw-label { animation: pollen-draw-cue 5.1s ease-in-out both; }
+.self-pollination .egg-draw-label { animation: egg-draw-cue 5.1s ease-in-out both; }
+.self-pollination .seed-result-label { animation: self-seed-label 5.1s ease-in-out both; }
+@keyframes self-two-draws {
+  0% { transform: rotate(0); }
+  10% { transform: rotate(210deg); }
+  16% { transform: rotate(120deg); }
+  22%, 41% { transform: rotate(360deg); }
+  51% { transform: rotate(90deg); }
+  57% { transform: rotate(180deg); }
+  63%, 100% { transform: rotate(-360deg); }
+}
+@keyframes self-pollen-draw {
+  0%, 22% { opacity: 0; transform: translate(0, 0); }
+  24% { opacity: 1; transform: translate(0, 0); }
+  31% { transform: translate(var(--copy-mid-x), 50px); }
+  39%, 100% { opacity: 1; transform: translate(var(--copy-end-x), 105px); }
+}
+@keyframes self-egg-draw {
+  0%, 63% { opacity: 0; transform: translate(0, 0); }
+  65% { opacity: 1; transform: translate(0, 0); }
+  72% { transform: translate(var(--copy-mid-x), 50px); }
+  80%, 100% { opacity: 1; transform: translate(var(--copy-end-x), 105px); }
+}
+@keyframes self-flower-to-pod { 0%, 80% { opacity: 1; } 100% { opacity: .18; } }
+@keyframes self-develop-seed { 0%, 80% { opacity: 0; transform: scale(.25); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes self-seed-label { 0%, 80% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pollen-draw-cue { 0%, 39% { opacity: 1; } 41%, 80% { opacity: .4; } 100% { opacity: 1; } }
+@keyframes egg-draw-cue { 0%, 39% { opacity: .4; } 41%, 100% { opacity: 1; } }
 .phase-harvested .plant-grown {
   animation: none;
 }

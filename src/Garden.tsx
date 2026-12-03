@@ -147,9 +147,9 @@ function Fertilization({ self }: { self: boolean }) {
       </g>
       <Contribution x={self ? 350 : 160} kind="pollen" />
       <Contribution x={self ? 350 : 540} kind="egg" />
-      <text x="160" y="214">Pollen: one copy</text>
-      <text x="540" y="214">Egg: one copy</text>
-      <text x="350" y="278">Two copies in the new seed</text>
+      <text x="160" y="214" class="pollen-draw-label">{self ? "1. Pollen: one draw" : "Pollen: one copy"}</text>
+      <text x="540" y="214" class="egg-draw-label">{self ? "2. Egg: a fresh draw" : "Egg: one copy"}</text>
+      <text x="350" y="278" class="seed-result-label">Two copies in the new seed</text>
     </g>
   );
 }
@@ -324,7 +324,9 @@ export function Garden({
                 ? "One mature plant. Its pollen will fertilize its own flowers."
                 : "Two mature parent plants. Pollen from one will fertilize a flower on the other."
               : e.phase === "fertilized"
-                ? "For the color gene, pollen contributes one hidden copy and the egg already has one. Inside the flower, a fertilized ovule develops into a seed. The same one-copy-from-each-parent rule applies to each gene."
+                ? self
+                  ? "For the color gene, pollen and egg are formed in separate random draws from the same plant’s two copies. Both copies stay available for each draw: the same version can be passed on twice. Their two contributions meet in the flower, where a fertilized ovule develops into a seed."
+                  : "For the color gene, pollen contributes one hidden copy and the egg already has one. Inside the flower, a fertilized ovule develops into a seed. The same one-copy-from-each-parent rule applies to each gene."
                 : "The harvested peas are the offspring. Planting one makes it a parent in the next cross."}
       </div>
     </div>
