@@ -954,8 +954,8 @@ export function ExperimentPanel({
                 onClick={onReview}
               >
                 {e.id === "cross-2"
-                  ? "Use these results · keep or revise"
-                  : "Use these results · explain the starters"}
+                  ? "Next: keep or revise your model"
+                  : "Next: explain the starting peas"}
               </button>
               <small>
                 You can reopen this experiment. The relevant counts stay beside

@@ -79,3 +79,9 @@ Validation and browser trial results: TESTING.md, honors puzzle section. Local p
 ## Separate self-pollination draws, 2026-12-03
 
 Selfing now visibly rerolls twice in sequence: pollen draw → pollen waits at flower → fresh egg shuffle/draw → seed develops. Parent retains both hidden copies; caption states the same version can be passed on twice. The engine already samples gametes separately and was unchanged. Cross-pollination stays as before. Browser timing and reduced-motion checks pass;163 tests/build pass. See TESTING.md and docs/qa/serial-selfing for observed frames. Preview remains running.
+
+## Fresh honors trial and clearer core navigation, 2026-12-03
+
+Fresh synthetic honors learner: correct pair before clue/reveal; help-supported concrete tester reasoning before reveal; correctly switched to shape+color on closed-page fictional transfer data and rejected marginal counts as sufficient. See docs/research/2026-12-03-honors-puzzle/SUMMARY.md for exact evidence, UI observations, limits and proposed refinements. No honors content changes in this pass.
+
+Teacher concurrently found Cross2's in-picture handoff did not feel like Next. Added explicit Next beneath the seed tray for Cross2/3, with disabled sample-count guidance; updated the picture button wording to match. Verified0→10→100 gating and transition to the existing reflection in notation-qa.163 tests/build pass; preview remains running. Human novice timing/learning remains unvalidated.
