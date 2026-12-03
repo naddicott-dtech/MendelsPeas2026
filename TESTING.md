@@ -4,7 +4,7 @@ Updated 2026-12-03. All browser trial answers were synthetic; no student records
 
 ## Automated checks
 
-`npm test`: 143 tests in five files.
+`npm test`: 151 tests in six files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
 - Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
@@ -156,3 +156,16 @@ New locators: `use-results`, `completed-experiment`, `checkpoint-stage`, `sampli
 [Trial summary](docs/research/2026-12-03-small-window/SUMMARY.md) and [student notes](docs/research/2026-12-03-small-window/student.md): one fresh synthetic learner, 700×850 throughout, frozen code 9695a77, completed debrief. Screenshot reviewed by root confirms three actual-data rows, checked model, question and response together. Full provenance required a reopen; final evidence selector required an upward scroll. No human learning/pacing claims.
 
 After the trial, changed the fertilization graphic to follow one gene. Discovery tests now cover self/cross × core/honors × all five phases, checking two hidden copies per parent diagram and exactly one per transmitted contribution, with no genotype text or masking. Root UI check in isolated trial flower-copy-qa: observed initial spinning circle, completed two-copy seed, and replay restarting with contributions hidden at the source. Reduced motion showed both contributions in the finished seed with animation:none; 700px viewport had no horizontal overflow. Saved [finished diagram](docs/qa/single-copy-fertilization.png). Replayed Cross 1 in synthetic breeding-collection: two source circles and two single-copy destinations, previous 100 counts preserved. Test tabs closed after checks. Honors render structure is automated coverage; honors RF workflow was not replayed for this graphics change.
+
+
+## Connected harvest and direct interaction, 2026-12-03
+
+Automated additions: picture actions enforce ordinary/typed/honors prediction gates; first 10, next 90 and subsequent batch behavior persists through replay; disabled targets and held keyboard events cannot activate; pod grouping preserves exact latest-batch identity/order; only the egg parent carries cross offspring; self-pollination retains one parent; attached pod IDs match the actual tray individuals. Existing genetics, history/report and secrecy checks still pass. Final 151 tests and production build pass.
+
+UI checks used synthetic `art-pass-1203` (seed317) plus existing `scrolling-1203` (seed317). First trial: incomplete prediction exposes an aria-disabled target and remains in choose; after both predictions, clicking the seed plants, Space grows, clicking the flower fertilizes, clicking the new seed collects ten, and clicking the pod-bearing plant adds ninety. Corrected SVG tabindex casing after a keyboard-focus failure; enabled Enter/Space then worked. Browser automation refuses activation of an aria-disabled target; its event-handler guard is separately unit-tested.
+
+Existing Cross 2: actual mixed colors/shapes appeared in attached/opened pods. DOM check found zero pods on pollen donor and five on egg parent. Next pods changed the displayed group while the tray’s ordered IDs stayed identical. Existing synthetic session was switched to honors through visible controls solely to inspect tall/short artwork: recorded prediction, planted, grew, fertilized, collected ten then 500 (510 total). Short-plant branches were spread after root spotted overlapping pods. RF calculation was not retested; underlying genetics were untouched. This fixture now includes that synthetic honors harvest.
+
+At 700×850 and 390×844 there was no horizontal page overflow. On the narrowest view the SVG annotations become small; parent labels and action cues remain HTML text, and enlarged seed/trait data remain available below. Reduced motion produced animation:none for pod growth, magnifier and flying peas; finished peas remained visible. Temporary viewport reset verified, test tabs closed. Normal teacher session untouched; local preview stays running.
+
+See [visual comparison and screenshots](docs/qa/art-pass/REVIEW.md). This pass is functional/visual QA, not a new novice-learning or classroom-timing study. New locator: `scene-action` (one or two SVG targets, scoped by experiment), plus `parent-plant`, `attached-pod`, `pod-caption`; pod browsing has accessible Previous/Next harvested pods names. Existing button locators still work. Follow-up novice discovery testing of direct interactions remains useful.

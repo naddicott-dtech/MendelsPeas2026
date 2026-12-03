@@ -1,3 +1,4 @@
+import { nextGardenAction } from "./gardenActions";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { aggregateCounts, phenotype, type Seed } from "./genetics";
@@ -850,10 +851,12 @@ export function ExperimentPanel({
 }) {
   const [tray, setTray] = useState(false),
     [page, setPage] = useState(0),
-    [replay, setReplay] = useState(0);
+    [replay, setReplay] = useState(0),
+    [podPage, setPodPage] = useState(0);
   const scene = useRef<HTMLDivElement>(null),
     previousPhase = useRef(e.phase),
     previousTotal = useRef(e.offspring.length);
+  useEffect(() => setPodPage(0), [e.id]);
   function seeCounts() {
     const results = scene.current?.querySelector<HTMLElement>(
       '[data-testid="results"]',
@@ -867,7 +870,7 @@ export function ExperimentPanel({
   useEffect(() => {
     if (e.offspring.length > previousTotal.current) {
       scene.current
-        ?.querySelector('[data-testid="harvest-display"]')
+        ?.querySelector('[data-testid="garden-scene"]')
         ?.scrollIntoView({
           block: "start",
           behavior: s.reduceMotion ? "instant" : "smooth",
@@ -876,6 +879,7 @@ export function ExperimentPanel({
         ?.querySelector<HTMLButtonElement>('[data-testid="see-counts"]')
         ?.focus({ preventScroll: true });
     }
+    if (e.offspring.length !== previousTotal.current) setPodPage(0);
     previousTotal.current = e.offspring.length;
   }, [e.offspring.length, s.reduceMotion]);
   useEffect(() => {
@@ -906,6 +910,12 @@ export function ExperimentPanel({
       phase: value,
       firstPrediction: e.firstPrediction ?? { ...e.prediction },
     });
+  const gardenAction = nextGardenAction(e);
+  const runGardenAction = () => {
+    if (gardenAction.disabled) return;
+    if (gardenAction.phase) phase(gardenAction.phase);
+    else if (gardenAction.count) onHarvest(gardenAction.count);
+  };
   const candidates = e.offspring.slice(page * 12, page * 12 + 12);
   return (
     <div
@@ -928,7 +938,8 @@ export function ExperimentPanel({
             : "garden-stage"
         }
       >
-        <Garden experiment={e} onSeeCounts={seeCounts} replay={replay}>
+        <Garden experiment={e} onSeeCounts={seeCounts} replay={replay}
+          action={gardenAction} onAction={runGardenAction} podPage={podPage} onPodPage={setPodPage}>
           {onReview && e.offspring.length >= 100 && (
             <div class="checkpoint-handoff">
               <p>
@@ -980,8 +991,8 @@ export function ExperimentPanel({
             <button
               class="button primary"
               data-testid="plant-seeds"
-              disabled={!ready || (honors && !e.prediction.reason.trim())}
-              onClick={() => phase("planted")}
+              disabled={gardenAction.disabled}
+              onClick={runGardenAction}
             >
               {e.parents[0].id === e.parents[1].id
                 ? "Plant this seed"
@@ -1007,7 +1018,7 @@ export function ExperimentPanel({
           <button
             class="button primary"
             data-testid="grow-plants"
-            onClick={() => phase("grown")}
+            onClick={runGardenAction}
           >
             Grow to flowering plants
           </button>
@@ -1016,7 +1027,7 @@ export function ExperimentPanel({
           <button
             class="button primary"
             data-testid="fertilize"
-            onClick={() => phase("fertilized")}
+            onClick={runGardenAction}
           >
             {e.parents[0].id === e.parents[1].id
               ? "Self-pollinate the flowers"

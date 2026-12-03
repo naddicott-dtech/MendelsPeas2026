@@ -472,7 +472,7 @@ legend {
 .garden-art {
   display: block;
   width: 100%;
-  max-height: 300px;
+  max-height: 330px;
 }
 .garden-art text {
   font:
@@ -952,7 +952,7 @@ dialog::backdrop {
 }
 @keyframes plant-seed {
   from {
-    transform: translateY(-95px);
+    transform: translateY(-81px);
   }
   to {
     transform: translateY(0);
@@ -2543,4 +2543,44 @@ dialog::backdrop {
   background-color: var(--paper);
   font: inherit;
   color: inherit;
+}
+
+/* Botanical garden: direct targets share the lesson gates with the buttons. */
+.garden-art .pod-number { font-size: 11px; font-weight: 650; }
+.scene-target { cursor: pointer; outline: none; }
+.scene-target > rect { stroke: #618356; stroke-width: 2; stroke-dasharray: 5 6; stroke-opacity: .35; }
+.scene-target.available:hover > rect,
+.scene-target.available:focus-visible > rect { stroke-opacity: 1; stroke-width: 3; fill: #bed8aa18; }
+.scene-target.locked { cursor: default; }
+.scene-target.locked > rect { stroke-opacity: .15; }
+.scene-target:focus-visible > rect { stroke-opacity: 1; stroke-width: 3; }
+.scene-action-bar { padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; align-items: baseline; background: #e7efdd; border-top: 1px solid #d1dfc5; }
+.scene-action-bar strong { font-size: 16px; }
+.scene-action-bar span { font-size: 14px; color: #496144; }
+.pod-caption { padding: 12px 16px; text-align: center; border-top: 1px solid #d5dfc6; font-size: 14px; }
+.pod-caption small { display: block; font-size: 12px; color: #5a705c; margin-top: 6px; }
+.pod-browse { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+.pod-browse button { border: 1px solid #aabd96; border-radius: 5px; padding: 7px 10px; color: #355632; background: #fffdf2; font: inherit; cursor: pointer; }
+.pod-browse button:disabled { opacity: .4; cursor: default; }
+.phase-harvested .harvest-display { position: relative; }
+.phase-harvested .harvest-display::before { content: '↓'; display: block; color: #688452; font-size: 24px; line-height: 1; margin-bottom: 8px; }
+.pod-ripen { animation: ripen-pod 1.1s ease-out both; transform-origin: 0 0; }
+.flower-fade { opacity: 0; animation: flower-fade .65s ease-out both; }
+.pod-magnifier { animation: appear .45s .75s both; }
+@keyframes ripen-pod { 0% { opacity: 0; transform: scaleY(.08); } 35% { opacity: 1; } 100% { opacity: 1; transform: scaleY(1); } }
+@keyframes flower-fade { 0%, 30% { opacity: 1; } 100% { opacity: 0; } }
+@media (max-width: 540px) {
+  .pod-browse { gap: 6px; font-size: 12px; }
+  .pod-browse button { padding: 8px 6px; }
+  .scene-action-bar { text-align: center; }
+}
+
+.pod-ripen .pod-shell { animation: pod-mature 1.5s ease-out both; }
+.seed-to-tray { opacity: 0; animation: seed-to-tray .7s ease-in both; }
+@keyframes pod-mature { from { fill: #86aa67; } to { fill: #d8d59d; } }
+@keyframes seed-to-tray {
+  0% { opacity: 0; transform: translate(0,0); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--seed-dx),var(--seed-dy)); }
 }

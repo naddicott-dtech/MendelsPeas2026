@@ -8,7 +8,7 @@ Independent local Git repository on main. Latest implementation includes staged 
 
 Latest completed pass: peas and per-trait counts share one frame; optional joint counts and collapsed prediction review. The investigation now exposes a seed collection drawn from every core/custom harvest, including wrinkled-yellow Cross2 children and individually distinct starter-self offspring. New descendants can be used in further crosses. Selection uses visible appearance and original collection order, with no hidden-genotype preference or purity labels. The original repeat-pattern completion gate was browser-verified, clarified in wording, and given an optional75/25 shape hint. A repeat remains a valid experiment but does not fulfill the report challenge.
 
-Latest animation build passes; 143 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
+Latest connected-harvest build passes; 151 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
 
 ## Resume preview
 
@@ -19,7 +19,7 @@ Useful test fixture: `http://127.0.0.1:5173/?trial=breeding-collection&studySeed
 ## Remaining design proposals
 
 - Harmonize shared field feedback and footer next-action targeting.
-- Next art-pass proposal: reference-based plant/pod geometry, actual offspring shown within attached pods, more pods after larger harvests, and accessible direct manipulation. Neal requested references and a plan before implementation.
+- Connected garden art/direct interaction is implemented below. A fresh learner test of discovering the scene targets is still useful.
 
 ## Study caveats and teacher boundaries
 
@@ -52,3 +52,10 @@ Neal then identified the apparent four-allele transfer in self-pollination. Fert
 ## Honors puzzle spoiler correction, 2026-12-03
 
 Removed the linked shape–height answer and the independent shape–color clue from About. New neutral text invites investigating inheritance together. SPEC.md’s Honors route records Neal’s requirement that students identify linked versus unlinked pairings from testcross evidence, along with his original Punnett demo reference. Full honors spoiler audit, decision checkpoint and reveal timing remain pending; this change does not claim to implement them. Neal has not yet personally tested honors. Continue art-pass planning separately.
+
+
+## Connected garden art and direct interaction, 2026-12-03
+
+Neal approved the art/interactivity proposal and requested a Luna visual comparison. Luna was unavailable; he explicitly approved gpt-6.1-terra instead. New botanical SVGs connect actual sampled peas in hanging pods to the tray, including an enlarged opened pod and larger-harvest flower-to-pod growth. Only the egg parent grows the cross offspring pods. Direct seed/pot/plant/flower targets share prediction gates with retained buttons and support Enter/Space. No genetics changes or new required lesson questions.
+
+Terra compared initial and revised artifacts with the photographic reference: all YES, medium confidence. Its initial large/regular-pod observation prompted smaller pods and varied angles/spacing; root reviewed the references and results. Final mixed and short-honors variants had no further substantive mismatch flagged. This is a visual heuristic, not anatomical certification or learner evidence. See docs/qa/art-pass/REVIEW.md and TESTING.md. The full honors spoiler/decision review remains a separate pending task. The local preview remains running.
