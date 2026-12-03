@@ -28,3 +28,7 @@ Useful test fixture: `http://127.0.0.1:5173/?trial=breeding-collection&studySeed
 Four frozen-version synthetic A/B walkthroughs and a later focused collection-layout check are complete. They found actionable lookup/continuity demands but establish neither a winning layout nor learning or human memory effects. See research/SUMMARY via the link in TESTING.md.
 
 Neal values wrong initial guesses when students recognize and explain the mismatch; revisions must preserve their history. Penetrance is optional curiosity and is not a recall/assessment expectation even for Honors. No future task, publication, remote repository creation, or new agents should run while paused.
+
+## GitHub synchronization, 2026-12-03
+
+Neal supplied and authorized synchronization with https://github.com/naddicott-dtech/MendelsPeas2026. The remote MIT license commit was merged into the complete local history. Development otherwise remains paused, and the local preview remains stopped. Hosting has not been deployed.

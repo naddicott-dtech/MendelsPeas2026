@@ -100,7 +100,7 @@ The report includes RF setting, data, prediction, chosen categories, calculation
 
 ## Implementation and remaining validation
 
-Preact + TypeScript + Vite; pure genetics engine; separate lesson state/report logic, garden graphics, controls, and ancestry view. Static output uses a relative base suitable for a GitHub Pages project path. This is an independent local Git repository; no remote or public deployment has been created.
+Preact + TypeScript + Vite; pure genetics engine; separate lesson state/report logic, garden graphics, controls, and ancestry view. Static output uses a relative base suitable for a GitHub Pages project path. This is an independent Git repository, connected to [MendelsPeas2026 on GitHub](https://github.com/naddicott-dtech/MendelsPeas2026) on 2026-12-03. No hosted deployment has been created.
 
 See TESTING.md for verification evidence and the locator map. Virtual students can find workflow failures and wording friction; they cannot establish real learning, novice cognitive load, or a 60-minute completion time. Neal's live review is already informing the prototype. A classroom pilot remains necessary.
 
