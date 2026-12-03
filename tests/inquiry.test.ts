@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   commitReview,
+  cross2NextActions,
+  reviewReady,
   debriefComplete,
   debriefModelChecked,
   finishDebrief,
@@ -179,5 +181,37 @@ describe("evidence checkpoints", () => {
     expect(debriefComplete(s)).toBe(false);
     expect(reportText(s)).toContain("My old Cross 2 explanation");
     expect(reportText(s)).toContain("My old final claim");
+  });
+});
+
+
+describe("Cross 2 tells students exactly what is unfinished", () => {
+  it("identifies idk without rejecting the other filled answer, then clears each blocker", () => {
+    const s = fixture();
+    s.notes = { reviewReason: "idk", sampleSize: "there are more of them" };
+    expect(cross2NextActions(s).map(a => a.target)).toEqual(["review-keep", "review-reason"]);
+    s.notes.reviewChoice = "keep";
+    expect(cross2NextActions(s).map(a => a.target)).toEqual(["review-reason"]);
+    expect(reviewReady(s)).toBe(false);
+    s.notes.reviewReason = "I noticed both colors, but I am unsure how the yellow starter made green peas.";
+    expect(cross2NextActions(s)).toEqual([]);
+    expect(reviewReady(s)).toBe(true);
+  });
+  it("names missing revision keys and sample response, and respects a previously recorded decision", () => {
+    let s = fixture();
+    s.notes = { reviewChoice: "revise", reviewReason: "The yellow starter made green children." };
+    expect(cross2NextActions(s).map(a => a.target)).toEqual(["review-shape", "review-color", "answer-sampleSize"]);
+    s.notes.reviewShape = "round";
+    s.notes.reviewColor = "yellow";
+    s = commitReview(s);
+    s.notes.reviewReason = "idk";
+    expect(cross2NextActions(s).map(a => a.target)).toEqual(["answer-sampleSize"]);
+  });
+  it("reports the actual expanded sample instead of silently calling 300 offspring 100", () => {
+    let s = fixture();
+    s = harvest(s, getExperiment(s, "cross-2"), 200);
+    s.notes.sampleSize = "there are more of them";
+    expect(reportText(s)).toContain("Compare the first 10 with all 300 offspring.");
+    expect(reportText(s)).not.toContain("Compare the first 10 with all 100 offspring.");
   });
 });

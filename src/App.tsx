@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import { HonorsDecision } from "./HonorsDecision";
 import { honorsReady } from "./honorsInquiry";
 import { SavedSeedPicker } from "./SavedSeedPicker";
@@ -9,6 +10,7 @@ import {
 } from "./EvidenceCheckpoints";
 import {
   commitReview,
+  cross2NextActions,
   reviewReady,
   debriefComplete,
   debriefModelChecked,
@@ -184,7 +186,7 @@ export function App() {
   function next(
     step: number,
     ready: boolean,
-    hint: string,
+    hint: ComponentChildren,
     label = "Continue",
   ) {
     return (
@@ -198,9 +200,9 @@ export function App() {
           {label}
         </button>
         {!ready && (
-          <p class="gate-hint" role="status">
+          <div class="gate-hint" role="status">
             {hint}
-          </p>
+          </div>
         )}
       </div>
     );
@@ -627,7 +629,18 @@ export function App() {
                   s.step === 2 && !bothColors
                     ? "Collect until you have observed both colors so each can be used in the next crosses."
                     : s.step === 3
-                      ? "Choose keep or revise, explain your decision, and compare the sample sizes."
+                      ? <>
+                          <strong>To continue:</strong>
+                          <ul class="remaining-actions">
+                            {cross2NextActions(s).map(({target, message}) => <li key={target}>
+                              <button class="text-button" onClick={() => {
+                                const field = document.getElementById(target);
+                                field?.focus({ preventScroll: true });
+                                field?.scrollIntoView({ block: "center", behavior: s.reduceMotion ? "instant" : "smooth" });
+                              }}>{message}</button>
+                            </li>)}
+                          </ul>
+                        </>
                       : s.step === 4
                         ? debriefModelChecked(s)
                           ? "Write your evidence explanation, then select Record my explanation."

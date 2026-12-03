@@ -11,7 +11,7 @@ import {
   modelFieldProblem,
   modelReady,
   noteReady,
-  noteLabels,
+  sampleSizePrompt,
   predictionLines,
   upgradePrediction,
   type Prediction,
@@ -175,9 +175,12 @@ export function SamplingReflection({
         <div class="checkpoint-task">
           <TextAnswer
             id="answer-sampleSize"
-            label={noteLabels.sampleSize}
+            label={sampleSizePrompt(all.total)}
             value={s.notes.sampleSize ?? ""}
             onChange={onChange}
+            error={s.notes.sampleSize?.trim() && !noteReady(s.notes.sampleSize)
+              ? "A placeholder alone does not describe your thinking. Name a percentage that changed or stayed similar, then say what you think a larger sample changes."
+              : undefined}
           />
           <Help topic="sampling" label="Thinking about sample size" />
         </div>
@@ -282,6 +285,7 @@ export function ModelReview({
                       <input
                         type="radio"
                         name="review-choice"
+                        id={"review-" + value}
                         data-testid={"review-" + value}
                         checked={s.notes.reviewChoice === value}
                         onChange={() =>
@@ -316,6 +320,9 @@ export function ModelReview({
                 label="Which result supports your decision—or leaves you unsure? Explain what you are keeping or changing."
                 value={s.notes.reviewReason ?? ""}
                 onChange={(v) => setNote("reviewReason", v)}
+                error={s.notes.reviewReason?.trim() && !noteReady(s.notes.reviewReason)
+                  ? "“idk” or another placeholder alone does not tell us what you noticed yet. Point to one result, or say what about it leaves you unsure. Try: ‘I noticed ___, but I am unsure why ___.’"
+                  : undefined}
               />
               <p class="small muted">
                 Continue records this decision. Cross 3 has a different child:

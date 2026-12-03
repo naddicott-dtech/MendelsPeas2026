@@ -201,3 +201,9 @@ Teacher correction: a single shuffle followed by simultaneous pollen/egg departu
 ### Cross 2/3 must visibly end with a next step — 2026-12-03
 
 Teacher found the picture-frame “Use these results” handoff did not feel like navigation, particularly after scrolling to save seeds. Both crossings now have an explicit Next control below the entire experiment/tray, disabled with a sample-count hint until100 offspring. The in-picture handoff uses the same Next wording. Activating either still collapses the completed garden and opens the existing reflection beside its evidence. Saving seeds is optional and never a gate. No reflection requirements changed.
+
+### Explain a blocked Continue at Cross 2 — 2026-12-03
+
+Teacher's mock struggling learner filled the review with `idk` and sampling response with “there are more of them,” then could not see why Continue stayed disabled. The existing non-placeholder check rejects `idk`, `n/a`, question marks or periods alone; it is not semantic assessment and does accept the latter sampling response. Do not imply that a filled field has been scientifically graded.
+
+The keep/revise checkpoint now shows inline feedback on a rejected placeholder, including a sentence starter for a specific uncertainty. Continue lists only unfinished requirements, with focus/scroll links to the relevant choices or fields. Missing Keep/Revise or revised keys are named explicitly. Specific uncertainty remains valid, and keeping an incorrect but previously runnable model remains possible. Gate criteria and immutable committed guesses are unchanged. Sampling prompt and report use the actual Cross2 sample total, including300 or more.

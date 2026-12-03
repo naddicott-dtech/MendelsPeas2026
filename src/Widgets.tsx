@@ -410,12 +410,14 @@ export function TextAnswer({
   onChange,
   id,
   placeholder,
+  error,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   id: string;
   placeholder?: string;
+  error?: string;
 }) {
   return (
     <label class="field" for={id}>
@@ -424,6 +426,8 @@ export function TextAnswer({
         id={id}
         data-testid={id}
         rows={3}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={error ? `${id}-feedback` : undefined}
         value={value}
         onInput={(ev) => onChange(ev.currentTarget.value)}
         placeholder={
@@ -431,6 +435,7 @@ export function TextAnswer({
           "Explain what you think. A specific uncertainty is useful, too."
         }
       />
+      {error && <span class="field-feedback" id={`${id}-feedback`} role="status">{error}</span>}
     </label>
   );
 }

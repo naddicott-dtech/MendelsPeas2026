@@ -2670,3 +2670,9 @@ dialog::backdrop {
 .recorded-honors-choice p { margin-bottom: 0; }
 .honors-explanation { margin: 1.5rem 0; }
 @media (max-width: 520px) { .honors-evidence { grid-template-columns: 1fr; } }
+
+.field-feedback { display: block; color: #71521c; background: #faf3df; padding: .65rem .8rem; border-left: 3px solid #b69145; font-size: .9rem; line-height: 1.5; }
+.field textarea[aria-invalid="true"] { border-color: #b69145; }
+.remaining-actions { margin: .35rem 0 0; padding-left: 1.2rem; }
+.remaining-actions li + li { margin-top: .4rem; }
+.remaining-actions button { text-align: left; white-space: normal; }

@@ -85,3 +85,7 @@ Selfing now visibly rerolls twice in sequence: pollen draw → pollen waits at f
 Fresh synthetic honors learner: correct pair before clue/reveal; help-supported concrete tester reasoning before reveal; correctly switched to shape+color on closed-page fictional transfer data and rejected marginal counts as sufficient. See docs/research/2026-12-03-honors-puzzle/SUMMARY.md for exact evidence, UI observations, limits and proposed refinements. No honors content changes in this pass.
 
 Teacher concurrently found Cross2's in-picture handoff did not feel like Next. Added explicit Next beneath the seed tray for Cross2/3, with disabled sample-count guidance; updated the picture button wording to match. Verified0→10→100 gating and transition to the existing reflection in notation-qa.163 tests/build pass; preview remains running. Human novice timing/learning remains unvalidated.
+
+## Explain Cross 2's disabled Continue, 2026-12-03
+
+Teacher's mock `idk` response exposed silent placeholder rejection. Added inline, accessible feedback and a precise linked list of unfinished requirements beside Continue; no new prose grading rules. Specific uncertainty enables progression even with the same wrong model. Dynamic sample-size prompt/report now say300 when appropriate. Browser reproducer and167 tests/build pass; see TESTING.md. Preview remains running.

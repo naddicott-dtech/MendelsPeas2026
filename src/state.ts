@@ -576,6 +576,9 @@ export function coreComplete(s: Session): boolean {
     )
   );
 }
+export function sampleSizePrompt(total?: number): string {
+  return `Compare the first 10 with ${total ? `all ${total} offspring` : "your full sample"}. Which percentages changed or stayed stable? Why trust a larger sample more?`;
+}
 export const noteLabels: Record<string, string> = {
   truebreeding:
     "Which starter appears true breeding for BOTH traits? What did your self-crosses show?",
@@ -583,8 +586,7 @@ export const noteLabels: Record<string, string> = {
     "How did Cross 1 compare with your prediction? What might explain the color and shape patterns?",
   cross2:
     "Does Cross 2 fit your proposed alleles? Use the counts to explain or revise your model.",
-  sampleSize:
-    "Compare the first 10 with all 100 offspring. Which percentages changed or stayed stable? Why trust a larger sample more?",
+  sampleSize: sampleSizePrompt(),
   cross3:
     "Compare Cross 2 and Cross 3. What changed, what stayed similar, and what does this tell you?",
   custom:
@@ -752,7 +754,7 @@ export function reportText(s: Session): string {
     if (key.startsWith("honors") && s.route !== "honors" && !s.notes[key])
       continue;
     if (key === "custom" && !s.notes[key]) continue;
-    lines.push(prompt, s.notes[key]?.trim() || "(not yet answered)");
+    lines.push(key === "sampleSize" ? sampleSizePrompt(s.experiments["cross-2"]?.offspring.length) : prompt, s.notes[key]?.trim() || "(not yet answered)");
     if (s.firstNotes[key] && s.firstNotes[key] !== s.notes[key])
       lines.push(`Earlier response: ${s.firstNotes[key]}`);
     lines.push("");

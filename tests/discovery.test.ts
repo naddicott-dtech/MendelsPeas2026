@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { h } from "preact";
 import { Garden } from "../src/Garden";
+import { TextAnswer } from "../src/Widgets";
 import { makeCoreStarters, makeHonorsFounders } from "../src/genetics";
 import { makeExperiment, type Phase } from "../src/state";
 // Expand pure scene components into their rendered element tree. Never inspect
@@ -84,4 +85,18 @@ describe("discovery scene does not reveal genes through an animation layer", () 
           },
         );
       }
+});
+
+
+it("attaches placeholder feedback to its text field and removes it when resolved", () => {
+  const render = (error?: string) => h(TextAnswer, { id: "review-reason", label: "Explain", value: "idk", onChange: () => {}, error });
+  const nodes = elements(render("Name one result or a specific uncertainty."));
+  const field = nodes.find(n => n.type === "textarea")!;
+  expect(field.props["aria-invalid"]).toBe("true");
+  expect(field.props["aria-describedby"]).toBe("review-reason-feedback");
+  expect(nodes.find(n => n.props.id === "review-reason-feedback")?.props.role).toBe("status");
+  expect(text(render("Name one result or a specific uncertainty."))).toContain("Name one result");
+  const resolved = elements(render());
+  expect(resolved.find(n => n.type === "textarea")?.props["aria-invalid"]).toBeUndefined();
+  expect(resolved.some(n => n.props.id === "review-reason-feedback")).toBe(false);
 });

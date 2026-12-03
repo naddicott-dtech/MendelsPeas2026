@@ -73,6 +73,36 @@ export function commitReview(s: Session): Session {
 export function reviewReady(s: Session): boolean {
   return !!commitReview(s).modelReview;
 }
+/** Mirror the Cross 2 gate with actionable, field-specific guidance. */
+export function cross2NextActions(s: Session): { target: string; message: string }[] {
+  const actions: { target: string; message: string }[] = [];
+  const e = getExperiment(s, "cross-2");
+  if (e.offspring.length < 100)
+    actions.push({ target: "main", message: `Collect at least 100 offspring (${e.offspring.length} collected).` });
+  if (!s.modelReview) {
+    const p = upgradePrediction(e.firstPrediction ?? e.prediction);
+    const choice = s.notes.reviewChoice;
+    if (!["keep", "revise"].includes(choice))
+      actions.push({ target: "review-keep", message: "Choose Keep my key or Revise my dominance idea." });
+    else {
+      const shape = choice === "keep" ? p.shapeDominant : s.notes.reviewShape;
+      const color = choice === "keep" ? p.colorDominant : s.notes.reviewColor;
+      if (!["round", "wrinkled"].includes(shape))
+        actions.push({ target: choice === "revise" ? "review-shape" : "review-revise", message: "Choose a shape dominance idea under Revise." });
+      if (!["yellow", "green"].includes(color))
+        actions.push({ target: choice === "revise" ? "review-color" : "review-revise", message: "Choose a color dominance idea under Revise." });
+    }
+    if (!noteReady(s.notes.reviewReason))
+      actions.push({ target: "review-reason", message: s.notes.reviewReason?.trim()
+        ? "Expand your keep/revise explanation: name one result or a specific uncertainty. A placeholder alone does not count."
+        : "Explain your keep/revise decision using one result, or say what about it leaves you unsure." });
+  }
+  if (!noteReady(s.notes.sampleSize))
+    actions.push({ target: "answer-sampleSize", message: s.notes.sampleSize?.trim()
+      ? "Expand your sample-size response: describe a percentage you noticed and your thinking. A placeholder alone does not count."
+      : "Compare the first 10 with your full sample and explain your thinking about sample size." });
+  return actions;
+}
 export function starterModelFeedback(
   s: Session,
   model: Prediction,
