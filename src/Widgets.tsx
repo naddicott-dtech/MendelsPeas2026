@@ -438,6 +438,7 @@ export function SelectField({
   id,
   options,
   disabled = false,
+  placeholder = "Choose a prediction",
 }: {
   label: string;
   value: string;
@@ -445,6 +446,7 @@ export function SelectField({
   id: string;
   options: [string, string][];
   disabled?: boolean;
+  placeholder?: string;
 }) {
   return (
     <label class="field" for={id}>
@@ -456,7 +458,7 @@ export function SelectField({
         onChange={(ev) => onChange(ev.currentTarget.value)}
         disabled={disabled}
       >
-        <option value="">Choose a prediction</option>
+        <option value="">{placeholder}</option>
         {options.map(([v, l]) => (
           <option value={v}>{l}</option>
         ))}
@@ -1071,7 +1073,7 @@ export function ExperimentPanel({
             <p class="small muted">
               {e.id === "cross-1"
                 ? "One yellow and one green offspring are saved automatically when available."
-                : "You can save individual offspring for later crosses."}
+                : "All of these offspring remain in your seed collection. You can save favorites for later crosses now."}
             </p>
             <button
               class="button small"

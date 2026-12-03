@@ -6,6 +6,7 @@ import {
   type Seed,
 } from "./genetics";
 import { Pea } from "./Garden";
+import { SeedCollection } from "./SeedCollection";
 import {
   ExperimentPanel,
   Help,
@@ -252,7 +253,7 @@ export function App() {
                 "Change one parent. Look again.",
                 s.route === "honors"
                   ? "Do some genes travel together?"
-                  : "Design a different outcome.",
+                  : "What will you grow next?",
                 "The story your evidence tells.",
               ][s.step]
             }
@@ -858,9 +859,37 @@ function CustomGarden({
     <section class="custom-garden">
       <p class="lead narrow">
         {required
-          ? "Choose parents that could produce a pattern you have not seen yet. You can use a saved offspring—even the same seed in both pots."
-          : "Any saved offspring can become a parent. Try another pair, save a child, and continue for as many generations as you like."}
+          ? "Your earlier crosses are the beginning of a garden. Choose seeds, cross them, and use their offspring to explore your next question. You can keep going for more generations."
+          : "Choose from any of your earlier harvests. Cross two seeds, self-pollinate one, or save a child and keep growing new generations."}
       </p>
+      {required && (
+        <aside class="breeding-challenge">
+          <strong>One cross for your report</strong>
+          <p>
+            Document a cross that produces a pattern you have not seen yet. You
+            can try other crosses along the way; each stays in your record.
+          </p>
+          <details class="challenge-hint">
+            <summary>Need a starting idea?</summary>
+            <p>
+              Could you produce roughly 75% round and 25% wrinkled? Use your
+              allele model to think about possible parents. Different random
+              counts alone do not make a new pattern.
+            </p>
+          </details>
+        </aside>
+      )}
+      <SeedCollection
+        expanded={!e}
+        session={s}
+        onSave={(seed) =>
+          setSession((prev) =>
+            prev.savedSeeds.some((p) => p.id === seed.id)
+              ? prev
+              : { ...prev, savedSeeds: [...prev.savedSeeds, seed] },
+          )
+        }
+      />
       <details class="parent-picker" open={!e}>
         <summary>
           {e
@@ -952,7 +981,7 @@ function CustomGarden({
           <p>
             {isDifferent(e, s)
               ? "Explain how your parent choices account for the offspring."
-              : "The exact counts differ by chance, but the underlying proportions are the same. Try crossing two saved offspring, or self-pollinating one. Your first experiment stays in the report."}
+              : "This cross is saved for exploration, but it does not meet the report challenge. Different random counts alone do not make a new pattern. Try another pair from your seed collection."}
           </p>
         </aside>
       )}

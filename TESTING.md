@@ -4,7 +4,7 @@ Updated 2026-12-02. All browser trial answers were synthetic; no student records
 
 ## Automated checks
 
-`npm test`: 125 tests in four files.
+`npm test`: 126 tests in four files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
 - Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
@@ -103,3 +103,11 @@ Teacher review found two related presentation issues: the full prediction animat
 Root reproduced the old 700 × 850 gap, checked the revised layout at 700 pixels and 390 pixels (including expanded joint data), and confirmed no horizontal page overflow. Saved original predictions, first-ten data, cumulative totals and reloaded state remained intact. A focused synthetic learner counted the ten pictured peas, read the matching per-trait percentages, collected exactly 90 more, and reopened both optional reviews. Its initial run was wide; a separate verified 700 × 850 check is explicitly documented. See [focused notes](docs/research/2026-12-02-punnett/collection-layout.md) and [screenshot](docs/qa/collection-traits.jpg).
 
 In that synthetic sample, the first ten were 30% round / 40% yellow; all hundred were 48% / 48%, against 50% / 50% predictions. The joint breakdown remained 22/26/26/26. These checks establish faithful display and interaction, not real learner comprehension or a layout effect. All 125 existing tests and the production build pass. Honors was not replayed end to end for this layout change.
+
+## Seed collection and repeat-cross gate
+
+A new pure selection test verifies that matching-looking individuals are collected in observed order without favoring homozygous hidden alleles, are not duplicated, and cannot be invented for an unobserved appearance.
+
+Root browser check (`trial=breeding-collection`, seed317): saved a wrinkled-yellow Cross 2 child and two distinct round-yellow starter-self offspring; all appeared with correct sources in both parent lists. Repeated the original yellow self-cross, collected100, and entered an explanation: the report button remained disabled. Then self-pollinated the saved wrinkled-yellow child, collected100 (75 wrinkled yellow /25 wrinkled green in this sample), and explained the new pattern: the report button enabled. Saved a child from that custom cross and selected it for both contributions in a subsequent cross; planting still required a prediction. The collection fit700pixels without horizontal overflow. Viewport reset. No actual learner data were used, and no new virtual-student learning claim is made.
+
+Production build and126 tests pass. Screenshot: [seed collection](docs/qa/seed-collection.jpg). Work paused at Neal's request; see HANDOFF.md.

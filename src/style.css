@@ -2276,3 +2276,87 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+.seed-collection {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0;
+  background: #f1f5e8;
+}
+.seed-collection > .field {
+  max-width: 640px;
+}
+.collection-appearances {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.collection-appearance {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 10px;
+  text-align: center;
+}
+.collection-appearance h4 {
+  margin: 6px 0;
+  text-transform: capitalize;
+  font-size: 15px;
+}
+.collection-appearance p {
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.collection-appearance .button {
+  white-space: normal;
+}
+.collection-notice {
+  margin: 14px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.collection-notice:empty {
+  display: none;
+}
+.seed-collection > .small {
+  margin: 16px 0 0;
+}
+.breeding-ideas {
+  margin: 16px 0 0;
+}
+.breeding-ideas > summary {
+  font-size: 14px;
+}
+.breeding-challenge {
+  border-left: 3px solid #a3b78c;
+  padding: 6px 16px;
+  max-width: 760px;
+}
+.breeding-challenge p {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+@media (max-width: 750px) {
+  .collection-appearances {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .seed-collection {
+    padding: 18px 14px;
+  }
+}
+
+.seed-collection > summary {
+  font-size: 18px;
+}
+.seed-collection[open] > summary {
+  margin-bottom: 18px;
+}
+.challenge-hint {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+}
+.challenge-hint > summary {
+  font-size: 14px;
+}

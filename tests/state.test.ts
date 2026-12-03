@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import {
+  nextCollectableSeed,
   newSession,
   makeExperiment,
   coreSeeds,
@@ -20,13 +21,39 @@ import {
   loadSession,
   STORAGE_KEY,
 } from "../src/state";
-import { phenotype } from "../src/genetics";
+import { makeSeed, phenotype } from "../src/genetics";
 function session() {
   vi.stubGlobal("matchMedia", () => ({ matches: false }));
   return { ...newSession(), rngSeed: 1579 };
 }
 afterEach(() => vi.unstubAllGlobals());
 describe("lesson integrity", () => {
+  it("collects same-looking offspring in observed order without choosing favorable hidden alleles", () => {
+    const e = makeExperiment("self-yellow", "Yellow self", coreSeeds());
+    const mixed = makeSeed({
+      id: "mixed",
+      shape: [1, 1],
+      color: [1, 0],
+      origin: e.title,
+      crossId: e.id,
+    });
+    const pure = makeSeed({
+      id: "pure",
+      shape: [1, 1],
+      color: [1, 1],
+      origin: e.title,
+      crossId: e.id,
+    });
+    e.offspring = [mixed, pure];
+    expect(nextCollectableSeed(e, [], "round", "yellow")).toBe(mixed);
+    expect(nextCollectableSeed(e, [mixed], "round", "yellow")).toBe(pure);
+    expect(
+      nextCollectableSeed(e, [mixed, pure], "round", "yellow"),
+    ).toBeUndefined();
+    expect(nextCollectableSeed(e, [], "wrinkled", "yellow")).toBeUndefined();
+    expect(e.offspring).toEqual([mixed, pure]);
+  });
+
   it("requires an explicit dominance hypothesis; no preselected correct answer", () => {
     const p = emptyPrediction();
     expect(p.shapeDominant).toBe("");

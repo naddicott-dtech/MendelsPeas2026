@@ -248,6 +248,24 @@ export function harvest(s: Session, e: Experiment, n: number): Session {
     }
   return { ...s, experiments: { ...s.experiments, [e.id]: next }, savedSeeds };
 }
+/** Choose by visible appearance and collection order only, never by hidden genotype. */
+export function nextCollectableSeed(
+  experiment: Experiment,
+  saved: readonly Seed[],
+  shape: string,
+  color: string,
+): Seed | undefined {
+  const savedIds = new Set(saved.map((seed) => seed.id));
+  return experiment.offspring.find((seed) => {
+    const visible = phenotype(seed);
+    return (
+      !savedIds.has(seed.id) &&
+      visible.shape === shape &&
+      visible.color === color
+    );
+  });
+}
+
 /** Migration is explicit: a student typing a numeric character is never interpreted as an allele count. */
 export function upgradePrediction(p: Prediction): Prediction {
   if (p.format === 2) return p;
