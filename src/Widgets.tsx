@@ -1130,8 +1130,9 @@ export function ExperimentPanel({
               class="seed-tray"
             >
               <p>
-                Each is a real offspring from this experiment. Matching
-                appearances may hide different genes.
+                All {e.offspring.length} offspring from {e.title}, including
+                earlier collections. “Saved” marks this individual pea; it does
+                not identify matching genes.
               </p>
               <div class="seed-grid">
                 {candidates.map((seed, i) => {
@@ -1147,7 +1148,9 @@ export function ExperimentPanel({
                       <span>
                         {phenotype(seed).shape} {phenotype(seed).color}
                       </span>
-                      <small>{saved ? "Saved" : "Save this seed"}</small>
+                      <small>Seed {page * 12 + i + 1}</small>
+                      <small>{saved ? e.id === "cross-1" && e.offspring.find(p => phenotype(p).color === phenotype(seed).color)?.id === seed.id
+                        ? "Auto-saved for later crosses" : "This pea is saved" : "Save this seed"}</small>
                     </button>
                   );
                 })}

@@ -1,3 +1,5 @@
+import { SavedSeedPicker } from "./SavedSeedPicker";
+import { availableSeeds } from "./seedOrigins";
 import {
   ModelReview,
   DebriefPanel,
@@ -827,10 +829,7 @@ function CustomGarden({
   );
   const [left, setLeft] = useState(""),
     [right, setRight] = useState("");
-  const seeds = [
-    ...coreSeeds(),
-    ...s.savedSeeds.filter((p) => !p.crossId?.startsWith("honors")),
-  ];
+  const seeds = availableSeeds(s);
   const e = s.experiments[active];
   const setExp = (next: Experiment) =>
     setSession((prev) => ({
@@ -899,34 +898,7 @@ function CustomGarden({
           Using the same seed twice means self-pollination. Seeds with the same
           appearance can have different hidden genes.
         </p>
-        <div class="two-fields">
-          {[0, 1].map((side) => (
-            <fieldset>
-              <legend>{side ? "Other parent" : "First parent"}</legend>
-              <div class="parent-options">
-                {seeds.map((p, i) => (
-                  <button
-                    class="seed-choice"
-                    data-testid={
-                      "choose-" + (side ? "right" : "left") + "-" + i
-                    }
-                    aria-pressed={(side ? right : left) === p.id}
-                    onClick={() => (side ? setRight(p.id) : setLeft(p.id))}
-                  >
-                    <Pea seed={p} />
-                    <span>
-                      {phenotype(p).shape} {phenotype(p).color}
-                    </span>
-                    <small>
-                      {p.origin}
-                      {i > 1 ? " · saved seed " + (i - 1) : ""}
-                    </small>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-        </div>
+        <SavedSeedPicker session={s} left={left} right={right} onLeft={setLeft} onRight={setRight}/>
         <button
           class="button primary"
           data-testid="start-custom"
