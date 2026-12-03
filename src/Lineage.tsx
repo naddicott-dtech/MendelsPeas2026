@@ -8,9 +8,15 @@ import { coreSeeds, type Experiment, type Session } from "./state";
 export function Lineage({
   experiment,
   session,
+  prominent = false,
+  tutorial = false,
+  onOpen,
 }: {
   experiment: Experiment;
   session: Session;
+  prominent?: boolean;
+  tutorial?: boolean;
+  onOpen?: () => void;
 }) {
   const [open, setOpen] = useState(false),
     [cross, setCross] = useState(experiment.id);
@@ -66,14 +72,20 @@ export function Lineage({
   return (
     <>
       <button
-        class="text-button"
+        class={
+          prominent
+            ? "button lineage-cta" + (tutorial ? " first-lineage-cue" : "")
+            : "text-button"
+        }
         data-testid="trace-parentage"
+        aria-describedby={tutorial ? "lineage-intro" : undefined}
         onClick={() => {
           setCross(experiment.id);
           setOpen(true);
+          onOpen?.();
         }}
       >
-        Trace parentage
+        {prominent ? "Follow this seed" : "Trace parentage"}
       </button>
       {open && (
         <Modal title={"Parentage · " + e.title} close={() => setOpen(false)}>
@@ -111,5 +123,85 @@ export function Lineage({
         </Modal>
       )}
     </>
+  );
+}
+
+/** Keep the previous cross visible where its selected child becomes a new parent. */
+export function CrossOrigin({
+  experiment: e,
+  session: s,
+  onSeen,
+}: {
+  experiment: Experiment;
+  session: Session;
+  onSeen?: () => void;
+}) {
+  const parents = s.experiments["cross-1"]?.parents ?? coreSeeds();
+  const selected = e.parents[0],
+    tutorial = e.id === "cross-2" && !s.lineageSeen;
+  return (
+    <section
+      class="cross-origin"
+      data-testid="cross-origin"
+      aria-label={"From Cross 1 to " + e.title}
+    >
+      <div class="origin-previous">
+        <span class="eyebrow">Previously · Cross 1</span>
+        <div class="origin-pair">
+          {parents.map((p) => (
+            <div>
+              <Pea seed={p} size={46} />
+              <span>
+                {phenotype(p).shape}
+                <br />
+                {phenotype(p).color}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div class="origin-parent-join" aria-hidden="true" />
+      </div>
+      <div class="origin-direction" aria-hidden="true">
+        <span>offspring</span>
+        <svg width="65" height="24" viewBox="0 0 65 24">
+          <path
+            d="M2 12H58M50 5L59 12L50 19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </svg>
+      </div>
+      <div class="origin-chosen">
+        <Pea seed={selected} size={68} />
+        <div>
+          <strong>
+            {phenotype(selected).shape} {phenotype(selected).color}
+          </strong>
+          <span>Child of Cross 1</span>
+          <small>Now a parent in {e.title}</small>
+        </div>
+      </div>
+      <div class="origin-guidance">
+        {tutorial ? (
+          <p id="lineage-intro">
+            <strong>Follow the family connection.</strong> This seed was an
+            offspring. Now you are planting it as a parent. Open its family tree
+            to see the connection.
+          </p>
+        ) : (
+          <p>
+            The same seed keeps its inherited information when you plant it.
+          </p>
+        )}
+        <Lineage
+          experiment={e}
+          session={s}
+          prominent
+          tutorial={tutorial}
+          onOpen={onSeen}
+        />
+      </div>
+    </section>
   );
 }

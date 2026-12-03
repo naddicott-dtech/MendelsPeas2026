@@ -48,6 +48,7 @@ export type Session = {
   firstNotes: Record<string, string>;
   reduceMotion: boolean;
   reveal: boolean;
+  lineageSeen?: boolean;
 };
 export const STORAGE_KEY =
   "mendels-peas-2026-v1" +

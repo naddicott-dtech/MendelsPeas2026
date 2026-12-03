@@ -20,7 +20,7 @@ A second honors virtual student used that completed core as a fixture, switched 
 
 These trials occurred before some later teacher corrections. In particular, the first regular trial collected only 10 in the two starter tests before the revised 100 requirement existed. Its report honestly records missing starter predictions from an even earlier UI revision. Do not count it as an end-to-end test of the final starter sequence.
 
-Root browser checks covered the revised requirements: no planting with only one prediction; no larger batch before the first 10; 10 followed by 90 gives 100; picture-frame pea phenotypes match table counts; first-ten percentages remain visible; reflection stays hidden while a starter is incomplete. Mobile results at 390×844 had no page overflow. The explicit starter handoff and moved Cross 2 sample-size prompt are checked in the final browser pass.
+Root browser checks covered the revised requirements: no planting with only one prediction; no larger batch before the first 10; 10 followed by 90 gives 100; picture-frame pea phenotypes match table counts; first-ten percentages remain visible; reflection stays hidden while a starter is incomplete. Mobile results at 390×844 had no page overflow. The final browser pass verified the explicit yellow-to-green starter handoff, absent comparison fields until both starters reach 100, no sample-size reflection on the starter page, and that reflection appearing only after Cross 2 reaches 100. Continuing Cross 2 stayed blocked until both explanations were entered. A clean reload restored the recorded work without new console errors. The parentage cue opens the correct pedigree, stays dismissed after reload, uses no animation under reduced motion, and fits at 390 pixels without horizontal overflow.
 
 Fixes prompted by testing/live review:
 
@@ -34,6 +34,7 @@ Fixes prompted by testing/live review:
 - Require 10 then 90, including starter tests; compare cumulative sample with the first ten.
 - Direct students to the second starter before revealing comparison questions.
 - Delay explicit sample-size reasoning until Cross 2.
+- Keep the earlier Cross 1 pedigree visible above Crosses 2/3, with a highlighted chosen offspring and prominent first-use ancestry cue.
 
 These are synthetic workflow checks, not evidence of real student learning or class duration. Keyboard/screen-reader usability has not had a dedicated assistive-technology audit. The target remains a classroom pilot within 60 minutes.
 

@@ -143,6 +143,7 @@ export function App() {
           setS((prev) => harvest(prev, getExperiment(prev, id), n))
         }
         onSave={saveSeed}
+        onLineageSeen={() => setS((prev) => ({ ...prev, lineageSeen: true }))}
         session={s}
       />
     );
@@ -495,17 +496,6 @@ export function App() {
                   ? "Take a yellow offspring from Cross 1 and cross it with the original wrinkled green starter. Which allele pairs could explain what you have seen?"
                   : "This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Use this comparison to test your explanation."}
             </p>
-            {s.step > 2 && (
-              <div class="ancestry-bridge">
-                <span>Cross 1</span>
-                <div class="ancestry-line" aria-hidden="true" />
-                <span>
-                  {s.step === 3 ? "Yellow" : "Green"} offspring selected for{" "}
-                  {steps[s.step]}
-                </span>
-                <Help topic="pedigree" label="Where did it come from?" />
-              </div>
-            )}
             {s.step === 3 && (
               <aside class="checkpoint">
                 <strong>Matching copies does not settle dominance.</strong>

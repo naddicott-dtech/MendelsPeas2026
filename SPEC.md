@@ -67,7 +67,7 @@ SVG assets are original procedural graphics. Every collected batch populates a v
 
 A harvest cue connects the frame to the table: “These peas are your data. See their counts below.” Clicking it brings the table into view. Motion is brief and respects both the operating system preference and an in-app reduced-motion control.
 
-The main scene displays parent thumbnails and origins. Crosses 2/3 explicitly identify the child taken from Cross 1. “Trace parentage” opens a focused pedigree; earlier crosses can be traced without laying out every generation at once. Identical appearances never imply identical individuals. Self-pollination is labeled explicitly.
+The main scene displays parent thumbnails and origins. Crosses 2/3 keep a small, persistent Cross 1 pedigree above the garden: muted original-parent thumbnails point to the highlighted child that is now a parent. A prominent “Follow this seed” control introduces the ancestry view with a brief first-use cue; opening it dismisses the cue persistently, and reduced-motion mode uses a static highlight. “Trace parentage” opens a focused pedigree; earlier crosses can be traced without laying out every generation at once. Identical appearances never imply identical individuals. Self-pollination is labeled explicitly.
 
 ## Honors route
 

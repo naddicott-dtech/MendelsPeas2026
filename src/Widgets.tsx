@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { aggregateCounts, phenotype, type Seed } from "./genetics";
 import { Garden, Pea } from "./Garden";
-import { Lineage } from "./Lineage";
+import { Lineage, CrossOrigin } from "./Lineage";
 import {
   modelPercent,
   modelReady,
@@ -679,6 +679,7 @@ export function ExperimentPanel({
   onSave,
   session: s,
   free = false,
+  onLineageSeen,
 }: {
   experiment: Experiment;
   onChange: (e: Experiment) => void;
@@ -686,6 +687,7 @@ export function ExperimentPanel({
   onSave: (seed: Seed) => void;
   session: Session;
   free?: boolean;
+  onLineageSeen?: () => void;
 }) {
   const [tray, setTray] = useState(false),
     [page, setPage] = useState(0);
@@ -721,12 +723,10 @@ export function ExperimentPanel({
       previousPhase.current !== e.phase &&
       ["planted", "grown", "fertilized"].includes(e.phase)
     ) {
-      scene.current
-        ?.querySelector(".garden-scene")
-        ?.scrollIntoView({
-          block: "start",
-          behavior: s.reduceMotion ? "instant" : "smooth",
-        });
+      scene.current?.querySelector(".garden-scene")?.scrollIntoView({
+        block: "start",
+        behavior: s.reduceMotion ? "instant" : "smooth",
+      });
       (
         scene.current?.querySelector(
           ".experiment-actions .button",
@@ -756,10 +756,15 @@ export function ExperimentPanel({
         <span class="eyebrow">{e.title}</span>
         <Help topic="pedigree" label="Follow the seed" />
       </div>
+      {(e.id === "cross-2" || e.id === "cross-3") && (
+        <CrossOrigin experiment={e} session={s} onSeen={onLineageSeen} />
+      )}
       <Garden experiment={e} onSeeCounts={seeCounts} />
-      <div class="parentage-action">
-        <Lineage experiment={e} session={s} />
-      </div>
+      {e.id !== "cross-2" && e.id !== "cross-3" && (
+        <div class="parentage-action">
+          <Lineage experiment={e} session={s} />
+        </div>
+      )}
       {!honors && <PredictionEditor experiment={e} onChange={onChange} />}
       {honors && e.phase === "choose" && (
         <TextAnswer
