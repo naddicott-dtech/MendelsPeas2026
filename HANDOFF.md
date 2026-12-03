@@ -47,3 +47,8 @@ Neal requested collapsing completed experiments and keeping evidence near explan
 Fresh synthetic walkthrough at 700×850 completed the guided core/debrief on frozen commit 9695a77. Handoffs were obvious; final evidence and question fit while writing. Full child ancestry required reopening Cross 2, and the final cross selector required an upward scroll. See docs/research/2026-12-03-small-window/SUMMARY.md; this is navigation evidence, not human learning or timing. Suggested compact provenance/selector refinements remain proposals.
 
 Neal then identified the apparent four-allele transfer in self-pollination. Fertilization now follows only color: two-copy parent circle shuffles, two single-copy contributions travel, then a neutral seed develops in a pod around the two copies. Self-pollination uses one source circle. No hidden letters or engine changes. Replay now remounts the animation even when already on the fertilized phase and scrolls it into view. Core self/cross browser checks and reduced-motion 700px view pass; automated core/honors checks cover both parent modes. 143 tests and production build pass. Preview remains running.
+
+
+## Honors puzzle spoiler correction, 2026-12-03
+
+Removed the linked shape–height answer and the independent shape–color clue from About. New neutral text invites investigating inheritance together. SPEC.md’s Honors route records Neal’s requirement that students identify linked versus unlinked pairings from testcross evidence, along with his original Punnett demo reference. Full honors spoiler audit, decision checkpoint and reveal timing remain pending; this change does not claim to implement them. Neal has not yet personally tested honors. Continue art-pass planning separately.

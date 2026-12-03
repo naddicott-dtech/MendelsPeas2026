@@ -334,9 +334,9 @@ export const helpText: Record<
           complicated.
         </p>
         <p>
-          In the two-trait garden, shape and color assort independently. Honors
-          adds height and an adjustable linkage between shape and height. This
-          is a deliberately configured teaching model, not a reconstruction of
+          The garden begins with shape and color. Honors adds height and asks
+          you to investigate how traits are inherited together. This is a
+          deliberately configured teaching model, not a reconstruction of
           Mendel’s chromosome map.
         </p>
         <p>

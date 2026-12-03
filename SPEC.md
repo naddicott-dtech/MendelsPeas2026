@@ -75,6 +75,15 @@ The main scene displays parent thumbnails and origins. Crosses 2/3 keep a small,
 
 ## Honors route
 
+### Teacher correction: identifying linkage is part of the puzzle — 2026-12-03
+
+Adopted requirement: students must use demonstrated/collected testcross evidence to decide **which trait pairing is linked and which is unlinked**. Do not identify the linked pair in About, early help, labels or setup instructions before this decision. About now describes investigating inheritance together without naming either pairing’s relationship.
+
+Neal’s original classroom demo contrasted a linked 2×2 Punnett representation with two independently assorted single-gene squares (and their nine combined genotype classes), then asked students to identify the linked versus unlinked pairing from a demonstrated testcross. Preserve this comparison as a design reference for the honors puzzle; exact interactive presentation and reveal timing remain to be designed. Keep the crosses explicit: nine combined genotype classes describe the two-locus heterozygote × heterozygote comparison, not the recessive testcross’s possible offspring classes. The linked two-gamete square is the no-recombination limiting case; a nonzero RF permits recombinant gametes.
+
+Status: only the About spoiler is removed in this correction. Neal has not yet personally tested the honors route. Audit the entire honors flow for premature answers and implement the explicit pairing decision before considering this requirement complete. Preserve students’ initial choices and subsequent evidence-based revisions. This is a future honors task, separate from the current art-pass planning; no genetics or RF behavior changed here.
+
+
 Honors replaces the required custom-cross slot; it does not add an entire second required lesson. Both routes retain optional open breeding afterward.
 
 Current implementation default: height T/t replaces flower color as the third trait. Compare mature plants at the same age; do not interpret an ungrown seed's visible appearance as height.
