@@ -1,6 +1,6 @@
-# Mendel's Peas 2026 — pause handoff
+# Mendel's Peas 2026 — development handoff
 
-2026-12-02. Neal requested a pause after the seed-collection and repeat-cross work because he is travelling and closing this MacBook. Resume only when he asks. No deployment has been performed.
+2026-12-02. Neal requested a pause after the seed-collection and repeat-cross work because he is travelling and closing this MacBook. He resumed development on 2026-12-03 and authorized the evidence checkpoints and fresh virtual student trials. No deployment has been performed.
 
 ## Current state
 
@@ -8,18 +8,16 @@ Independent local Git repository on main. Latest implementation includes staged 
 
 Latest completed pass: peas and per-trait counts share one frame; optional joint counts and collapsed prediction review. The investigation now exposes a seed collection drawn from every core/custom harvest, including wrinkled-yellow Cross2 children and individually distinct starter-self offspring. New descendants can be used in further crosses. Selection uses visible appearance and original collection order, with no hidden-genotype preference or purity labels. The original repeat-pattern completion gate was browser-verified, clarified in wording, and given an optional75/25 shape hint. A repeat remains a valid experiment but does not fulfill the report challenge.
 
-Build passes;126 tests pass. All source and documentation changes are committed locally. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
+Latest checkpoint build passes; 133 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
 
 ## Resume preview
 
-From this folder, run `npm run dev` and open `http://127.0.0.1:5173/`. Use the same port for the existing autosave. Choose Resume, not Start fresh, to keep Neal's progress. The dev server is being stopped for the requested pause. Dependencies are already installed.
+From this folder, run `npm run dev` and open `http://127.0.0.1:5173/`. Use the same port for the existing autosave. Choose Resume, not Start fresh, to keep Neal's progress. The dev server was stopped for the Dec 2 pause and restarted for the Dec 3 implementation review. Dependencies are already installed.
 
 Useful test fixture: `http://127.0.0.1:5173/?trial=breeding-collection&studySeed=317` has completed core work, a deliberately repeated custom cross, a successful wrinkled-yellow self-cross, and an unplanted next generation. It is synthetic QA data, not Neal's normal session. Other trials are documented under docs/research/2026-12-02-punnett/.
 
-## Decisions still proposed, not implemented
+## Remaining design proposals
 
-- Explicit Keep/revise decision before Cross3, with previous key and relevant starter evidence inline; preserve original predictions.
-- A scaffolded reconciliation after Cross3 and before custom breeding/honors, so the lesson does not rely on a fortuitous custom cross to resolve wrong dominance ideas. Current conventional answer reveal still lives at the final report stage.
 - Harmonize shared field feedback and footer next-action targeting.
 - Review visual ambiguity: two halves mean two copies of one gene in the reminder, but one contribution for each of two traits in the flower scene. This was a source-review concern, not demonstrated learner confusion.
 
@@ -27,8 +25,14 @@ Useful test fixture: `http://127.0.0.1:5173/?trial=breeding-collection&studySeed
 
 Four frozen-version synthetic A/B walkthroughs and a later focused collection-layout check are complete. They found actionable lookup/continuity demands but establish neither a winning layout nor learning or human memory effects. See research/SUMMARY via the link in TESTING.md.
 
-Neal values wrong initial guesses when students recognize and explain the mismatch; revisions must preserve their history. Penetrance is optional curiosity and is not a recall/assessment expectation even for Honors. No future task, publication, remote repository creation, or new agents should run while paused.
+Neal values wrong initial guesses when students recognize and explain the mismatch; revisions must preserve their history. Penetrance is optional curiosity and is not a recall/assessment expectation even for Honors. The Dec 2 pause is superseded by the Dec 3 request to resume. Hosting still requires a separate deployment task.
 
 ## GitHub synchronization, 2026-12-03
 
-Neal supplied and authorized synchronization with https://github.com/naddicott-dtech/MendelsPeas2026. The remote MIT license commit was merged into the complete local history. Development otherwise remains paused, and the local preview remains stopped. Hosting has not been deployed.
+Neal supplied and authorized synchronization with https://github.com/naddicott-dtech/MendelsPeas2026. The remote MIT license commit was merged into the complete local history. At that synchronization checkpoint development remained paused; Neal subsequently resumed it for the work below. Hosting has not been deployed.
+
+## Evidence checkpoints, 2026-12-03
+
+Implemented an immutable keep/revise decision after Cross 2, with the old key and actual earlier counts beside it. Cross 3 carries only the chosen key, leaving the new parents’ pairs blank. An integrated debrief after Cross 3 records starter-model attempts, provides targeted evidence feedback and a revealable walkthrough, then records one explanation before either route unlocks. This replaces the old Cross 2/Cross 3 generic reflections and the final-page conclusion/revision fields. Legacy answered notes remain in reports; existing advanced sessions get the new debrief without resetting experiments. See SPEC.md and TESTING.md for details.
+
+Two fresh serial walkthroughs are complete: one revised at the inline evidence checkpoint, another followed a prescribed Keep path and recovered through explicit debrief help. Both reached investigation without blockers; narrow views remained readable but long. The optional walkthrough now collapses after a successful check, and guidance points to the remaining explanation action. Root verified this follow-up plus preservation of an older synthetic session’s custom crosses. Final checks: 133 tests and production build pass. Detailed caveats and notes are in docs/research/2026-12-03-evidence/SUMMARY.md. The preview is running at the usual local origin for teacher review.

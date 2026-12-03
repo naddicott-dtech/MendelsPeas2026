@@ -1,3 +1,4 @@
+import type { ModelReview, Debrief } from "./inquiry";
 import {
   aggregateCounts,
   makeCoreStarters,
@@ -61,6 +62,8 @@ export type Session = {
   reduceMotion: boolean;
   reveal: boolean;
   lineageSeen?: boolean;
+  modelReview?: ModelReview;
+  debrief?: Debrief;
 };
 export const STORAGE_KEY =
   "mendels-peas-2026-v1" +
@@ -202,8 +205,20 @@ export const experimentTitles: Record<string, string> = {
   "honors-investigate": "Honors · your RF experiment",
 };
 export function getExperiment(s: Session, id: string): Experiment {
+  const reviewed =
+    id === "cross-3" && s.modelReview
+      ? {
+          ...makeExperiment(id, experimentTitles[id], parentsFor(s, id)),
+          prediction: {
+            ...emptyPrediction(),
+            shapeDominant: s.modelReview.shapeDominant,
+            colorDominant: s.modelReview.colorDominant,
+          },
+        }
+      : undefined;
   return (
     s.experiments[id] ??
+    reviewed ??
     makeExperiment(
       id,
       experimentTitles[id] ?? id,
@@ -681,7 +696,41 @@ export function reportText(s: Session): string {
       if (e.note) lines.push(`Experiment note: ${e.note}`);
       lines.push("");
     });
+  if (s.modelReview) {
+    const r = s.modelReview;
+    lines.push(
+      "BEFORE CROSS 3 · KEEP OR REVISE",
+      ...predictionLines(r.previous),
+      `Decision: ${r.choice}. Next key: ${r.shapeDominant} dominant; ${r.colorDominant} dominant.`,
+      `Reason: ${r.reason}`,
+      "",
+    );
+  }
+  if (s.debrief) {
+    lines.push(
+      "AFTER CROSS 3 · RECONCILING THE STARTERS",
+      "Parent 1 below is the ORIGINAL round yellow starter; Parent 2 is the ORIGINAL wrinkled green starter.",
+    );
+    s.debrief.attempts.forEach((attempt, i) =>
+      lines.push(
+        `Submitted model ${i + 1}:`,
+        ...predictionLines(attempt.model),
+        `Evidence feedback: ${attempt.feedback}`,
+      ),
+    );
+    lines.push(
+      `Debrief explanation: ${s.debrief.explanation || "(not yet answered)"}`,
+      `Debrief: ${s.debrief.complete ? "completed" : "in progress"}`,
+      "",
+    );
+  }
   for (const [key, prompt] of Object.entries(noteLabels)) {
+    // Retired prompts remain only when an older saved investigation answered them.
+    if (
+      ["cross2", "cross3", "final", "revision"].includes(key) &&
+      !s.notes[key]
+    )
+      continue;
     if (key.startsWith("honors") && s.route !== "honors" && !s.notes[key])
       continue;
     if (key === "custom" && !s.notes[key]) continue;

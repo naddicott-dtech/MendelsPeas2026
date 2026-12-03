@@ -1,6 +1,6 @@
 # Mendel’s Peas 2026 — working specification
 
-Updated 2026-12-02. Neal authorized implementation and virtual student testing in chat. This document records teacher decisions and the current prototype defaults; it supersedes the initial planning status in PLAN.md. Publishing is a separate step.
+Updated 2026-12-03. Neal authorized implementation and virtual student testing in chat. This document records teacher decisions and the current prototype defaults; it supersedes the initial planning status in PLAN.md. Publishing is a separate step.
 
 ## Purpose and instructional constraints
 
@@ -27,10 +27,10 @@ These are instructional stages, not a measured timing claim. Classroom timing re
 | Starting seeds, first test | Predict shape/color; self-pollinate the round yellow starter; collect 10, then 90 more. | 100 offspring unlock the explicit next-starter action. |
 | Starting seeds, second test | Directed handoff to wrinkled green starter; predict and self-pollinate; collect 10, then 90 more. | Both starters at 100; only then show their summary cards and true-breeding reflection. |
 | Cross 1 | Original round yellow × original wrinkled green. Predict separate shape/color appearances; collect 10 then 90; explain. | 100 offspring, both offspring colors available, and explanation. Save an actual child of each color automatically. |
-| Cross 2 | Actual yellow child of Cross 1 × original wrinkled green starter. Choose dominance shorthand and propose both parents’ allele pairs; test. | 100 offspring, model reflection, and sample-size reflection. |
-| Cross 3 | Actual green child of Cross 1 × original wrinkled green starter. Hypothesize, test, compare with Cross 2. | 100 offspring and explanation. |
+| Cross 2 | Actual yellow child of Cross 1 × original wrinkled green starter. Choose dominance shorthand and propose both parents’ allele pairs; test. | 100 offspring, explicit keep/revise decision with evidence reason, and sample-size reflection. |
+| Cross 3 | Actual green child of Cross 1 × original wrinkled green starter. Use the reviewed key; enter fresh allele pairs, test, then reconcile the original starters. | 100 offspring, checked starter model, and one evidence/revision explanation. |
 | Investigation | Biology: custom cross with a new expected pattern. Honors: linkage/RF investigation. | Route-specific data and explanations. |
-| Report | Infer original starters with evidence; explain a revision; optionally compare with the model; copy/download. | Missing explanations remain labeled; optional exploration is separate. |
+| Report | Review preserved guesses, model revisions and data; copy/download. No repeat conclusion questions. | Completed debrief and route-specific investigation; optional exploration is separate. |
 
 ### Sample-size progression — teacher correction during live review
 
@@ -46,12 +46,12 @@ Do not force random data to approach the expected ratio on every batch. Larger s
 - After planting: preserve and lock the first prediction. Collapse it into an expandable summary to keep the animation visible. Explanations provide room for revision.
 - Plant, grow, fertilize, and collect controls appear in biological order. On phase changes, bring the active garden into view.
 - **Typed allele hypotheses, not pair dropdowns:** allow a student to enter a single `R`. On leaving an invalid field, show a two-part `R | ?` circle and a Pigeonetics reminder about one copy from each parent. Ask the student to supply the other copy without selecting its version. Validate copy count and notation consistency, not agreement with the hidden genotype. Preserve earlier invalid entries separately from the completed prediction in the report. Do not silently uppercase, autofill, or transform a one-letter entry into a pair.
-- No dominance defaults are preselected in the allele model. R/r versus W/w and Y/y versus G/g generate the student's predicted outcome consistently.
+- Cross 2 has no preselected dominance defaults. Cross 3 carries only the key explicitly kept/revised at the checkpoint; its four parent allele fields start empty. R/r versus W/w and Y/y versus G/g generate the student's predicted outcome consistently.
 - Own-key checking uses the student's chosen dominance key and the parent's visible phenotype, never its hidden genotype. A proposed uppercase `R` on a wrinkled parent conflicts with R=round; the next-action link identifies the exact field to revisit. Complete, appearance-consistent but biologically wrong models remain runnable.
 - Typed inputs have compact local feedback and one shared guide, avoiding four repeated explanation cards. Before planting the current default shows parental contributions around an empty Punnett frame. A controlled comparison condition uses familiar copy circles instead.
 - After planting, “Your predicted letters in action” animates one contribution from each parent into each square, shows the resulting percentages, and remains beside the actual garden. It explicitly labels this as the student's hypothesis, not revealed plant genes. Shape/color tabs, replay, and reduced motion are supported. Letter case must survive styling.
 - Starting-seed comparison inputs remain absent until both experiments reach 100. Provide an explicit next-starter action after the first test, and show both result summaries beside the comparison question.
-- Reveal the conventional core answer only after the final conclusion and revision responses have been entered. Preserve those earlier responses when a student revises after the reveal.
+- After Cross 3, require a submitted original-starter model before offering the evidence walkthrough. Save each submitted model before feedback. Resolve the core model before either investigation route; retain uncertainty and wrong guesses in the report.
 
 ## Genetics model (teacher/developer information)
 
@@ -108,13 +108,16 @@ See TESTING.md for verification evidence and the locator map. Virtual students c
 
 Teacher clarification: the original activity allowed a new letter system for Cross 3. Neal values keeping initial predictions immutable rather than allowing students to overwrite them after seeing results. His historical grading criterion was that an initial wrong guess is acceptable, but recognizing the mistake matters for the strongest evidence of learning. He also wants discovery resolved early enough for learning to occur within this lesson.
 
-Current implementation: each cross keeps its first committed prediction. Cross 3 has independent, initially blank key and allele fields. It permits a new model but has no explicit keep/revise decision. The custom-cross activity currently takes appearance predictions rather than carrying forward a typed allele model. Conventional answers are currently available only at the final report stage.
+Implemented 2026-12-03, explicitly authorized by Neal:
 
-Proposed next refinement (not yet implemented):
+1. At the end of Cross 2, replace its generic reflection with **keep/revise**. Show the committed Cross 2 model and actual starter-test/Cross 2 counts inline. Record the chosen next key and evidence-based reason immutably on Continue. Both choices may retain uncertainty. A wrong but internally consistent key is still runnable in Cross 3.
+2. Carry the chosen key into Cross 3, but never copy the yellow child's allele pairs into the green child. Students enter four fresh pairs. Earlier predictions stay locked.
+3. After Cross 3, replace its generic comparison plus the final-page conclusion/revision prompts with one integrated debrief. Show all five guided samples, ask for the two original starters' typed pairs and key, and record each submitted model before giving evidence feedback. An optional walkthrough becomes available after the first submitted model.
+4. Target contradictions: green dominance makes a yellow starter gg, which cannot produce green by selfing; wrinkled dominance conflicts with the true-breeding starter/Cross 1 evidence; YY cannot explain green in yellow selfing. RR is described as better supported than Rr, with an explicit finite-sample caveat. The walkthrough identifies the authored simulation genotypes instead of claiming that 100 offspring logically prove homozygosity.
+5. Once the starter model is checked, require one short explanation using a starter test and a later cross and describing what was kept/changed. The app checks presence, not semantic correctness of prose. Completion is a workflow record, not certified comprehension. The explanation is locked on submission and carried into the report.
+6. Both Biology and Honors require this debrief before their branch. Legacy saved sessions already at the branch/report receive the new debrief there; old notes and experiments remain intact. They are not retroactively assigned a keep/revise decision they never made.
 
-1. Before Cross 3, show the previous key beside the relevant starter results; ask the student to keep or revise the model and give an evidence-based reason. Separate changing letter notation from changing a claim about dominance or allele pairs. Keep the Cross 2 prediction unchanged.
-2. Allow uncertainty into Cross 3, then provide a required evidence reconciliation before regular custom breeding or honors linkage. Use a short scaffold if necessary, followed by an explanation/application rather than a correctness checkbox. The investigation becomes a transfer opportunity, not the sole chance to discover a contradiction.
-3. Keep a visible record of original prediction → evidence → later interpretation. Explain that revision is valued; restarting is not necessary for a strong report. A student whose model holds up should explain its support rather than invent a change of mind.
+There are two fewer required prose responses across the core/report sequence, with four typed starter allele fields and a keep/revise choice added. This is a workload tradeoff, not a measured time saving. No new top-level lesson page is introduced.
 
 Reason for the checkpoint: a 50:50 outcome in Cross 2 alone does not identify dominance. Under a green-dominant key, yellow `gg` × green `Gg` predicts that same color ratio and fits the current parents' appearances, while conflicting with earlier self-cross evidence. A custom cross need not distinguish competing explanations, so it cannot guarantee resolution. These are design arguments, not findings about real students from the synthetic trials.
 

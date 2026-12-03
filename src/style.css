@@ -2360,3 +2360,57 @@ dialog::backdrop {
 .challenge-hint > summary {
   font-size: 14px;
 }
+
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.evidence-strip article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f2f6ed;
+  padding: 14px;
+}
+.evidence-strip strong,
+.evidence-strip span {
+  display: block;
+}
+.evidence-strip span,
+.evidence-strip p {
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+.model-review .recorded-prediction p {
+  margin: 8px 0;
+}
+.model-review fieldset {
+  margin-top: 20px;
+}
+.integrated-debrief .debrief-parents {
+  margin: 20px 0;
+}
+.debrief-parents fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+.debrief-parents legend {
+  font-weight: 600;
+}
+.debrief-parents legend svg {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.debrief-explain {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+@media (max-width: 600px) {
+  .evidence-strip {
+    grid-template-columns: 1fr;
+  }
+}

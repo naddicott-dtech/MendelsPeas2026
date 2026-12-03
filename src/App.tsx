@@ -1,3 +1,10 @@
+import { ModelReview, DebriefPanel } from "./EvidenceCheckpoints";
+import {
+  commitReview,
+  reviewReady,
+  debriefComplete,
+  debriefModelChecked,
+} from "./inquiry";
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
   aggregateCounts,
@@ -114,6 +121,7 @@ export function App() {
     setS((prev) => ({ ...prev, notes: { ...prev.notes, [key]: value } }));
   function go(step: number) {
     setS((prev) => {
+      if (step === 4 && prev.step === 3) prev = commitReview(prev);
       const firstNotes = { ...prev.firstNotes };
       for (const [k, v] of Object.entries(prev.notes))
         if (noteReady(v) && !firstNotes[k]) firstNotes[k] = v;
@@ -512,65 +520,48 @@ export function App() {
             {panel(crossId)}
             {observed >= 100 && (
               <section class="reflection">
-                <h2>
-                  {s.step === 2
-                    ? "Compare before you explain."
-                    : s.step === 3
-                      ? "Does your model survive this test?"
-                      : "Bring the experiments together."}
-                </h2>
-                {answer(
-                  s.step === 2 ? "cross1" : s.step === 3 ? "cross2" : "cross3",
-                )}
+                {s.step === 2 && <h2>Compare before you explain.</h2>}
+                {s.step === 2 && answer("cross1")}
                 {s.step === 3 && (
-                  <div class="sampling-reflection">
-                    {answer("sampleSize")}
-                    <Help topic="sampling" label="Thinking about sample size" />
-                  </div>
+                  <>
+                    <ModelReview session={s} setSession={setS} />
+                    <div class="sampling-reflection">
+                      {answer("sampleSize")}
+                      <Help
+                        topic="sampling"
+                        label="Thinking about sample size"
+                      />
+                    </div>
+                  </>
                 )}
-                {s.step === 4 && (
-                  <div class="comparison">
-                    <h3>Your two follow-up crosses</h3>
-                    {["cross-2", "cross-3"].map((id) => {
-                      const e = s.experiments[id];
-                      if (!e) return null;
-                      const c = aggregateCounts(e.offspring);
-                      return (
-                        <p>
-                          <strong>{e.title}</strong> · {c.total} offspring ·{" "}
-                          {c.shape.round} round / {c.shape.wrinkled} wrinkled ·{" "}
-                          {c.color.yellow} yellow / {c.color.green} green
-                        </p>
-                      );
-                    })}
-                  </div>
-                )}
+                {s.step === 4 && <DebriefPanel session={s} setSession={setS} />}
                 {next(
                   s.step + 1,
                   observed >= 100 &&
-                    noteReady(
-                      s.notes[
-                        s.step === 2
-                          ? "cross1"
-                          : s.step === 3
-                            ? "cross2"
-                            : "cross3"
-                      ],
-                    ) &&
-                    (s.step !== 2 || bothColors) &&
-                    (s.step !== 3 || noteReady(s.notes.sampleSize)),
+                    (s.step === 2
+                      ? noteReady(s.notes.cross1) && bothColors
+                      : s.step === 3
+                        ? reviewReady(s) && noteReady(s.notes.sampleSize)
+                        : debriefComplete(s)),
                   s.step === 2 && !bothColors
                     ? "Collect until you have observed both colors so each can be used in the next crosses."
                     : s.step === 3
-                      ? "Collect 100 offspring, then explain your model and the sample-size comparison."
-                      : "Collect at least 100 offspring, then explain how the result compares with your model.",
+                      ? "Choose keep or revise, explain your decision, and compare the sample sizes."
+                      : s.step === 4
+                        ? debriefModelChecked(s)
+                          ? "Write your evidence explanation, then select Record my explanation."
+                          : "Enter the original starters’ allele pairs and check them against your evidence."
+                        : "Explain how the result compares with your prediction.",
                   s.step === 4 ? "Choose your investigation" : "Continue",
                 )}
               </section>
             )}
           </>
         )}
-        {s.step === 5 && (
+        {s.step >= 5 && !debriefComplete(s) && (
+          <DebriefPanel session={s} setSession={setS} />
+        )}
+        {s.step === 5 && debriefComplete(s) && (
           <>
             {s.route === "honors" ? (
               <Honors
@@ -599,58 +590,9 @@ export function App() {
             </section>
           </>
         )}
-        {s.step === 6 && (
+        {s.step === 6 && debriefComplete(s) && (
           <>
-            <section class="reflection final-questions">
-              <h2>Explain the hidden information.</h2>
-              {answer("final")}
-              {answer("revision")}
-              {noteReady(s.notes.final) && noteReady(s.notes.revision) && (
-                <details
-                  onToggle={(ev) => {
-                    if (ev.currentTarget.open && !s.reveal)
-                      setS((prev) => ({
-                        ...prev,
-                        reveal: true,
-                        firstNotes: {
-                          ...prev.firstNotes,
-                          final: prev.firstNotes.final ?? prev.notes.final,
-                          revision:
-                            prev.firstNotes.revision ?? prev.notes.revision,
-                        },
-                      }));
-                  }}
-                >
-                  <summary>Compare my conclusion with the model</summary>
-                  <div class="checkpoint">
-                    <p>
-                      In this model,{" "}
-                      <strong>round is dominant to wrinkled</strong> and{" "}
-                      <strong>yellow is dominant to green</strong>. Using R/r
-                      and Y/y, the original starters are <strong>RRYy</strong>{" "}
-                      and <strong>rryy</strong>.
-                    </p>
-                    <p>
-                      The yellow starter’s self-cross can produce green peas
-                      because it carries a hidden green allele. The wrinkled
-                      green starter supplies r and y to every offspring. Cross 1
-                      makes round offspring with either Yy or yy; the follow-up
-                      crosses test those models.
-                    </p>
-                    <p>
-                      Within this two-gene model, wrinkled green has only the
-                      rryy combination. That does not mean every wrinkled-green
-                      seed is the same individual.
-                    </p>
-                    <p>
-                      Dominance describes a mixed allele pair, not which
-                      appearance is common. Your first explanation stays in the
-                      report if you revise it now.
-                    </p>
-                  </div>
-                </details>
-              )}
-            </section>
+            <DebriefPanel session={s} setSession={setS} />
             <Report session={s} />
             <section class="exploration">
               <span class="eyebrow">Optional · keep exploring</span>
@@ -1318,11 +1260,7 @@ function Honors({
 function Report({ session: s }: { session: Session }) {
   const [visible, setVisible] = useState(false),
     [status, setStatus] = useState("");
-  const complete =
-    coreComplete(s) &&
-    routeDone(s) &&
-    noteReady(s.notes.final) &&
-    noteReady(s.notes.revision);
+  const complete = coreComplete(s) && routeDone(s) && debriefComplete(s);
   const report =
     reportText(s) +
     "\nRequired investigation: " +
@@ -1347,8 +1285,8 @@ function Report({ session: s }: { session: Session }) {
       </h2>
       <p>
         Includes your first predictions, actual counts, parent sources, and
-        explanations. You can edit your explanations above; earlier recorded
-        responses stay visible.
+        explanations. Your initial guesses, keep/revise decision, and submitted
+        starter models remain visible alongside your final explanation.
       </p>
       <div class="button-row">
         <button class="button primary" data-testid="copy-report" onClick={copy}>

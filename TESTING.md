@@ -1,10 +1,10 @@
 # Verification and student-facing locator guide
 
-Updated 2026-12-02. All browser trial answers were synthetic; no student records were used.
+Updated 2026-12-03. All browser trial answers were synthetic; no student records were used.
 
 ## Automated checks
 
-`npm test`: 126 tests in four files.
+`npm test`: 133 tests in five files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
 - Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
@@ -111,3 +111,31 @@ A new pure selection test verifies that matching-looking individuals are collect
 Root browser check (`trial=breeding-collection`, seed317): saved a wrinkled-yellow Cross 2 child and two distinct round-yellow starter-self offspring; all appeared with correct sources in both parent lists. Repeated the original yellow self-cross, collected100, and entered an explanation: the report button remained disabled. Then self-pollinated the saved wrinkled-yellow child, collected100 (75 wrinkled yellow /25 wrinkled green in this sample), and explained the new pattern: the report button enabled. Saved a child from that custom cross and selected it for both contributions in a subsequent cross; planting still required a prediction. The collection fit700pixels without horizontal overflow. Viewport reset. No actual learner data were used, and no new virtual-student learning claim is made.
 
 Production build and126 tests pass. Screenshot: [seed collection](docs/qa/seed-collection.jpg). Work paused at Neal's request; see HANDOFF.md.
+
+## Keep/revise and integrated debrief, 2026-12-03
+
+Seven additional tests cover required review decisions/data, explicit keep/revise key carryover without copying child alleles, immutable review snapshots, storage/report preservation, targeted green-dominance and homozygosity feedback, checked-model invalidation after edits, completion gating, and legacy note retention.
+
+Root browser QA used a new `trial=debrief-qa&studySeed=317`, starting from the introduction. All five core experiments used 10 then 90 offspring. Cross 2 used Rr/rr and gg/Gg under green dominance; Keep carried that key to Cross 3 with empty allele pairs. Cross 3 used Gg/Gg, predicting 25% yellow, then observed 100 green offspring. The debrief rejected RRgg / rrGG with the actual yellow-self evidence (25 green /100). Reload/resume retained the attempt. Revising to RRYy / rryy required another check and a prose explanation before the custom branch opened. A saved wrinkled-yellow Cross 2 child self-cross completed the custom requirement. The final report showed the initial green guess, both original cross hypotheses, the keep decision, both submitted starter models, feedback and final explanation. It introduced no repeat final prompts. The user’s normal saved session was not modified.
+
+The debrief explanation uses the existing substantive-attempt check; prose is not automatically assessed for scientific understanding. A learner could still copy help or write a weak explanation. The walkthrough is support, not evidence of mastery.
+
+New locators:
+
+| Task | Test ID |
+|---|---|
+| Keep or revise | `review-keep`, `review-revise` |
+| Revised key | `review-shape`, `review-color` |
+| Evidence reason | `review-reason` |
+| Actual earlier evidence | `evidence-strip` |
+| Original-starter key | `debrief-shape`, `debrief-color` |
+| Original starter pairs | `debrief-leftShape`, `debrief-leftColor`, `debrief-rightShape`, `debrief-rightColor` |
+| Submit model / feedback | `check-starter-model`, `debrief-feedback` |
+| Explanation / commitment | `debrief-explanation`, `finish-debrief` |
+| Recorded debrief | `debrief-complete` |
+
+Retired required fields: `answer-cross2`, `answer-cross3`, `answer-final`, `answer-revision`. Legacy answers remain in the report. Cross 2 now uses `review-reason` and retains `answer-sampleSize`; Cross 3 now uses the debrief.
+
+Fresh serial student walkthroughs: [findings](docs/research/2026-12-03-evidence/SUMMARY.md), [green-model profile](docs/research/2026-12-03-evidence/green-model.md), [novice stress test](docs/research/2026-12-03-evidence/novice.md). Both completed the guided core/debrief and stopped on the investigation screen. One revised at the checkpoint; the scripted keeper recovered through debrief feedback and explicit help. The novice inspected 700 × 850 and reset the viewport. Neither establishes human learning or classroom timing.
+
+Post-trial root check: optional walkthrough collapses after a successful recheck, remains reopenable, and final guidance names the remaining explanation action. An earlier `breeding-collection` session received the debrief at its existing branch stage; completing it restored its saved Custom cross 3 and existing report eligibility without changing earlier experiments. Narrow screenshot: [evidence-debrief.png](docs/qa/evidence-debrief.png). For legacy sessions short of the current core sample requirement, the UI now explicitly directs students to collect the missing samples. Final 133 tests and production build pass. Honors shares the same pre-branch gate; its RF workflow was not replayed in this change.
