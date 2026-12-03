@@ -1,3 +1,4 @@
+import { honorsReady, pairNames, type HonorsDecision } from "./honorsInquiry";
 import type { ModelReview, Debrief } from "./inquiry";
 import {
   aggregateCounts,
@@ -65,6 +66,7 @@ export type Session = {
   checkpointViews?: Record<string, boolean>;
   modelReview?: ModelReview;
   debrief?: Debrief;
+  honorsDecision?: HonorsDecision;
 };
 export const STORAGE_KEY =
   "mendels-peas-2026-v1" +
@@ -202,7 +204,7 @@ export const experimentTitles: Record<string, string> = {
   "cross-1": "Cross 1",
   "cross-2": "Cross 2",
   "cross-3": "Cross 3",
-  "honors-observe": "Honors · investigate linkage",
+  "honors-observe": "Honors · compare trait pairings",
   "honors-investigate": "Honors · your RF experiment",
 };
 export function getExperiment(s: Session, id: string): Experiment {
@@ -691,7 +693,7 @@ export function reportText(s: Session): string {
       }
       if (e.linked)
         lines.push(
-          `RF setting: ${e.rf}%`,
+          ...(honorsReady(s) ? [`RF setting: ${e.rf}%`] : []),
           ...Object.entries(c.shapeHeight).map(([k, v]) => `${k}: ${v}`),
         );
       if (e.note) lines.push(`Experiment note: ${e.note}`);
@@ -725,10 +727,25 @@ export function reportText(s: Session): string {
       "",
     );
   }
+  if (s.honorsDecision) {
+    const d = s.honorsDecision;
+    lines.push("HONORS · WHICH PAIRING IS LINKED?",
+      `First recorded choice: ${pairNames[d.pair]}`,
+      `Evidence: ${d.reason}`,
+      `Sample at decision: ${d.counts.total} offspring`,
+      ...([ ["Shape + color", d.counts.shapeColor], ["Shape + height", d.counts.shapeHeight] ] as const).flatMap(([label, rows]) =>
+        [label, ...Object.entries(rows).map(([key, n]) => `${key}: ${n} (${(100 * n / d.counts.total).toFixed(1)}%)`)]),
+      ...(d.priorRfWork ? ["This checkpoint was added after RF work had already begun in this saved investigation."] : []),
+      "Explanation shown after committing: shape + height are linked in this model; shape + color assort independently.",
+      ...(d.review ? [
+        `${d.review.pair === d.pair ? "Kept" : "Revised"} choice: ${pairNames[d.review.pair]}`,
+        `Explanation: ${d.review.explanation}`,
+      ] : ["Keep/revise explanation: not yet completed"]), "");
+  }
   for (const [key, prompt] of Object.entries(noteLabels)) {
     // Retired prompts remain only when an older saved investigation answered them.
     if (
-      ["cross2", "cross3", "final", "revision"].includes(key) &&
+      ["cross2", "cross3", "final", "revision", "honorsPattern", "honorsReason"].includes(key) &&
       !s.notes[key]
     )
       continue;
@@ -740,7 +757,7 @@ export function reportText(s: Session): string {
       lines.push(`Earlier response: ${s.firstNotes[key]}`);
     lines.push("");
   }
-  if (s.route === "honors" || s.experiments["honors-investigate"])
+  if (honorsReady(s))
     lines.push(
       "RF WORK",
       `Selected recombinant classes: ${s.notes.rfClasses || "(missing)"}`,

@@ -2620,3 +2620,15 @@ dialog::backdrop {
 .chosen-parents { position:sticky; top:8px; z-index:2; box-shadow:0 3px 9px #24453112; }
 .saved-stock { margin:12px 0 18px; padding:12px; border:1px solid #cfdbc4; border-radius:8px; background:#f7f9f1; }
 .saved-stock > summary { font-size:15px; font-weight:650; }
+
+/* Two readings of the same testcross stay beside the linkage decision. */
+.honors-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.honors-evidence table { font-size: .9rem; margin: 0; }
+.honors-evidence caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+.honors-evidence th, .honors-evidence td { padding: .55rem .35rem; }
+.honors-evidence tbody th { text-transform: capitalize; }
+.honors-clue { margin-bottom: 1rem; }
+.recorded-honors-choice { padding: 1rem; background: #edf2e5; border-radius: .6rem; }
+.recorded-honors-choice p { margin-bottom: 0; }
+.honors-explanation { margin: 1.5rem 0; }
+@media (max-width: 520px) { .honors-evidence { grid-template-columns: 1fr; } }

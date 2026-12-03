@@ -51,18 +51,27 @@ Neal then identified the apparent four-allele transfer in self-pollination. Fert
 
 ## Honors puzzle spoiler correction, 2026-12-03
 
-Removed the linked shape–height answer and the independent shape–color clue from About. New neutral text invites investigating inheritance together. SPEC.md’s Honors route records Neal’s requirement that students identify linked versus unlinked pairings from testcross evidence, along with his original Punnett demo reference. Full honors spoiler audit, decision checkpoint and reveal timing remain pending; this change does not claim to implement them. Neal has not yet personally tested honors. Continue art-pass planning separately.
+Removed the linked shape–height answer and the independent shape–color clue from About. New neutral text invites investigating inheritance together. SPEC.md’s Honors route records Neal’s requirement that students identify linked versus unlinked pairings from testcross evidence, along with his original Punnett demo reference. At this stage the full honors spoiler audit, decision checkpoint and reveal timing remained pending (completed in the later entry below); this change does not claim to implement them. Neal has not yet personally tested honors. Continue art-pass planning separately.
 
 
 ## Connected garden art and direct interaction, 2026-12-03
 
 Neal approved the art/interactivity proposal and requested a Luna visual comparison. Luna was unavailable; he explicitly approved gpt-6.1-terra instead. New botanical SVGs connect actual sampled peas in hanging pods to the tray, including an enlarged opened pod and larger-harvest flower-to-pod growth. Only the egg parent grows the cross offspring pods. Direct seed/pot/plant/flower targets share prediction gates with retained buttons and support Enter/Space. No genetics changes or new required lesson questions.
 
-Terra compared initial and revised artifacts with the photographic reference: all YES, medium confidence. Its initial large/regular-pod observation prompted smaller pods and varied angles/spacing; root reviewed the references and results. Final mixed and short-honors variants had no further substantive mismatch flagged. This is a visual heuristic, not anatomical certification or learner evidence. See docs/qa/art-pass/REVIEW.md and TESTING.md. The full honors spoiler/decision review remains a separate pending task. The local preview remains running.
+Terra compared initial and revised artifacts with the photographic reference: all YES, medium confidence. Its initial large/regular-pod observation prompted smaller pods and varied angles/spacing; root reviewed the references and results. Final mixed and short-honors variants had no further substantive mismatch flagged. This is a visual heuristic, not anatomical certification or learner evidence. See docs/qa/art-pass/REVIEW.md and TESTING.md. The honors spoiler/decision review was still pending at this stage; see its later completion below. The local preview remains running.
 
 
 ## Saved-seed identity and origin groups, 2026-12-03
 
 Neal questioned already-saved peas and requested compact origin groups plus rapid virtual-student comparison. Verified Saved is individual-ID based, never genotype based; Cross 1 auto-saves two actual children, and trays include earlier batches. Added explicit badges, cumulative tray wording and stable seed numbers. Single catalog now filters by original/self/Cross1/Cross2/Cross3/custom source, with both selected parents held in a sticky summary. Read-only regular-garden source catalog is available within the tray. Same-looking individuals remain separate choices.
 
-Two fresh serial synthetic agents completed the same tasks on frozen accordion/filter variants (92b233e). Both succeeded; accordion required more return travel to the summary. Root selected filter and added sticky summary, then checked the full lesson, save/reload and narrow layouts. 156 tests and production build pass. See docs/research/2026-12-03-seed-picker/SUMMARY.md for caveats, fixture changes and screenshots. Honors puzzle/spoiler audit remains pending; preview still running.
+Two fresh serial synthetic agents completed the same tasks on frozen accordion/filter variants (92b233e). Both succeeded; accordion required more return travel to the summary. Root selected filter and added sticky summary, then checked the full lesson, save/reload and narrow layouts. 156 tests and production build pass. See docs/research/2026-12-03-seed-picker/SUMMARY.md for caveats, fixture changes and screenshots. Honors puzzle/spoiler audit was pending at this stage; see its later completion below. Preview still running.
+
+
+## Honors pairing puzzle completed, 2026-12-03
+
+Students now collect the testcross, compare the same offspring in two compact joint tables, commit an explicit linked-pair choice and evidence, then see the answer. The following keep/revise response combines evidence interpretation with the tester’s role and unlocks RF. First choices and the exact count snapshot survive more sampling, later edits and reloads. Old RF work stays saved but cannot skip the new checkpoint. Report completion also requires it.
+
+Spoilers removed from the source-family emphasis and honors footer; the existing neutral About text stays. Generated report/export paths no longer give the linked-pair answer or initial RF away before their respective gates. The initial explanation repeats actual counts, and the completed observation garden collapses beside the comparison. Two new responses replace the two older honors responses. No engine changes, hosted deployment, or fresh virtual-student study in this pass.
+
+Validation and browser trial results: TESTING.md, honors puzzle section. Local preview remains running for Neal’s review. The next useful instructional check is a novice honors playthrough of the optional clue and keep/revise explanation; human timing and actual learning remain unvalidated.

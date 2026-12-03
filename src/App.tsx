@@ -1,3 +1,5 @@
+import { HonorsDecision } from "./HonorsDecision";
+import { honorsReady } from "./honorsInquiry";
 import { SavedSeedPicker } from "./SavedSeedPicker";
 import { availableSeeds } from "./seedOrigins";
 import {
@@ -77,7 +79,8 @@ function routeDone(s: Session): boolean {
     );
   return (
     (s.experiments["honors-investigate"]?.offspring.length ?? 0) >= 500 &&
-    ["honorsPattern", "honorsReason", "honorsCompare", "honorsMap"].every((k) =>
+    honorsReady(s) &&
+    ["honorsCompare", "honorsMap"].every((k) =>
       noteReady(s.notes[k]),
     ) &&
     ["rfCount1", "rfCount2", "rfTotal", "rfResult", "rfClasses"].every(
@@ -989,15 +992,29 @@ function Honors({
   setExp: (e: Experiment) => void;
   saveSeed: (p: Seed) => void;
 }) {
-  const [tab, setTab] = useState(
-    s.experiments["honors-investigate"]
+  const [requestedTab, setTab] = useState(
+    honorsReady(s) && s.experiments["honors-investigate"]
       ? "honors-investigate"
       : "honors-observe",
   );
   const [rf, setRf] = useState("17"),
     [feedback, setFeedback] = useState("");
+  const tab = requestedTab === "honors-investigate" && honorsReady(s) ? requestedTab : "honors-observe";
   const e = getExperiment(s, tab),
     observed = (s.experiments["honors-observe"]?.offspring.length ?? 0) >= 100;
+  const previousCheckpoint = useRef({ observed, decided: !!s.honorsDecision });
+  useEffect(() => {
+    const previous = previousCheckpoint.current;
+    const target = !previous.decided && s.honorsDecision
+      ? "honors-explanation-heading"
+      : !previous.observed && observed ? "honors-decision-heading" : null;
+    previousCheckpoint.current = { observed, decided: !!s.honorsDecision };
+    if (target && tab === "honors-observe") {
+      const heading = document.getElementById(target);
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start", behavior: s.reduceMotion ? "instant" : "smooth" });
+    }
+  }, [observed, s.honorsDecision, tab, s.reduceMotion]);
   const c = aggregateCounts(e.offspring);
   const classes = (s.notes.rfClasses ?? "").split(",").filter(Boolean);
   const keys = [
@@ -1059,6 +1076,19 @@ function Honors({
         : "Check the arithmetic: add the two recombinant groups, divide by all offspring, then multiply by 100.",
     );
   }
+  const experimentPanel = (
+    <ExperimentPanel
+      key={e.id}
+      experiment={e}
+      onChange={setExp}
+      onHarvest={(n) => {
+        setFeedback("");
+        setSession((prev) => harvest(prev, getExperiment(prev, tab), n));
+      }}
+      onSave={saveSeed}
+      session={s}
+    />
+  );
   return (
     <section class="honors">
       <p class="lead narrow">
@@ -1072,10 +1102,6 @@ function Honors({
           crossed with a true-breeding wrinkled green short plant. Their hybrid
           child is the parent used below.
         </p>
-        <div class="chromosome-pair">
-          <span>Round + tall inherited together</span>
-          <span>Wrinkled + short inherited together</span>
-        </div>
         <p>
           Height uses T for tall and t for short. The hybrid is crossed with a
           wrinkled green short tester. These are new starting plants; the
@@ -1087,10 +1113,10 @@ function Honors({
           aria-pressed={tab === "honors-observe"}
           onClick={() => setTab("honors-observe")}
         >
-          1. Notice a pattern
+          1. Compare trait pairings
         </button>
         <button
-          disabled={!observed || !noteReady(s.notes.honorsPattern)}
+          disabled={!honorsReady(s)}
           aria-pressed={tab === "honors-investigate"}
           onClick={() => setTab("honors-investigate")}
         >
@@ -1138,42 +1164,18 @@ function Honors({
           {tab === "honors-investigate" && (
             <div class="setting-badge">RF setting: {e.rf}%</div>
           )}
-          <ExperimentPanel
-            key={e.id}
-            experiment={e}
-            onChange={setExp}
-            onHarvest={(n) => {
-              setFeedback("");
-              setSession((prev) => harvest(prev, getExperiment(prev, tab), n));
-            }}
-            onSave={saveSeed}
-            session={s}
-          />
+          {tab === "honors-observe" && observed ? (
+            <details class="completed-experiment">
+              <summary>Completed testcross · {e.offspring.length} offspring · reopen garden</summary>
+              {experimentPanel}
+            </details>
+          ) : (
+            experimentPanel
+          )}
         </>
       )}
-      {tab === "honors-observe" && e.offspring.length >= 100 && (
-        <section class="reflection">
-          <h2>Look at combinations, not just single traits.</h2>
-          <p>
-            Switch the results between <strong>Shape + color</strong> and{" "}
-            <strong>Shape + height</strong>. Which combinations appear more
-            often?
-          </p>
-          {note("honorsPattern")}
-          {noteReady(s.notes.honorsPattern) && (
-            <>
-              <Help topic="linkage" label="Explain linkage and crossing over" />
-              {note("honorsReason")}
-              <button
-                class="button primary"
-                disabled={!noteReady(s.notes.honorsReason)}
-                onClick={() => setTab("honors-investigate")}
-              >
-                Investigate a new RF
-              </button>
-            </>
-          )}
-        </section>
+      {tab === "honors-observe" && observed && (
+        <HonorsDecision session={s} setSession={setSession} setNote={setNote} onContinue={() => setTab("honors-investigate")} />
       )}
       {tab === "honors-investigate" && e.offspring.length > 0 && (
         <section class="reflection rf-work">
@@ -1280,8 +1282,8 @@ function Honors({
         </section>
       )}
       <p class="model-note">
-        Shape–height linkage is configurable in this teaching model. It is not a
-        claim about the historical locations of Mendel’s genes.
+        This is a configured teaching model, not a reconstruction of the
+        historical locations of Mendel’s genes.
       </p>
     </section>
   );

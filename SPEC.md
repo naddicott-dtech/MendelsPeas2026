@@ -79,9 +79,13 @@ The main scene displays parent thumbnails and origins. Crosses 2/3 keep a small,
 
 Adopted requirement: students must use demonstrated/collected testcross evidence to decide **which trait pairing is linked and which is unlinked**. Do not identify the linked pair in About, early help, labels or setup instructions before this decision. About now describes investigating inheritance together without naming either pairing’s relationship.
 
-Neal’s original classroom demo contrasted a linked 2×2 Punnett representation with two independently assorted single-gene squares (and their nine combined genotype classes), then asked students to identify the linked versus unlinked pairing from a demonstrated testcross. Preserve this comparison as a design reference for the honors puzzle; exact interactive presentation and reveal timing remain to be designed. Keep the crosses explicit: nine combined genotype classes describe the two-locus heterozygote × heterozygote comparison, not the recessive testcross’s possible offspring classes. The linked two-gamete square is the no-recombination limiting case; a nonzero RF permits recombinant gametes.
+Neal’s original classroom demo contrasted a linked 2×2 Punnett representation with two independently assorted single-gene squares (and their nine combined genotype classes), then asked students to identify the linked versus unlinked pairing from a demonstrated testcross. Preserve this comparison as a design reference for the honors puzzle; the implemented checkpoint below uses joint-count tables and a staged explanation. A fuller animated Punnett comparison remains optional future work. Keep the crosses explicit: nine combined genotype classes describe the two-locus heterozygote × heterozygote comparison, not the recessive testcross’s possible offspring classes. The linked two-gamete square is the no-recombination limiting case; a nonzero RF permits recombinant gametes.
 
-Status: only the About spoiler is removed in this correction. Neal has not yet personally tested the honors route. Audit the entire honors flow for premature answers and implement the explicit pairing decision before considering this requirement complete. Preserve students’ initial choices and subsequent evidence-based revisions. This is a future honors task, separate from the current art-pass planning; no genetics or RF behavior changed here.
+Status, later 2026-12-03: explicit pairing decision and whole-flow spoiler audit implemented. At least 100 observed testcross offspring unlock compact side-by-side shape+color and shape+height tables; the completed garden collapses but stays reopenable. Students commit a pairing and evidence before the answer or linkage-specific help mounts. A generic optional clue explains expected testcross patterns without identifying the configured pair. Original founder descriptions treat all three traits symmetrically.
+
+The recorded first choice, written evidence and count snapshot are immutable. After the answer, students keep or revise to the supported pairing and explain the evidence and tester’s role. This replaces the two older open-ended honors prompts. RF controls and calculation work require that saved review. Wrong first choices are accepted; a correct final pairing and non-placeholder explanation are required, but prose is not automatically graded for scientific quality. Actual counts are repeated in the explanation beside the reflection.
+
+Earlier saved RF experiments stay intact but do not bypass the new checkpoint; the report marks decisions recorded after prior RF work rather than implying they were blind. Generated reports withhold hidden RF settings until review completion and withhold the model answer until the first decision. About, source family, footer, garden, help access and report/export were audited. No sampling/genetics behavior changed. Neal has not yet personally tested this updated honors route.
 
 
 Honors replaces the required custom-cross slot; it does not add an entire second required lesson. Both routes retain optional open breeding afterward.
@@ -91,7 +95,7 @@ Current implementation default: height T/t replaces flower color as the third tr
 A separate source family supplies a hybrid from true-breeding **RRYYTT × rryytt**, with shape–height phase **RT/rt**, crossed to a recessive tester. Color is independent. Shape–height linkage is an adjustable authored teaching model, explicitly not a historical map of Mendel's genes. Original core starter genotypes are unchanged.
 
 1. Predict and observe a hybrid testcross at an initially undisclosed 10% RF. Compare shape+color with shape+height using the same offspring.
-2. Describe the pattern, then access linkage/recombination explanation and explain the tester's role.
+2. Commit a pairing and evidence from both tables; then access the explanation and save a keep/revise response including the tester’s role before RF unlocks.
 3. Choose RF from 1–49%, excluding 10. Record a new prediction; collect at least 500 offspring. Preserve the configured RF for this experiment.
 4. Select recombinant categories using the founding combinations, not merely whichever counts happen to be smallest.
 5. Enter two recombinant counts, total offspring, and calculated percentage. Feedback separates category/count mistakes from arithmetic. It does not require the observed estimate to exactly equal the configured RF.
@@ -177,7 +181,7 @@ Teacher-approved art/interactivity pass: keep a cartoon style while using refere
 - Seed/pot, growing plant, flower and pod-bearing plant are direct click/keyboard targets. Existing labeled buttons remain. Both routes obey the same prediction requirements; required core first-ten/then-ninety sequence is unchanged. A visible cue names the currently available action. Enter/Space support and reduced-motion end states are required.
 - Pod browsing changes only the pictured group, never the sample, counts or saved individuals. Reloading cannot resample a harvest. Artwork is illustrative; it is not a detailed growth, yield or pollination simulation.
 
-Visual comparison notes and limitations: [art-pass review](docs/qa/art-pass/REVIEW.md). The separate honors linkage-puzzle audit remains pending.
+Visual comparison notes and limitations: [art-pass review](docs/qa/art-pass/REVIEW.md). The honors linkage-puzzle audit was subsequently completed; see Honors route above.
 
 
 ## Saved individuals and compact source groups — 2026-12-03
