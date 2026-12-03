@@ -2361,27 +2361,6 @@ dialog::backdrop {
   font-size: 14px;
 }
 
-.evidence-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-  gap: 12px;
-  margin: 20px 0;
-}
-.evidence-strip article {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #f2f6ed;
-  padding: 14px;
-}
-.evidence-strip strong,
-.evidence-strip span {
-  display: block;
-}
-.evidence-strip span,
-.evidence-strip p {
-  font-size: 14px;
-  margin: 8px 0 0;
-}
 .model-review .recorded-prediction p {
   margin: 8px 0;
 }
@@ -2409,8 +2388,160 @@ dialog::backdrop {
   margin-top: 24px;
   padding-top: 20px;
 }
-@media (max-width: 600px) {
-  .evidence-strip {
+
+/* Keep the evidence and the task in the same working area. */
+.completed-experiment {
+  margin: 16px 0;
+}
+.completed-experiment > summary {
+  font-weight: 650;
+}
+.completed-experiment[open] > summary {
+  margin-bottom: 20px;
+}
+.checkpoint-stage {
+  scroll-margin-top: 20px;
+  outline: none;
+}
+.checkpoint-stage > .integrated-debrief {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.checkpoint-handoff {
+  margin: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #edf3e5;
+}
+.checkpoint-handoff p {
+  margin: 0 0 12px;
+}
+.checkpoint-handoff small {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.evidence-and-task {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+  margin: 20px 0;
+}
+.checkpoint-task {
+  min-width: 0;
+}
+.checkpoint-task > .field:first-child {
+  margin-top: 0;
+}
+.nearby-evidence {
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+  background: #f3f6ed;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.compact-evidence {
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+  table-layout: fixed;
+}
+.compact-evidence caption {
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+}
+.compact-evidence th,
+.compact-evidence td {
+  padding: 10px 8px;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.compact-evidence thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.compact-evidence th:first-child {
+  width: 43%;
+}
+.compact-evidence tbody th {
+  font-weight: 600;
+}
+.compact-evidence td span,
+.compact-evidence small {
+  display: block;
+}
+.compact-evidence small {
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.model-review .checkpoint-task fieldset {
+  margin-top: 0;
+}
+.model-review .checkpoint-task .two-fields,
+.debrief-parents {
+  grid-template-columns: 1fr;
+}
+.sampling-reflection {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+.starter-model-work > summary {
+  font-weight: 650;
+}
+.debrief-writing .debrief-explain {
+  border: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+.debrief-writing .debrief-explain > p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .evidence-and-task {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .nearby-evidence {
+    position: static;
+  }
+  .debrief-parents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .debrief-parents {
     grid-template-columns: 1fr;
   }
+  .compact-evidence th:first-child {
+    width: 42%;
+  }
+  .compact-evidence th,
+  .compact-evidence td {
+    padding: 8px 6px;
+  }
+}
+.evidence-cross {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-weight: 400;
+}
+.evidence-cross select {
+  padding: 6px 26px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--paper);
+  font: inherit;
+  color: inherit;
 }

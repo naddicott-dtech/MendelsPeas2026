@@ -62,6 +62,7 @@ export type Session = {
   reduceMotion: boolean;
   reveal: boolean;
   lineageSeen?: boolean;
+  checkpointViews?: Record<string, boolean>;
   modelReview?: ModelReview;
   debrief?: Debrief;
 };

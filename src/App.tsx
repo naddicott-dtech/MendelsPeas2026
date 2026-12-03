@@ -1,4 +1,8 @@
-import { ModelReview, DebriefPanel } from "./EvidenceCheckpoints";
+import {
+  ModelReview,
+  DebriefPanel,
+  SamplingReflection,
+} from "./EvidenceCheckpoints";
 import {
   commitReview,
   reviewReady,
@@ -98,6 +102,8 @@ export function App() {
   const [openGarden, setOpenGarden] = useState(false),
     [showHonors, setShowHonors] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const checkpoint = useRef<HTMLElement>(null);
+  const completedExperiment = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
@@ -154,6 +160,9 @@ export function App() {
         onSave={saveSeed}
         onLineageSeen={() => setS((prev) => ({ ...prev, lineageSeen: true }))}
         session={s}
+        onReview={
+          id === "cross-2" || id === "cross-3" ? startCheckpoint : undefined
+        }
       />
     );
   }
@@ -194,6 +203,36 @@ export function App() {
   const crossId =
     s.step === 2 ? "cross-1" : s.step === 3 ? "cross-2" : "cross-3";
   const observed = getExperiment(s, crossId).offspring.length;
+  const checkpointActive =
+    [3, 4].includes(s.step) &&
+    observed >= 100 &&
+    (s.checkpointViews?.[crossId] ||
+      (s.step === 3
+        ? !!(
+            s.modelReview ||
+            s.notes.reviewChoice ||
+            s.notes.reviewReason ||
+            s.notes.cross2
+          )
+        : !!(s.debrief || s.notes.cross3)));
+  function focusCheckpoint() {
+    checkpoint.current?.focus({ preventScroll: true });
+    checkpoint.current?.scrollIntoView({
+      block: "start",
+      behavior: s.reduceMotion ? "instant" : "smooth",
+    });
+  }
+  function startCheckpoint() {
+    if (completedExperiment.current) completedExperiment.current.open = false;
+    setS((prev) => ({
+      ...prev,
+      checkpointViews: { ...prev.checkpointViews, [crossId]: true },
+    }));
+    if (checkpointActive) focusCheckpoint();
+  }
+  useEffect(() => {
+    if (checkpointActive && !resume) focusCheckpoint();
+  }, [checkpointActive, crossId, resume]);
   const startersReady = ["self-yellow", "self-green"].every(
     (id) => (s.experiments[id]?.offspring.length ?? 0) >= 100,
   );
@@ -498,14 +537,16 @@ export function App() {
         )}
         {[2, 3, 4].includes(s.step) && (
           <>
-            <p class="lead narrow">
-              {s.step === 2
-                ? "Now cross the original round yellow seed with the original wrinkled green seed. Predict the two traits separately."
-                : s.step === 3
-                  ? "Take a yellow offspring from Cross 1 and cross it with the original wrinkled green starter. Which allele pairs could explain what you have seen?"
-                  : "This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Use this comparison to test your explanation."}
-            </p>
-            {s.step === 3 && (
+            {!checkpointActive && (
+              <p class="lead narrow">
+                {s.step === 2
+                  ? "Now cross the original round yellow seed with the original wrinkled green seed. Predict the two traits separately."
+                  : s.step === 3
+                    ? "Take a yellow offspring from Cross 1 and cross it with the original wrinkled green starter. Which allele pairs could explain what you have seen?"
+                    : "This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Use this comparison to test your explanation."}
+              </p>
+            )}
+            {s.step === 3 && !checkpointActive && (
               <aside class="checkpoint">
                 <strong>Matching copies does not settle dominance.</strong>
                 <p>
@@ -517,21 +558,37 @@ export function App() {
                 <Help topic="dominance" label="Dominance help" />
               </aside>
             )}
-            {panel(crossId)}
-            {observed >= 100 && (
-              <section class="reflection">
+            {checkpointActive ? (
+              <details
+                class="completed-experiment"
+                ref={completedExperiment}
+                data-testid="completed-experiment"
+              >
+                <summary>
+                  {getExperiment(s, crossId).title} complete · {observed}{" "}
+                  offspring · reopen garden and full results
+                </summary>
+                {panel(crossId)}
+              </details>
+            ) : (
+              panel(crossId)
+            )}
+            {observed >= 100 && (s.step === 2 || checkpointActive) && (
+              <section
+                class="reflection checkpoint-stage"
+                ref={checkpoint}
+                tabIndex={-1}
+                data-testid="checkpoint-stage"
+              >
                 {s.step === 2 && <h2>Compare before you explain.</h2>}
                 {s.step === 2 && answer("cross1")}
                 {s.step === 3 && (
                   <>
                     <ModelReview session={s} setSession={setS} />
-                    <div class="sampling-reflection">
-                      {answer("sampleSize")}
-                      <Help
-                        topic="sampling"
-                        label="Thinking about sample size"
-                      />
-                    </div>
+                    <SamplingReflection
+                      session={s}
+                      onChange={(value) => setNote("sampleSize", value)}
+                    />
                   </>
                 )}
                 {s.step === 4 && <DebriefPanel session={s} setSession={setS} />}

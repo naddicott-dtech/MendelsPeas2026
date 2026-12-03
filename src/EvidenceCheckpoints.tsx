@@ -1,3 +1,4 @@
+import { useState } from "preact/hooks";
 import { Pea } from "./Garden";
 import { aggregateCounts } from "./genetics";
 import { Help, SelectField, TextAnswer } from "./Widgets";
@@ -10,6 +11,7 @@ import {
   modelFieldProblem,
   modelReady,
   noteReady,
+  noteLabels,
   predictionLines,
   upgradePrediction,
   type Prediction,
@@ -26,13 +28,21 @@ type Setter = (update: (s: Session) => Session) => void;
 export function EvidenceStrip({
   session: s,
   full = false,
+  testId = "evidence-strip",
+  laterCross,
+  onSelectCross,
 }: {
   session: Session;
   full?: boolean;
+  testId?: string;
+  laterCross?: string;
+  onSelectCross?: (value: string) => void;
 }) {
-  const ids = full
-    ? ["self-yellow", "self-green", "cross-1", "cross-2", "cross-3"]
-    : ["self-yellow", "self-green", "cross-2"];
+  const ids = laterCross
+    ? ["self-yellow", "self-green", laterCross]
+    : full
+      ? ["self-yellow", "self-green", "cross-1", "cross-2", "cross-3"]
+      : ["self-yellow", "self-green", "cross-2"];
   const labels: Record<string, string> = {
     "self-yellow": "Yellow starter · self-cross",
     "self-green": "Green starter · self-cross",
@@ -41,24 +51,138 @@ export function EvidenceStrip({
     "cross-3": "Cross 3 · green child + green starter",
   };
   return (
-    <div class="evidence-strip" data-testid="evidence-strip">
-      {ids.map((id) => {
-        const e = s.experiments[id];
-        if (!e) return null;
-        const c = aggregateCounts(e.offspring);
-        return (
-          <article>
-            <strong>{labels[id]}</strong>
-            <span>{c.total} offspring</span>
-            <p>
-              {c.shape.round} round · {c.shape.wrinkled} wrinkled
-              <br />
-              {c.color.yellow} yellow · {c.color.green} green
-            </p>
-          </article>
-        );
-      })}
-    </div>
+    <aside class="nearby-evidence" data-testid={testId}>
+      <table class="compact-evidence">
+        <caption>
+          Your collected evidence
+          {laterCross && (
+            <label class="evidence-cross">
+              Compare starter tests with
+              <select
+                aria-label="Later cross to reference"
+                data-testid="writing-evidence-cross"
+                value={laterCross}
+                onChange={(ev) => onSelectCross?.(ev.currentTarget.value)}
+              >
+                <option value="cross-1">Cross 1</option>
+                <option value="cross-2">Cross 2</option>
+                <option value="cross-3">Cross 3</option>
+              </select>
+            </label>
+          )}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Experiment</th>
+            <th scope="col">Shape</th>
+            <th scope="col">Color</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ids.map((id) => {
+            const e = s.experiments[id];
+            if (!e) return null;
+            const c = aggregateCounts(e.offspring);
+            return (
+              <tr>
+                <th scope="row">
+                  {labels[id]}
+                  <small>{c.total} offspring</small>
+                </th>
+                <td>
+                  <span>
+                    <strong>{c.shape.round}</strong> round
+                  </span>
+                  <span>
+                    <strong>{c.shape.wrinkled}</strong> wrinkled
+                  </span>
+                </td>
+                <td>
+                  <span>
+                    <strong>{c.color.yellow}</strong> yellow
+                  </span>
+                  <span>
+                    <strong>{c.color.green}</strong> green
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </aside>
+  );
+}
+export function SamplingReflection({
+  session: s,
+  onChange,
+}: {
+  session: Session;
+  onChange: (value: string) => void;
+}) {
+  const e = getExperiment(s, "cross-2"),
+    all = aggregateCounts(e.offspring),
+    first = aggregateCounts(e.offspring.slice(0, 10));
+  return (
+    <section class="sampling-reflection">
+      <h3>What changes with a larger sample?</h3>
+      <div class="evidence-and-task">
+        <aside class="nearby-evidence">
+          <table class="compact-evidence" data-testid="sampling-evidence">
+            <caption>
+              Cross 2 · the first ten are included in the full sample
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Appearance</th>
+                <th scope="col">First 10</th>
+                <th scope="col">All {all.total}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(["round", "wrinkled", "yellow", "green"] as const).map(
+                (appearance) => {
+                  const trait =
+                    appearance === "round" || appearance === "wrinkled"
+                      ? "shape"
+                      : "color";
+                  const small = (first[trait] as Record<string, number>)[
+                      appearance
+                    ],
+                    large = (all[trait] as Record<string, number>)[appearance];
+                  return (
+                    <tr>
+                      <th scope="row">{appearance}</th>
+                      <td>
+                        <strong>{small * 10}%</strong>
+                        <small>{small}/10</small>
+                      </td>
+                      <td>
+                        <strong>
+                          {((large / all.total) * 100).toFixed(1)}%
+                        </strong>
+                        <small>
+                          {large}/{all.total}
+                        </small>
+                      </td>
+                    </tr>
+                  );
+                },
+              )}
+            </tbody>
+          </table>
+        </aside>
+        <div class="checkpoint-task">
+          <TextAnswer
+            id="answer-sampleSize"
+            label={noteLabels.sampleSize}
+            value={s.notes.sampleSize ?? ""}
+            onChange={onChange}
+          />
+          <Help topic="sampling" label="Thinking about sample size" />
+        </div>
+      </div>
+    </section>
   );
 }
 function KeyFields({
@@ -127,74 +251,80 @@ export function ModelReview({
             <p>{line}</p>
           ))}
       </details>
-      <EvidenceStrip session={s} />
-      {s.modelReview ? (
-        <div class="checkpoint">
-          <strong>
-            Recorded:{" "}
-            {s.modelReview.choice === "keep" ? "keep my key" : "revise my key"}
-          </strong>
-          <p>{s.modelReview.reason}</p>
-          <p>
-            Next key: {s.modelReview.shapeDominant} dominant;{" "}
-            {s.modelReview.colorDominant} dominant. Your earlier guesses stay in
-            your report.
-          </p>
-        </div>
-      ) : (
-        <>
-          <fieldset>
-            <legend>What will you do with your letter key?</legend>
-            <div class="two-fields">
-              {[
-                ["keep", "Keep my key and test it again"],
-                ["revise", "Revise my dominance idea"],
-              ].map(([value, label]) => (
-                <label class="radio-choice">
-                  <input
-                    type="radio"
-                    name="review-choice"
-                    data-testid={"review-" + value}
-                    checked={s.notes.reviewChoice === value}
-                    onChange={() =>
-                      setSession((prev) => ({
-                        ...prev,
-                        notes: {
-                          ...prev.notes,
-                          reviewChoice: value,
-                          reviewShape:
-                            prev.notes.reviewShape || p.shapeDominant,
-                          reviewColor:
-                            prev.notes.reviewColor || p.colorDominant,
-                        },
-                      }))
-                    }
-                  />
-                  {label}
-                </label>
-              ))}
+      <div class="evidence-and-task">
+        <EvidenceStrip session={s} />
+        <div class="checkpoint-task">
+          {s.modelReview ? (
+            <div class="checkpoint">
+              <strong>
+                Recorded:{" "}
+                {s.modelReview.choice === "keep"
+                  ? "keep my key"
+                  : "revise my key"}
+              </strong>
+              <p>{s.modelReview.reason}</p>
+              <p>
+                Next key: {s.modelReview.shapeDominant} dominant;{" "}
+                {s.modelReview.colorDominant} dominant. Your earlier guesses
+                stay in your report.
+              </p>
             </div>
-          </fieldset>
-          {s.notes.reviewChoice === "revise" && (
-            <KeyFields
-              prefix="review"
-              shape={s.notes.reviewShape ?? ""}
-              color={s.notes.reviewColor ?? ""}
-              onChange={(trait, value) => setNote("review" + trait, value)}
-            />
+          ) : (
+            <>
+              <fieldset>
+                <legend>What will you do with your letter key?</legend>
+                <div class="two-fields">
+                  {[
+                    ["keep", "Keep my key and test it again"],
+                    ["revise", "Revise my dominance idea"],
+                  ].map(([value, label]) => (
+                    <label class="radio-choice">
+                      <input
+                        type="radio"
+                        name="review-choice"
+                        data-testid={"review-" + value}
+                        checked={s.notes.reviewChoice === value}
+                        onChange={() =>
+                          setSession((prev) => ({
+                            ...prev,
+                            notes: {
+                              ...prev.notes,
+                              reviewChoice: value,
+                              reviewShape:
+                                prev.notes.reviewShape || p.shapeDominant,
+                              reviewColor:
+                                prev.notes.reviewColor || p.colorDominant,
+                            },
+                          }))
+                        }
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              {s.notes.reviewChoice === "revise" && (
+                <KeyFields
+                  prefix="review"
+                  shape={s.notes.reviewShape ?? ""}
+                  color={s.notes.reviewColor ?? ""}
+                  onChange={(trait, value) => setNote("review" + trait, value)}
+                />
+              )}
+              <TextAnswer
+                id="review-reason"
+                label="Which result supports your decision—or leaves you unsure? Explain what you are keeping or changing."
+                value={s.notes.reviewReason ?? ""}
+                onChange={(v) => setNote("reviewReason", v)}
+              />
+              <p class="small muted">
+                Continue records this decision. Cross 3 has a different child:
+                you will still choose that child’s allele pairs.
+              </p>
+            </>
           )}
-          <TextAnswer
-            id="review-reason"
-            label="Which result supports your decision—or leaves you unsure? Explain what you are keeping or changing."
-            value={s.notes.reviewReason ?? ""}
-            onChange={(v) => setNote("reviewReason", v)}
-          />
-          <p class="small muted">
-            Continue records this decision. Cross 3 has a different child: you
-            will still choose that child’s allele pairs.
-          </p>
-        </>
-      )}
+        </div>
+      </div>
     </section>
   );
 }
@@ -205,6 +335,7 @@ export function DebriefPanel({
   session: Session;
   setSession: Setter;
 }) {
+  const [evidenceCross, setEvidenceCross] = useState("cross-3");
   const d = s.debrief ?? initialDebrief(s),
     p = d.model;
   const experiment = {
@@ -269,86 +400,108 @@ export function DebriefPanel({
           and Crosses 1–3, then return here. Your existing work is saved.
         </p>
       )}
-      <EvidenceStrip session={s} full />
-      <details>
-        <summary>Review my Cross 3 prediction</summary>
-        {predictionLines(
-          getExperiment(s, "cross-3").firstPrediction ??
-            getExperiment(s, "cross-3").prediction,
-        ).map((line) => (
-          <p>{line}</p>
-        ))}
-      </details>
-      <KeyFields
-        prefix="debrief"
-        shape={p.shapeDominant}
-        color={p.colorDominant}
-        onChange={(trait, value) =>
-          setModel(trait === "Shape" ? "shapeDominant" : "colorDominant", value)
-        }
-      />
-      <div class="two-fields debrief-parents">
-        {coreSeeds().map((seed, i) => (
-          <fieldset>
-            <legend>
-              <Pea seed={seed} size={32} />
-              Original {i ? "wrinkled green" : "round yellow"} starter
-            </legend>
-            {(["Shape", "Color"] as const).map((trait) => {
-              const field = ((i ? "right" : "left") +
-                trait) as (typeof alleleFields)[number];
-              const problem = modelFieldProblem(experiment, field);
-              return (
-                <div>
-                  <label class="field" for={"debrief-" + field}>
-                    <span>{trait} alleles</span>
-                    <input
-                      id={"debrief-" + field}
-                      data-testid={"debrief-" + field}
-                      value={p[field]}
-                      autoComplete="off"
-                      autoCapitalize="off"
-                      spellcheck={false}
-                      maxLength={16}
-                      placeholder="Two copies"
-                      onInput={(ev) => setModel(field, ev.currentTarget.value)}
-                      aria-invalid={problem && p[field] ? "true" : undefined}
-                      aria-describedby={
-                        problem && p[field]
-                          ? "debrief-" + field + "-hint"
-                          : undefined
-                      }
-                    />
-                  </label>
-                  {problem && p[field] && (
-                    <p class="small" id={"debrief-" + field + "-hint"}>
-                      {problem.message}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </fieldset>
-        ))}
-      </div>
-      <div class="help-row">
-        <Help topic="allele" label="Two copies, one contribution" />
-        <Help topic="dominance" label="Dominant and recessive" />
-      </div>
-      <button
-        class="button primary"
-        data-testid="check-starter-model"
-        disabled={!coreComplete(s) || !modelReady(p) || checked}
-        onClick={() => setSession(submitDebrief)}
+      <details
+        class="starter-model-work"
+        open={!checked}
+        data-testid="starter-model-work"
       >
-        Check against my evidence
-      </button>
-      {!modelReady(p) && (
-        <p class="gate-hint">
-          Choose both dominance ideas and enter two copies for each trait in
-          both starters.
-        </p>
-      )}
+        <summary>
+          {checked
+            ? `Starter model checked: ${p.leftShape}${p.leftColor} × ${p.rightShape}${p.rightColor} · review or edit`
+            : "Build your original-starter model"}
+        </summary>
+        <div class="evidence-and-task">
+          <EvidenceStrip session={s} full testId="debrief-model-evidence" />
+          <div class="checkpoint-task">
+            <details>
+              <summary>Review my Cross 3 prediction</summary>
+              {predictionLines(
+                getExperiment(s, "cross-3").firstPrediction ??
+                  getExperiment(s, "cross-3").prediction,
+              ).map((line) => (
+                <p>{line}</p>
+              ))}
+            </details>
+            <KeyFields
+              prefix="debrief"
+              shape={p.shapeDominant}
+              color={p.colorDominant}
+              onChange={(trait, value) =>
+                setModel(
+                  trait === "Shape" ? "shapeDominant" : "colorDominant",
+                  value,
+                )
+              }
+            />
+            <div class="two-fields debrief-parents">
+              {coreSeeds().map((seed, i) => (
+                <fieldset>
+                  <legend>
+                    <Pea seed={seed} size={32} />
+                    Original {i ? "wrinkled green" : "round yellow"} starter
+                  </legend>
+                  {(["Shape", "Color"] as const).map((trait) => {
+                    const field = ((i ? "right" : "left") +
+                      trait) as (typeof alleleFields)[number];
+                    const problem = modelFieldProblem(experiment, field);
+                    return (
+                      <div>
+                        <label class="field" for={"debrief-" + field}>
+                          <span>{trait} alleles</span>
+                          <input
+                            id={"debrief-" + field}
+                            data-testid={"debrief-" + field}
+                            value={p[field]}
+                            autoComplete="off"
+                            autoCapitalize="off"
+                            spellcheck={false}
+                            maxLength={16}
+                            placeholder="Two copies"
+                            onInput={(ev) =>
+                              setModel(field, ev.currentTarget.value)
+                            }
+                            aria-invalid={
+                              problem && p[field] ? "true" : undefined
+                            }
+                            aria-describedby={
+                              problem && p[field]
+                                ? "debrief-" + field + "-hint"
+                                : undefined
+                            }
+                          />
+                        </label>
+                        {problem && p[field] && (
+                          <p class="small" id={"debrief-" + field + "-hint"}>
+                            {problem.message}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </fieldset>
+              ))}
+            </div>
+            <div class="help-row">
+              <Help topic="allele" label="Two copies, one contribution" />
+              <Help topic="dominance" label="Dominant and recessive" />
+            </div>
+            <button
+              class="button primary"
+              data-testid="check-starter-model"
+              disabled={!coreComplete(s) || !modelReady(p) || checked}
+              onClick={() => setSession(submitDebrief)}
+            >
+              Check against my evidence
+            </button>
+            {!modelReady(p) && (
+              <p class="gate-hint">
+                Choose both dominance ideas and enter two copies for each trait
+                in both starters.
+              </p>
+            )}
+          </div>
+        </div>
+      </details>
       {last && (
         <>
           <div class="checkpoint" role="status" data-testid="debrief-feedback">
@@ -396,40 +549,46 @@ export function DebriefPanel({
         </>
       )}
       {checked && (
-        <div class="debrief-explain">
-          <p>
-            <strong>Your starter model:</strong> {p.leftShape}
-            {p.leftColor} × {p.rightShape}
-            {p.rightColor}. The original yellow starter can pass Y or y; the
-            green starter passes y. Each plant passes only one of its two copies
-            for each gene.
-          </p>
-          <TextAnswer
-            id="debrief-explanation"
-            label="Use a starter-test result and a later cross to explain your letters. What did you keep or change from your earlier model, and why?"
-            value={d.explanation}
-            onChange={(value) =>
-              setSession((prev) => ({
-                ...prev,
-                debrief: {
-                  ...(prev.debrief ?? initialDebrief(prev)),
-                  explanation: value,
-                },
-              }))
-            }
+        <div class="evidence-and-task debrief-writing">
+          <EvidenceStrip
+            session={s}
+            laterCross={evidenceCross}
+            onSelectCross={setEvidenceCross}
+            testId="debrief-writing-evidence"
           />
-          <button
-            class="button primary"
-            data-testid="finish-debrief"
-            disabled={!noteReady(d.explanation)}
-            onClick={() => setSession(finishDebrief)}
-          >
-            Record my explanation
-          </button>
-          <p class="small muted">
-            One short explanation is enough. An early guess can be wrong;
-            explain what the evidence changed or supported.
-          </p>
+          <div class="debrief-explain checkpoint-task">
+            <p>
+              <strong>Your checked starters:</strong> {p.leftShape}
+              {p.leftColor} × {p.rightShape}
+              {p.rightColor}.
+            </p>
+            <TextAnswer
+              id="debrief-explanation"
+              label="Use a starter-test result and a later cross to explain your letters. What did you keep or change from your earlier model, and why?"
+              value={d.explanation}
+              onChange={(value) =>
+                setSession((prev) => ({
+                  ...prev,
+                  debrief: {
+                    ...(prev.debrief ?? initialDebrief(prev)),
+                    explanation: value,
+                  },
+                }))
+              }
+            />
+            <button
+              class="button primary"
+              data-testid="finish-debrief"
+              disabled={!noteReady(d.explanation)}
+              onClick={() => setSession(finishDebrief)}
+            >
+              Record my explanation
+            </button>
+            <p class="small muted">
+              One short explanation is enough. An early guess can be wrong;
+              explain what the evidence changed or supported.
+            </p>
+          </div>
         </div>
       )}
     </section>

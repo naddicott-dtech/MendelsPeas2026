@@ -837,6 +837,7 @@ export function ExperimentPanel({
   session: s,
   free = false,
   onLineageSeen,
+  onReview,
 }: {
   experiment: Experiment;
   onChange: (e: Experiment) => void;
@@ -845,6 +846,7 @@ export function ExperimentPanel({
   session: Session;
   free?: boolean;
   onLineageSeen?: () => void;
+  onReview?: () => void;
 }) {
   const [tray, setTray] = useState(false),
     [page, setPage] = useState(0);
@@ -926,6 +928,27 @@ export function ExperimentPanel({
         }
       >
         <Garden experiment={e} onSeeCounts={seeCounts}>
+          {onReview && e.offspring.length >= 100 && (
+            <div class="checkpoint-handoff">
+              <p>
+                <strong>{e.offspring.length} offspring collected.</strong> Bring
+                these results into your explanation.
+              </p>
+              <button
+                class="button primary"
+                data-testid="use-results"
+                onClick={onReview}
+              >
+                {e.id === "cross-2"
+                  ? "Use these results · keep or revise"
+                  : "Use these results · explain the starters"}
+              </button>
+              <small>
+                You can reopen this experiment. The relevant counts stay beside
+                your questions.
+              </small>
+            </div>
+          )}
           {collected && <Results experiment={e} />}
         </Garden>
         {hasModel && e.phase !== "choose" && !collected && (
