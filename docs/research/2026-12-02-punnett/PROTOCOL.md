@@ -57,3 +57,9 @@ Post-task probes are identical: What does one outside letter represent? What doe
 ## Interpretation limits
 
 Four runs cannot establish an effect size, completion rate, timing, or a winning design. The LLM cannot truly erase genetics knowledge and may be unusually compliant or good at reading. Findings should nominate revisions and questions for real novice testing. Keep observations, scripted errors, synthetic interpretations, and teacher decisions distinct.
+
+## Research context, not validation of this study
+
+A teacher-interview study of LLM-simulated students reported issues including unusually sustained attention, complex language, and inconsistent behavior ([Martynova et al., BEA 2025](https://aclanthology.org/2025.bea-1.8/)). Another study reported difficulty maintaining a simulated student's knowledge level across instruction, and investigated expert-style educational judgments instead ([He-Yueya et al., EDM 2024](https://educationaldatamining.org/edm2024/proceedings/2024.EDM-long-papers.6/index.html)). These concern other models/tasks; they do not measure this prototype or establish that its agents simulate learners accurately.
+
+Design implication: use these runs to expose actionable interface demands and competing interpretations; distinguish scripted misconceptions from observed interaction. Do not infer learning gains from fluent post-task answers or label the three-chunk ledger a validated cognitive model.

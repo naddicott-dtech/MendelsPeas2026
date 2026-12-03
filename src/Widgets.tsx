@@ -49,6 +49,140 @@ export function Modal({
     </dialog>
   );
 }
+const notationExamples = (
+  <>
+    <p>
+      Our pea crosses use a simple letter key. Scientists use other systems,
+      too. The important idea is to distinguish a gene from its different
+      versions.
+    </p>
+    <ul>
+      <li>
+        <strong>Longer gene names:</strong>{" "}
+        <a
+          href="https://www.ncbi.nlm.nih.gov/gene?cmd=Retrieve&amp;list_uids=672"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BRCA1
+        </a>{" "}
+        names one human gene. Five characters do not mean five alleles. Human
+        gene symbols use capitals by convention; that does not make them
+        dominant.
+      </li>
+      <li>
+        <strong>Wild type:</strong>{" "}
+        <a
+          href="https://doi.org/10.1177/00236772231175727"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          wt
+        </a>{" "}
+        can label the wild-type version used for comparison. Some systems use{" "}
+        <a
+          href="https://www.informatics.jax.org/nomen/gene.shtml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          +
+        </a>
+        . Wild type does not automatically mean dominant.
+      </li>
+      <li>
+        <strong>Blood types:</strong> A, B and O can label versions of the same{" "}
+        <a
+          href="https://www.ncbi.nlm.nih.gov/sites/books/NBK2267/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ABO gene
+        </a>
+        . You may also see I<sup>A</sup>, I<sup>B</sup> and i. A and B are
+        codominant, so our uppercase/lowercase pea rule does not describe every
+        inheritance pattern.
+      </li>
+    </ul>
+    <p>
+      For this activity, use your chosen letter family for each gene. These
+      extra systems are optional; you do not need them to continue.
+    </p>
+    <p class="small muted">
+      Gene-symbol convention:{" "}
+      <a
+        href="https://www.genenames.org/about/guidelines/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        HGNC naming guide
+      </a>
+      .
+    </p>
+  </>
+);
+const dominanceExamples = (
+  <>
+    <p>
+      No. Each trait in this pea simulation uses{" "}
+      <strong>complete dominance</strong>: with two different alleles, one
+      determines the appearance. The other allele is still present and can be
+      passed on.
+    </p>
+    <p>Other patterns include:</p>
+    <ul>
+      <li>
+        <strong>Incomplete dominance:</strong> two different alleles produce an
+        intermediate appearance, such as pink snapdragon flowers. The alleles
+        themselves do not blend away.
+      </li>
+      <li>
+        <strong>Codominance:</strong> both alleles contribute visibly. For
+        example, type AB blood has both A and B markers.
+      </li>
+      <li>
+        <strong>Many genes:</strong> some traits depend on several genes, often
+        along with the environment. A single uppercase/lowercase pair cannot
+        describe the whole trait.
+      </li>
+    </ul>
+    <p>
+      Sometimes a genotype’s expected trait appears in only some
+      individuals—called{" "}
+      <a
+        href="https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        incomplete penetrance
+      </a>
+      . Our simulated traits always follow their genotype rules. This term is
+      optional curiosity; you do not need to remember it for Biology or Honors.
+    </p>
+    <p>
+      Here, test which appearance follows complete dominance. These other
+      patterns are optional background.
+    </p>
+    <p class="small muted">
+      Explore{" "}
+      <a
+        href="https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        other inheritance patterns
+      </a>{" "}
+      and{" "}
+      <a
+        href="https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        interactions between genes
+      </a>
+      .
+    </p>
+  </>
+);
 export const helpText: Record<
   string,
   { title: string; body: ComponentChildren }
@@ -91,8 +225,16 @@ export const helpText: Record<
           Your task is to use the experiments to decide which pea appearances
           are dominant.
         </p>
+        <details>
+          <summary>Are all traits dominant or recessive like this?</summary>
+          {dominanceExamples}
+        </details>
       </>
     ),
+  },
+  dominanceBeyond: {
+    title: "Are all traits dominant or recessive like this?",
+    body: dominanceExamples,
   },
   truebreeding: {
     title: "What does true breeding tell us?",
@@ -119,9 +261,9 @@ export const helpText: Record<
     body: (
       <>
         <p>
-          Use the same letter for both versions of one gene. Uppercase means the
-          version you think is dominant; lowercase means the version you think
-          is recessive.
+          In this pea model, use the same letter family for both versions of one
+          gene. Uppercase means the version you think is dominant; lowercase
+          means the version you think is recessive.
         </p>
         <p>
           If you choose W for wrinkled, <strong>WW and Ww</strong> predict
@@ -133,8 +275,16 @@ export const helpText: Record<
           The garden still follows its own hidden genes. Your letter choices
           change your prediction, not the experiment.
         </p>
+        <details>
+          <summary>Do scientists always write alleles this way?</summary>
+          {notationExamples}
+        </details>
       </>
     ),
+  },
+  notationBeyond: {
+    title: "More ways to write alleles",
+    body: notationExamples,
   },
   sampling: {
     title: "A prediction is not a promise",
@@ -408,12 +558,23 @@ export function PredictionEditor({
               onSet={set}
               onInvalid={record}
               locked={locked}
+              notationHelp={
+                <Help
+                  topic="notationBeyond"
+                  label="More ways to write alleles"
+                />
+              }
+              dominanceHelp={
+                <Help
+                  topic="dominanceBeyond"
+                  label="Are all traits dominant or recessive like this?"
+                />
+              }
             />
           )}
           {modelConsistent({ ...e, prediction: p }) && !locked && (
             <p class="model-ready-note">
-              Your model is ready to test. Plant to see your predicted letters
-              in action.
+              All four allele pairs are entered. Plant to test your prediction.
             </p>
           )}
         </>

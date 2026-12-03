@@ -92,3 +92,15 @@ Exact supplied links:
 Both links were opened with web retrieval, but neither yielded readable page content. No individual practice items or current score interface were inspected. The proposal is based on Neal's supplied assignment and the independently inspected Scratch behavior, not a claimed review of Khan's current exercise set.
 
 Teacher report: integrating honors into OsmosisCaseStudy was appealing, but its math-practice page was not very effective. The cause was not established. Embedding RF calculations directly alongside student-generated data is an assistant proposal, not a validated remedy.
+
+## Optional genetics-help references, checked 2026-12-02
+
+These support curiosity help, not new assessment expectations. Brief explanations are original paraphrases; no new clinical guidance is provided.
+
+- [HGNC naming guidelines](https://www.genenames.org/about/guidelines/): uppercase/numeric human gene symbols are naming conventions.
+- [NCBI BRCA1 record](https://www.ncbi.nlm.nih.gov/gene?cmd=Retrieve&list_uids=672): BRCA1 as one gene symbol; official search result checked (canonical gene page returned an access challenge).
+- [GV-SOLAS notation recommendations, 2023](https://doi.org/10.1177/00236772231175727): a documented system using wt. [Article PDF](https://www.gv-solas.de/wp-content/uploads/2023/09/Dobrowolski-et-al-2023-nomenclature-for-standardized-designation-of-diploid-genotypes-in-genetically-modified.pdf) read; this is not a universal convention.
+- [MGI nomenclature](https://www.informatics.jax.org/nomen/gene.shtml): wild-type + notation.
+- [NCBI Blood Groups and Red Cell Antigens: ABO](https://www.ncbi.nlm.nih.gov/sites/books/NBK2267/): common A/B/O allele categories and codominance.
+- [OpenStax inheritance patterns](https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits) and [gene interactions](https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance): optional examples beyond complete dominance.
+- [MedlinePlus penetrance and expressivity](https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/): penetrance concerns expression among carriers, not transmission probability. Neal explicitly excludes remembering this term from Biology and Honors requirements.

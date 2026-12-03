@@ -42,12 +42,14 @@ Do not force random data to approach the expected ratio on every batch. Larger s
 
 ### Prediction and reveal rules
 
-- Before planting: require both appearance predictions, or, in Crosses 2/3, a dominance choice for each trait and all four parent allele-pair choices. Honors requires a combination prediction.
+- Before planting: require both appearance predictions, or, in Crosses 2/3, a dominance choice for each trait and all four typed parent allele pairs. Honors requires a combination prediction.
 - After planting: preserve and lock the first prediction. Collapse it into an expandable summary to keep the animation visible. Explanations provide room for revision.
 - Plant, grow, fertilize, and collect controls appear in biological order. On phase changes, bring the active garden into view.
 - **Typed allele hypotheses, not pair dropdowns:** allow a student to enter a single `R`. On leaving an invalid field, show a two-part `R | ?` circle and a Pigeonetics reminder about one copy from each parent. Ask the student to supply the other copy without selecting its version. Validate copy count and notation consistency, not agreement with the hidden genotype. Preserve earlier invalid entries separately from the completed prediction in the report. Do not silently uppercase, autofill, or transform a one-letter entry into a pair.
 - No dominance defaults are preselected in the allele model. R/r versus W/w and Y/y versus G/g generate the student's predicted outcome consistently.
-- Optional Punnett support visualizes the student's own model. It is neither prerequisite instruction nor a hidden answer reveal. Letter case must survive styling.
+- Own-key checking uses the student's chosen dominance key and the parent's visible phenotype, never its hidden genotype. A proposed uppercase `R` on a wrinkled parent conflicts with R=round; the next-action link identifies the exact field to revisit. Complete, appearance-consistent but biologically wrong models remain runnable.
+- Typed inputs have compact local feedback and one shared guide, avoiding four repeated explanation cards. Before planting the current default shows parental contributions around an empty Punnett frame. A controlled comparison condition uses familiar copy circles instead.
+- After planting, “Your predicted letters in action” animates one contribution from each parent into each square, shows the resulting percentages, and remains beside the actual garden. It explicitly labels this as the student's hypothesis, not revealed plant genes. Shape/color tabs, replay, and reduced motion are supported. Letter case must survive styling.
 - Starting-seed comparison inputs remain absent until both experiments reach 100. Provide an explicit next-starter action after the first test, and show both result summaries beside the comparison question.
 - Reveal the conventional core answer only after the final conclusion and revision responses have been entered. Preserve those earlier responses when a student revises after the reveal.
 
@@ -101,3 +103,27 @@ The report includes RF setting, data, prediction, chosen categories, calculation
 Preact + TypeScript + Vite; pure genetics engine; separate lesson state/report logic, garden graphics, controls, and ancestry view. Static output uses a relative base suitable for a GitHub Pages project path. This is an independent local Git repository; no remote or public deployment has been created.
 
 See TESTING.md for verification evidence and the locator map. Virtual students can find workflow failures and wording friction; they cannot establish real learning, novice cognitive load, or a 60-minute completion time. Neal's live review is already informing the prototype. A classroom pilot remains necessary.
+
+## Model revision and evidence reconciliation — discussion, 2026-12-02
+
+Teacher clarification: the original activity allowed a new letter system for Cross 3. Neal values keeping initial predictions immutable rather than allowing students to overwrite them after seeing results. His historical grading criterion was that an initial wrong guess is acceptable, but recognizing the mistake matters for the strongest evidence of learning. He also wants discovery resolved early enough for learning to occur within this lesson.
+
+Current implementation: each cross keeps its first committed prediction. Cross 3 has independent, initially blank key and allele fields. It permits a new model but has no explicit keep/revise decision. The custom-cross activity currently takes appearance predictions rather than carrying forward a typed allele model. Conventional answers are currently available only at the final report stage.
+
+Proposed next refinement (not yet implemented):
+
+1. Before Cross 3, show the previous key beside the relevant starter results; ask the student to keep or revise the model and give an evidence-based reason. Separate changing letter notation from changing a claim about dominance or allele pairs. Keep the Cross 2 prediction unchanged.
+2. Allow uncertainty into Cross 3, then provide a required evidence reconciliation before regular custom breeding or honors linkage. Use a short scaffold if necessary, followed by an explanation/application rather than a correctness checkbox. The investigation becomes a transfer opportunity, not the sole chance to discover a contradiction.
+3. Keep a visible record of original prediction → evidence → later interpretation. Explain that revision is valued; restarting is not necessary for a strong report. A student whose model holds up should explain its support rather than invent a change of mind.
+
+Reason for the checkpoint: a 50:50 outcome in Cross 2 alone does not identify dominance. Under a green-dominant key, yellow `gg` × green `Gg` predicts that same color ratio and fits the current parents' appearances, while conflicting with earlier self-cross evidence. A custom cross need not distinguish competing explanations, so it cannot guarantee resolution. These are design arguments, not findings about real students from the synthetic trials.
+
+## Just-in-time notation and dominance — implemented teacher requests, 2026-12-02
+
+- `GY` (or `RW`) elicits a short explanation that the two entries represent copies of one gene in this pea model. Feedback uses the student's chosen key, without filling or translating the pair. “One letter per trait” is not taught as a universal biological rule.
+- An appearance/key contradiction such as `Rr` for wrinkled under R=round, or `Ww` for round under W=wrinkled, reteaches complete dominance symmetrically. The student can revise the pair or the dominance idea. Checks remain independent of hidden genotype.
+- Optional, revealable help explains longer gene symbols such as BRCA1, wt/+ conventions, and ABO notation; a separate extension explains incomplete dominance, codominance and multiple-gene influences. Beginner help remains short and the extra content is closed until requested.
+- Incomplete penetrance has only a brief curiosity mention in the inheritance-pattern extension. Neal explicitly excludes remembering this term from expectations for **both Biology and Honors**. It must not enter assessment questions, completion gates or report requirements.
+- The ready message names completed entries rather than implying the model has been confirmed. Earlier hypotheses remain preserved.
+
+See [synthetic walkthrough findings](docs/research/2026-12-02-punnett/SUMMARY.md) for four frozen-version trials and the boundary between observed interaction, hypotheses about learners, and proposed next iterations.

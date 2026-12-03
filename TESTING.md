@@ -4,10 +4,11 @@ Updated 2026-12-02. All browser trial answers were synthetic; no student records
 
 ## Automated checks
 
-`npm test`: 116 tests in three files.
+`npm test`: 125 tests in four files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
 - Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
+- Prediction scaffolding: empty pre-plant square has no offspring pairs; post-plant square displays the submitted model, preserving case and source order; predicted percentages remain separate from actual inheritance. Own-key checking distinguishes visible contradictions from runnable wrong hypotheses.
 - Discovery graphics: every biological phase in core/honors renders without a genotype text reveal or masking layer. Contribution question marks are fixed geometry with no text nodes beneath them.
 
 `npm run build`: TypeScript and Vite production build pass. Dependency audit returned zero known vulnerabilities after lockfile updates on 2026-12-02.
@@ -40,6 +41,12 @@ Fixes prompted by testing/live review:
 A subsequent root UI run completed the revised regular sequence through its report. In Cross 3, `R` produced the two-copy visual and blocked planting; changing it to the biologically incorrect but complete `RR` enabled planting and predicted 100% round. The actual sample yielded 52 round and 48 wrinkled green offspring. The completed report retained the original `R` entry, the later `RR` hypothesis, the first-ten comparison, and the student's subsequent revision. A custom cross also completed with its own stored note.
 
 These are synthetic workflow checks, not evidence of real student learning or class duration. Keyboard/screen-reader usability has not had a dedicated assistive-technology audit. The target remains a classroom pilot within 60 minutes.
+
+## Matched synthetic walkthroughs completed
+
+See [the protocol](docs/research/2026-12-02-punnett/PROTOCOL.md). Four fresh, serial agents compare a blank square versus parent copy circles before planting, under matched data for two prescribed profiles. All see the same post-plant animation. All four browser walkthroughs tested commit `d3ee5f8` before subsequent help edits. See [findings and reports](docs/research/2026-12-02-punnett/SUMMARY.md). Observations are qualitative design leads, not evidence of a winning variant, cognitive capacity, or learning effects.
+
+Root browser QA of this version checked actionable next-field guidance; own-key conflicts; acceptance of an appearance-consistent wrong model; empty pre-plant centers; post-plant contributions, trait switching and retained prediction; narrow layout and reduced-motion behavior. Images: [model setup](docs/qa/model-setup.jpg), [prediction animation](docs/qa/prediction-action.jpg).
 
 ## Virtual student contract
 
@@ -80,3 +87,9 @@ Use an isolated URL such as `http://127.0.0.1:5173/?trial=student-new` so synthe
 | Report | `show-report`, `report-text`, `copy-report`, `download-report` |
 
 The render tree uses semantic native controls; disabled actions stay disabled. Reinspect the current DOM after changes. The recorded prediction is a collapsed `details` after planting; expand it if needed. Keep optional exploration distinct from required completion.
+
+## Subsequent contextual-help checks
+
+Root browser QA used isolated `trial=notation-qa`, leaving the normal preview alone. `GY` produced a same-gene explanation using the chosen G/g key; its optional explanation opened and closed normally. The broader explanation inside Letter help remained collapsed by default. `Rr` on a wrinkled parent and `Ww` on a round parent each produced the appropriate own-key dominance lesson and blocked planting. Repairing notation/appearance consistency allowed a biologically wrong model to remain runnable. The help dialog and underlying page fit a 390-pixel viewport without horizontal overflow; long optional content scrolled inside the dialog. Temporary viewport override was reset.
+
+The two added state tests cover mixed appearance initials under either key for both traits, symmetric dominance conflicts, and preservation of typed hypotheses. No new assessment or completion requirement was introduced by optional help. Screenshots: [notation extension](docs/qa/notation-more.jpg), [inheritance-pattern extension](docs/qa/dominance-more.jpg).

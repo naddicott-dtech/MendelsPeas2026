@@ -634,7 +634,7 @@ td {
 .checkpoint p:last-child {
   margin-bottom: 0;
 }
-.checkpoint strong {
+.checkpoint > strong {
   display: block;
   margin-bottom: 8px;
 }
@@ -850,6 +850,7 @@ details .checkpoint {
   font-size: 14px;
 }
 dialog {
+  font-size: 1rem;
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 28px 32px;
@@ -1889,10 +1890,10 @@ dialog::backdrop {
   margin-top: 13px;
   font-size: 13px;
 }
-.shared-model-hint strong {
+.shared-model-hint > div > strong {
   display: block;
 }
-.shared-model-hint p {
+.shared-model-hint > div > p {
   margin: 7px 0 0;
 }
 .shared-model-hint .allele-copy-pie {

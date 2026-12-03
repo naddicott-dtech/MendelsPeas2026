@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
 import { phenotype } from "./genetics";
 import { Pea } from "./Garden";
 import {
@@ -156,12 +157,16 @@ export function AlleleModel({
   onSet,
   onInvalid,
   locked,
+  notationHelp,
+  dominanceHelp,
 }: {
   experiment: Experiment;
   prediction: Prediction;
   onSet: (field: AlleleField, value: string) => void;
   onInvalid: (field: AlleleField, value: string, issue: AlleleIssue) => void;
   locked: boolean;
+  notationHelp?: ComponentChildren;
+  dominanceHelp?: ComponentChildren;
 }) {
   const [active, setActive] = useState<AlleleField>("leftShape"),
     [touched, setTouched] = useState<Partial<Record<AlleleField, boolean>>>({});
@@ -329,6 +334,8 @@ export function AlleleModel({
             <div>
               <strong>{problem.message}</strong>
               <p>{problem.explanation}</p>
+              {problem.kind === "notation" && notationHelp}
+              {problem.kind === "key-conflict" && dominanceHelp}
             </div>
           </div>
         )}

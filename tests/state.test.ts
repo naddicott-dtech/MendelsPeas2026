@@ -85,6 +85,31 @@ describe("lesson integrity", () => {
     expect(modelReady({ ...p, shapeDominant: "wrinkled" })).toBe(false);
     expect(alleleIssue("Ww", "R")).toBe("notation");
   });
+  it("teaches mixed appearance initials without choosing a key or filling an allele", () => {
+    for (const [trait, dominant, field, value, key] of [
+      ["color", "green", "leftColor", "GY", "G/g"],
+      ["color", "yellow", "rightColor", "yG", "Y/y"],
+      ["shape", "round", "leftShape", "RW", "R/r"],
+      ["shape", "wrinkled", "rightShape", "wR", "W/w"],
+    ] as const) {
+      const e = makeExperiment("cross-2", "Cross 2", coreSeeds());
+      e.prediction = {
+        ...emptyPrediction(),
+        shapeDominant: "round",
+        colorDominant: "yellow",
+      };
+      e.prediction[trait === "shape" ? "shapeDominant" : "colorDominant"] =
+        dominant;
+      e.prediction[field] = value;
+      const before = JSON.stringify(e.prediction);
+      const problem = modelFieldProblem(e, field);
+      expect(problem?.kind).toBe("notation");
+      expect(problem?.message).toContain("same " + trait + " gene");
+      expect(problem?.action).toContain(key);
+      expect(ordinaryPredictionReady(e)).toBe(false);
+      expect(JSON.stringify(e.prediction)).toBe(before);
+    }
+  });
   it("flags R on a wrinkled parent immediately under a round-dominant key", () => {
     const e = makeExperiment("cross-2", "Cross 2", coreSeeds());
     e.prediction = {
@@ -104,6 +129,31 @@ describe("lesson integrity", () => {
     expect(modelFieldProblem(e, "leftColor")?.kind).toBe("key-conflict");
     expect(modelFieldProblem(e, "rightColor")?.kind).toBe("one-copy");
     expect(ordinaryPredictionReady(e)).toBe(false);
+  });
+  it("reteaches complete dominance symmetrically under the student's chosen key", () => {
+    for (const [trait, dominant, field, value, lower] of [
+      ["shape", "round", "rightShape", "Rr", "r"],
+      ["shape", "wrinkled", "leftShape", "Ww", "w"],
+      ["color", "green", "leftColor", "Gg", "g"],
+      ["color", "yellow", "rightColor", "Yy", "y"],
+    ] as const) {
+      const e = makeExperiment("cross-2", "Cross 2", coreSeeds());
+      e.prediction = {
+        ...emptyPrediction(),
+        shapeDominant: "round",
+        colorDominant: "yellow",
+      };
+      e.prediction[trait === "shape" ? "shapeDominant" : "colorDominant"] =
+        dominant;
+      e.prediction[field] = value;
+      const problem = modelFieldProblem(e, field);
+      expect(problem?.kind).toBe("key-conflict");
+      expect(problem?.explanation).toContain("Under your key");
+      expect(problem?.explanation).toContain(
+        "two lowercase " + lower + " copies",
+      );
+      expect(e.prediction[field]).toBe(value);
+    }
   });
   it("keeps internally consistent but scientifically wrong dominance hypotheses testable", () => {
     const e = makeExperiment("cross-2", "Cross 2", coreSeeds());

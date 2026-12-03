@@ -393,6 +393,33 @@ export function modelFieldProblem(
       "Enter " + trait + " alleles for " + who + ".",
       "Use your chosen key to describe the genetic information you think this parent carries.",
     );
+  const mixedAppearanceInitials =
+    trait === "color" ? /^(gy|yg)$/i.test(value) : /^(rw|wr)$/i.test(value);
+  if (mixedAppearanceInitials)
+    return result(
+      "notation",
+      "These are two copies of the same " + trait + " gene.",
+      "Use " +
+        letter +
+        "/" +
+        letter.toLowerCase() +
+        " for both copies in " +
+        who +
+        "’s " +
+        trait +
+        " field.",
+      "In this pea model, the two appearances come from versions of one gene. " +
+        "Your key uses " +
+        letter +
+        " for " +
+        dominant +
+        " and " +
+        letter.toLowerCase() +
+        " for " +
+        recessive +
+        ". " +
+        "Write both copies using that letter family. You decide whether the copies match or differ.",
+    );
   const syntax = alleleIssue(value, letter);
   if (syntax === "notation")
     return result(
@@ -443,9 +470,21 @@ export function modelFieldProblem(
           letter +
           " is enough for " +
           dominant +
-          ". "
-        : "Under your key, two lowercase copies predict " + recessive + ". ") +
-        "The typed model needs to agree with this parent’s visible appearance. You decide which letters or key to revise.",
+          ". " +
+          recessive[0].toUpperCase() +
+          recessive.slice(1) +
+          " would need two lowercase " +
+          letter.toLowerCase() +
+          " copies. "
+        : "Under your key, two lowercase copies predict " +
+          recessive +
+          ". " +
+          dominant[0].toUpperCase() +
+          dominant.slice(1) +
+          " would need at least one uppercase " +
+          letter +
+          ". ") +
+        "Reconsider this pair or your dominance idea. The garden has not revealed this parent’s genes.",
     );
   if (syntax === "one-copy")
     return result(
