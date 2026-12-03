@@ -68,7 +68,9 @@ Use an isolated URL such as `http://127.0.0.1:5173/?trial=student-new` so synthe
 | Active scene and explanation | `garden-scene` with `data-phase`, `phase-description` |
 | Actual newly collected peas | `harvest-display`; each visible pea has a phenotype label |
 | Move from picture to counts | `see-counts` |
-| Current and first-ten data | `offspring-counts` |
+| Core per-trait results | `trait-results`, `shape-counts`, `color-counts` |
+| Joint counts / first-ten data | `offspring-counts`; on the core path, expand `combination-results` first |
+| Collapsed post-harvest model animation | `prediction-review` |
 | Starter handoff | `next-starter`, `next-starter-prompt` |
 | Reflection fields | `answer-truebreeding`, `answer-cross1`, `answer-cross2`, `answer-sampleSize` (Cross 2 only), `answer-cross3` |
 | Parentage | `trace-parentage`; then named earlier-cross buttons |
@@ -93,3 +95,11 @@ The render tree uses semantic native controls; disabled actions stay disabled. R
 Root browser QA used isolated `trial=notation-qa`, leaving the normal preview alone. `GY` produced a same-gene explanation using the chosen G/g key; its optional explanation opened and closed normally. The broader explanation inside Letter help remained collapsed by default. `Rr` on a wrinkled parent and `Ww` on a round parent each produced the appropriate own-key dominance lesson and blocked planting. Repairing notation/appearance consistency allowed a biologically wrong model to remain runnable. The help dialog and underlying page fit a 390-pixel viewport without horizontal overflow; long optional content scrolled inside the dialog. Temporary viewport override was reset.
 
 The two added state tests cover mixed appearance initials under either key for both traits, symmetric dominance conflicts, and preservation of typed hypotheses. No new assessment or completion requirement was introduced by optional help. Screenshots: [notation extension](docs/qa/notation-more.jpg), [inheritance-pattern extension](docs/qa/dominance-more.jpg).
+
+## Collection proximity and per-trait comparison
+
+Teacher review found two related presentation issues: the full prediction animation separated collected peas from their table on a narrow screen, and the main joint percentages did not use the same categories as the per-trait prediction. The collection frame now contains the actual batch immediately followed by separate Shape and Color result cards; prediction animation collapses after collection and remains available below the controls. Four-category results are expandable on the core path; the honors joint table remains prominent.
+
+Root reproduced the old 700 × 850 gap, checked the revised layout at 700 pixels and 390 pixels (including expanded joint data), and confirmed no horizontal page overflow. Saved original predictions, first-ten data, cumulative totals and reloaded state remained intact. A focused synthetic learner counted the ten pictured peas, read the matching per-trait percentages, collected exactly 90 more, and reopened both optional reviews. Its initial run was wide; a separate verified 700 × 850 check is explicitly documented. See [focused notes](docs/research/2026-12-02-punnett/collection-layout.md) and [screenshot](docs/qa/collection-traits.jpg).
+
+In that synthetic sample, the first ten were 30% round / 40% yellow; all hundred were 48% / 48%, against 50% / 50% predictions. The joint breakdown remained 22/26/26/26. These checks establish faithful display and interaction, not real learner comprehension or a layout effect. All 125 existing tests and the production build pass. Honors was not replayed end to end for this layout change.

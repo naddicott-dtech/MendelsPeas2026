@@ -127,3 +127,11 @@ Reason for the checkpoint: a 50:50 outcome in Cross 2 alone does not identify do
 - The ready message names completed entries rather than implying the model has been confirmed. Earlier hypotheses remain preserved.
 
 See [synthetic walkthrough findings](docs/research/2026-12-02-punnett/SUMMARY.md) for four frozen-version trials and the boundary between observed interaction, hypotheses about learners, and proposed next iterations.
+
+## Collection-phase evidence layout — teacher corrections, 2026-12-02
+
+Neal reported that counts were too far from the visual harvest in a narrow chat-side window. Root reproduced this at 700 × 850: before the change, the first-ten combination table began about 1,084 CSS pixels below the bottom of the harvest display, with the full Punnett explanation between them.
+
+Implemented: once offspring are collected, the actual batch and its results share the garden frame. Results follow the peas directly. The full predicted-letter animation collapses into “Review your predicted letters in action” below the collection controls, remains reopenable/replayable, and preserves the committed hypothesis. The initial planting demonstration remains expanded before any data exist. The first harvest scrolls to the batch start so the following counts can be seen.
+
+A second teacher correction distinguished per-trait predictions from joint appearances: 50% round does not contradict four combination categories near 25% each. Core results now prioritize separate Shape and Color cards. Each compares the student's committed prediction with observed counts/percentages, retaining first-ten comparisons when the total reaches 100. Cards explicitly include both versions of the other trait. Four-category counts remain in a collapsed “See shape + color combinations” section. Honors retains its prominent joint table and shape+color / shape+height switch for linkage/RF work. No random samples or probability rules changed.

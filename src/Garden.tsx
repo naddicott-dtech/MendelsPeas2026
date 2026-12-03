@@ -1,5 +1,6 @@
 import { phenotype, type Seed } from "./genetics";
 import type { Experiment } from "./state";
+import type { ComponentChildren } from "preact";
 
 export function Pea({ seed, size = 44 }: { seed: Seed; size?: number }) {
   const p = phenotype(seed);
@@ -238,9 +239,11 @@ function Contribution({
 export function Garden({
   experiment: e,
   onSeeCounts,
+  children,
 }: {
   experiment: Experiment;
   onSeeCounts?: () => void;
+  children?: ComponentChildren;
 }) {
   const self = e.parents[0].id === e.parents[1].id;
   const grown = ["grown", "fertilized", "harvested"].includes(e.phase);
@@ -398,6 +401,7 @@ export function Garden({
           </button>
         </div>
       )}
+      {children}
       <div
         class="scene-caption"
         aria-live="polite"

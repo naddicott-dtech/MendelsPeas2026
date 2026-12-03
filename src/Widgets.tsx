@@ -616,6 +616,100 @@ export function PredictionEditor({
     content
   );
 }
+function TraitResults({
+  experiment: e,
+  trait,
+}: {
+  experiment: Experiment;
+  trait: "shape" | "color";
+}) {
+  const all = aggregateCounts(e.offspring),
+    early = aggregateCounts(e.offspring.slice(0, 10)),
+    p = upgradePrediction(e.firstPrediction ?? e.prediction);
+  const firstLabel = trait === "shape" ? "round" : "yellow",
+    secondLabel = trait === "shape" ? "wrinkled" : "green";
+  const typed = modelReady(p),
+    raw = trait === "shape" ? p.shape : p.color;
+  const predicted = typed
+    ? modelPercent(
+        trait === "shape" ? p.leftShape : p.leftColor,
+        trait === "shape" ? p.rightShape : p.rightColor,
+        trait === "shape" ? p.shapeDominant : p.colorDominant,
+        firstLabel,
+      )
+    : /^\d+%/.test(raw)
+      ? Number.parseFloat(raw)
+      : null;
+  const predictionText =
+    predicted === null
+      ? raw.startsWith("blended")
+        ? "An in-between " + trait
+        : "No prediction recorded"
+      : predicted +
+        "% " +
+        firstLabel +
+        " · " +
+        (100 - predicted) +
+        "% " +
+        secondLabel;
+  const totals = all[trait] as Record<string, number>,
+    initial = early[trait] as Record<string, number>;
+  const compare = all.total >= 100;
+  return (
+    <section
+      class="trait-result"
+      aria-label={
+        trait === "shape"
+          ? "Shape prediction and results"
+          : "Color prediction and results"
+      }
+    >
+      <h4>{trait === "shape" ? "Shape" : "Color"}</h4>
+      <p class="trait-prediction">
+        Your prediction: <strong>{predictionText}</strong>
+      </p>
+      <table data-testid={trait + "-counts"}>
+        <caption class="sr-only">
+          Observed {trait}, compared with your prediction
+          {compare ? " and first ten" : ""}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Appearance</th>
+            {compare && <th scope="col">First 10</th>}
+            <th scope="col">{compare ? "All " + all.total : "Observed"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[firstLabel, secondLabel].map((label) => (
+            <tr>
+              <th scope="row">{label}</th>
+              {compare && (
+                <td class="early-sample">
+                  <strong>{(initial[label] * 10).toFixed(0)}%</strong>
+                  <small>{initial[label]}/10</small>
+                </td>
+              )}
+              <td>
+                <strong>
+                  {((totals[label] / all.total) * 100).toFixed(1)}%
+                </strong>
+                <small>
+                  {totals[label]}/{all.total}
+                </small>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="trait-scope">
+        {trait === "shape"
+          ? "Includes peas of both colors."
+          : "Includes peas of both shapes."}
+      </p>
+    </section>
+  );
+}
 export function Results({ experiment: e }: { experiment: Experiment }) {
   const [pair, setPair] = useState<"color" | "height">("color");
   const c = aggregateCounts(e.offspring);
@@ -627,6 +721,44 @@ export function Results({ experiment: e }: { experiment: Experiment }) {
     early =
       e.linked && pair === "height" ? first.shapeHeight : first.shapeColor;
   const compare = c.total >= 100;
+  const combinationTable = (
+    <table data-testid="offspring-counts">
+      <caption class="sr-only">
+        Observed offspring counts and percentages
+        {compare ? " compared with the first ten" : ""}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Appearance</th>
+          {compare && <th scope="col">First 10</th>}
+          <th scope="col">Count{compare ? " / " + c.total : ""}</th>
+          <th scope="col">Percent{compare ? " now" : ""}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, n]) => (
+          <tr>
+            <th scope="row">
+              {label.replace("-", " + ")}
+              <div class="bar-track" aria-hidden="true">
+                <span style={{ width: (n / c.total) * 100 + "%" }} />
+              </div>
+            </th>
+            {compare && (
+              <td class="early-sample">
+                {(early as Record<string, number>)[label]}/10
+                <small>
+                  {((early as Record<string, number>)[label] * 10).toFixed(0)}%
+                </small>
+              </td>
+            )}
+            <td>{n}</td>
+            <td>{((n / c.total) * 100).toFixed(1)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
   return (
     <section class="results" data-testid="results" tabIndex={-1}>
       <div class="section-heading">
@@ -671,51 +803,27 @@ export function Results({ experiment: e }: { experiment: Experiment }) {
           ten.
         </p>
       )}
-      <table data-testid="offspring-counts">
-        <caption class="sr-only">
-          Observed offspring counts and percentages
-          {compare ? " compared with the first ten" : ""}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Appearance</th>
-            {compare && <th scope="col">First 10</th>}
-            <th scope="col">Count{compare ? " / " + c.total : ""}</th>
-            <th scope="col">Percent{compare ? " now" : ""}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, n]) => (
-            <tr>
-              <th scope="row">
-                {label.replace("-", " + ")}
-                <div class="bar-track" aria-hidden="true">
-                  <span style={{ width: (n / c.total) * 100 + "%" }} />
-                </div>
-              </th>
-              {compare && (
-                <td class="early-sample">
-                  {(early as Record<string, number>)[label]}/10
-                  <small>
-                    {((early as Record<string, number>)[label] * 10).toFixed(0)}
-                    %
-                  </small>
-                </td>
-              )}
-              <td>{n}</td>
-              <td>{((n / c.total) * 100).toFixed(1)}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div class="marginals">
-        <span>
-          Round {c.shape.round} · wrinkled {c.shape.wrinkled}
-        </span>
-        <span>
-          Yellow {c.color.yellow} · green {c.color.green}
-        </span>
-      </div>
+      {e.linked ? (
+        combinationTable
+      ) : (
+        <>
+          <div class="trait-results-grid" data-testid="trait-results">
+            <TraitResults experiment={e} trait="shape" />
+            <TraitResults experiment={e} trait="color" />
+          </div>
+          <details
+            class="combination-results"
+            data-testid="combination-results"
+          >
+            <summary>See shape + color combinations</summary>
+            <p class="small muted">
+              Each pea has both traits. These rows split each shape by color;
+              their percentages refer to combinations.
+            </p>
+            {combinationTable}
+          </details>
+        </>
+      )}
     </section>
   );
 }
@@ -756,7 +864,7 @@ export function ExperimentPanel({
       scene.current
         ?.querySelector('[data-testid="harvest-display"]')
         ?.scrollIntoView({
-          block: "center",
+          block: "start",
           behavior: s.reduceMotion ? "instant" : "smooth",
         });
       scene.current
@@ -783,7 +891,9 @@ export function ExperimentPanel({
     previousPhase.current = e.phase;
   }, [e.phase, s.reduceMotion]);
   const self = e.id.startsWith("self"),
-    honors = e.linked;
+    honors = e.linked,
+    collected = e.offspring.length > 0,
+    hasModel = e.id === "cross-2" || e.id === "cross-3";
   const ready = honors || ordinaryPredictionReady(e);
   const phase = (value: Experiment["phase"]) =>
     onChange({
@@ -808,22 +918,26 @@ export function ExperimentPanel({
       )}
       <div
         class={
-          (e.id === "cross-2" || e.id === "cross-3") && e.phase !== "choose"
+          hasModel && e.phase !== "choose" && !collected
             ? "garden-and-prediction"
             : "garden-stage"
         }
       >
-        <Garden experiment={e} onSeeCounts={seeCounts} />
-        {(e.id === "cross-2" || e.id === "cross-3") && e.phase !== "choose" && (
+        <Garden experiment={e} onSeeCounts={seeCounts}>
+          {collected && <Results experiment={e} />}
+        </Garden>
+        {hasModel && e.phase !== "choose" && !collected && (
           <HypothesisInAction experiment={e} />
         )}
       </div>
-      {e.id !== "cross-2" && e.id !== "cross-3" && (
+      {!collected && !hasModel && (
         <div class="parentage-action">
           <Lineage experiment={e} session={s} />
         </div>
       )}
-      {!honors && <PredictionEditor experiment={e} onChange={onChange} />}
+      {!honors && !collected && (
+        <PredictionEditor experiment={e} onChange={onChange} />
+      )}
       {honors && e.phase === "choose" && (
         <TextAnswer
           id={`${e.id}-prediction`}
@@ -930,7 +1044,7 @@ export function ExperimentPanel({
             {!honors && e.offspring.length >= 100 && (
               <span class="gate-hint">
                 Required sample collected. Compare the first 10 with all{" "}
-                {e.offspring.length} below.
+                {e.offspring.length} in the table.
               </span>
             )}
             <button class="text-button" onClick={() => phase("fertilized")}>
@@ -941,7 +1055,18 @@ export function ExperimentPanel({
       </div>
       {!!e.offspring.length && (
         <>
-          <Results experiment={e} />
+          {hasModel && (
+            <details class="prediction-review" data-testid="prediction-review">
+              <summary>Review your predicted letters in action</summary>
+              <HypothesisInAction experiment={e} />
+            </details>
+          )}
+          {!honors && <PredictionEditor experiment={e} onChange={onChange} />}
+          {!hasModel && (
+            <div class="parentage-action">
+              <Lineage experiment={e} session={s} />
+            </div>
+          )}
           <div class="section-heading">
             <p class="small muted">
               {e.id === "cross-1"

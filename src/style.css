@@ -2179,3 +2179,100 @@ dialog::backdrop {
   width: 82px;
   height: 82px;
 }
+
+/* During collection, the real offspring and their counts share one frame. */
+.garden-scene > .results {
+  margin: 0;
+  padding: 18px 24px;
+  background: var(--paper);
+}
+.garden-scene > .results .section-heading {
+  margin-bottom: 10px;
+}
+.garden-scene > .results .sample-message {
+  margin-bottom: 10px;
+}
+.prediction-review {
+  margin: 5px 0;
+  background: #f7f1dd;
+  padding: 13px 17px;
+}
+.prediction-review > summary {
+  font-size: 14px;
+}
+.prediction-review .hypothesis-in-action {
+  margin-bottom: 0;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .garden-scene > .results {
+    padding: 14px 12px;
+  }
+}
+
+.trait-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.trait-result {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbf5;
+  min-width: 0;
+}
+.trait-result h4 {
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+.trait-prediction {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.trait-prediction strong {
+  display: block;
+}
+.trait-result table {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.trait-result th,
+.trait-result td {
+  padding: 10px 5px;
+}
+.trait-result thead th {
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.trait-result td {
+  width: auto;
+  white-space: nowrap;
+}
+.trait-result td strong,
+.trait-result td small {
+  display: block;
+}
+.trait-result td small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.trait-scope {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.combination-results {
+  margin: 14px 0 0;
+  padding: 12px;
+}
+.combination-results > summary {
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .trait-results-grid {
+    grid-template-columns: 1fr;
+  }
+}

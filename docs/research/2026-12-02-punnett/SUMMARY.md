@@ -53,3 +53,7 @@ Neal requested two symmetric just-in-time lessons during review. These were impl
 - Neutral readiness wording, and CSS scoping so the compact feedback panel does not shrink or break text inside its help dialog.
 
 The original A/B observations do not validate these later additions. Automated checks now pass 125 tests; production build and direct browser checks cover the new feedback. Remaining recommendations above are proposals, not completed UI changes.
+
+## Follow-up: evidence proximity and matching categories
+
+Later teacher review prompted two additional changes: combine the batch picture with its results inside one frame, and compare per-trait predictions with per-trait observations before exposing joint categories. Root reproduced the old narrow-layout distance and verified the new display. A separate [focused synthetic walkthrough](collection-layout.md) used an initial wide view plus an explicitly measured 700 × 850 supplemental check. It interpreted the first ten and all hundred using the same categories as its prediction and successfully reopened the collapsed prediction and joint breakdown. This is a subsequent usability check, not part of the frozen four-run comparison or evidence of a causal learning benefit.
