@@ -14,6 +14,7 @@ Teacher priorities:
 - Explicitly distinguish the two traits: **each seed has shape and color**. Yellow and green are versions of one trait, not two different traits.
 - Use Cross 1 / Cross 2 / Cross 3 and visible source relationships. No student-facing A/B/C/D individual labels.
 - Depict seed → mature plant → flower fertilization → offspring seeds → selected offspring becomes another parent. Show actual offspring, not decorative peas unconnected to the data.
+- Fertilization follows one gene (color): spin a parent’s two hidden copies, transmit one copy via pollen and one via the egg, then show two copies together in a developing seed within a pod. Self-pollination has one parent-copy circle; a cross has two. Other genes follow the same one-copy-per-parent rule, without implying independent assortment. Reduced motion shows the finished diagram.
 - A contribution marker must contain no hidden genotype text under a cover. Current question marks are fixed SVG geometry, never letters being masked or replaced.
 - Integrate the former next-day debrief through timely help and reflection. A separate math worksheet is not the desired honors experience.
 

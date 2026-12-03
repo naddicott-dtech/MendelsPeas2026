@@ -849,7 +849,8 @@ export function ExperimentPanel({
   onReview?: () => void;
 }) {
   const [tray, setTray] = useState(false),
-    [page, setPage] = useState(0);
+    [page, setPage] = useState(0),
+    [replay, setReplay] = useState(0);
   const scene = useRef<HTMLDivElement>(null),
     previousPhase = useRef(e.phase),
     previousTotal = useRef(e.offspring.length);
@@ -927,7 +928,7 @@ export function ExperimentPanel({
             : "garden-stage"
         }
       >
-        <Garden experiment={e} onSeeCounts={seeCounts}>
+        <Garden experiment={e} onSeeCounts={seeCounts} replay={replay}>
           {onReview && e.offspring.length >= 100 && (
             <div class="checkpoint-handoff">
               <p>
@@ -1072,7 +1073,13 @@ export function ExperimentPanel({
                 {e.offspring.length} in the table.
               </span>
             )}
-            <button class="text-button" onClick={() => phase("fertilized")}>
+            <button class="text-button" onClick={() => {
+              setReplay((n) => n + 1);
+              phase("fertilized");
+              scene.current?.querySelector(".garden-scene")?.scrollIntoView({
+                block: "start", behavior: s.reduceMotion ? "instant" : "smooth",
+              });
+            }}>
               Replay fertilization
             </button>
           </>

@@ -4,7 +4,7 @@ Updated 2026-12-03. All browser trial answers were synthetic; no student records
 
 ## Automated checks
 
-`npm test`: 133 tests in five files.
+`npm test`: 143 tests in five files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
 - Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
@@ -149,3 +149,10 @@ Cross 3 required a fresh handoff. A wrong green-dominant starter model still rec
 Inspected desktop, 700×850 and 390×844 layouts. At 700 pixels the final writing table (both starter tests plus selected later cross), explanation and Record button fit together. At 390 pixels the page had no horizontal overflow; vertical scrolling remains necessary. Temporary viewport overrides reset. Screenshots: [sampling and answer](docs/qa/compact-sampling.png), [debrief and evidence](docs/qa/compact-debrief.png). This was root functional/layout QA, not another novice study or a learning claim.
 
 New locators: `use-results`, `completed-experiment`, `checkpoint-stage`, `sampling-evidence`, `starter-model-work`, `debrief-model-evidence`, `debrief-writing-evidence`, `writing-evidence-cross`. Virtual students must now click `use-results` after collecting 100 in Cross 2/3 to reach the questions. No new lesson questions were added.
+
+
+## Fresh small-window walkthrough and single-copy animation, 2026-12-03
+
+[Trial summary](docs/research/2026-12-03-small-window/SUMMARY.md) and [student notes](docs/research/2026-12-03-small-window/student.md): one fresh synthetic learner, 700×850 throughout, frozen code 9695a77, completed debrief. Screenshot reviewed by root confirms three actual-data rows, checked model, question and response together. Full provenance required a reopen; final evidence selector required an upward scroll. No human learning/pacing claims.
+
+After the trial, changed the fertilization graphic to follow one gene. Discovery tests now cover self/cross × core/honors × all five phases, checking two hidden copies per parent diagram and exactly one per transmitted contribution, with no genotype text or masking. Root UI check in isolated trial flower-copy-qa: observed initial spinning circle, completed two-copy seed, and replay restarting with contributions hidden at the source. Reduced motion showed both contributions in the finished seed with animation:none; 700px viewport had no horizontal overflow. Saved [finished diagram](docs/qa/single-copy-fertilization.png). Replayed Cross 1 in synthetic breeding-collection: two source circles and two single-copy destinations, previous 100 counts preserved. Test tabs closed after checks. Honors render structure is automated coverage; honors RF workflow was not replayed for this graphics change.

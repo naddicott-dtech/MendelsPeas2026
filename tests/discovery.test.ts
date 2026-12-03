@@ -29,50 +29,59 @@ function text(value: any): string {
 }
 describe("discovery scene does not reveal genes through an animation layer", () => {
   for (const linked of [false, true])
-    for (const phase of [
-      "choose",
-      "planted",
-      "grown",
-      "fertilized",
-      "harvested",
-    ] as Phase[]) {
-      it(
-        (linked ? "honors" : "core") +
-          " " +
-          phase +
-          " renders no genotype text or concealing mask",
-        () => {
-          const e = {
-            ...makeExperiment(
-              "test",
-              "Test cross",
-              linked ? makeHonorsFounders() : makeCoreStarters(),
-              linked,
-            ),
-            phase,
-          };
-          const tree = h(Garden, { experiment: e });
-          const nodes = elements(tree),
-            visibleText = text(tree);
-          expect(visibleText).not.toMatch(
-            /\b(?:RRYy|rryy|RRYYTT|rryytt|RrYyTt)\b/,
-          );
-          expect(
-            nodes.some((n) => n.type === "mask" || n.type === "clipPath"),
-          ).toBe(false);
-          const contributions = nodes.filter(
-            (n) =>
-              typeof n.props.class === "string" &&
-              n.props.class.startsWith("contribution "),
-          );
-          expect(contributions).toHaveLength(phase === "fertilized" ? 2 : 0);
-          for (const contribution of contributions) {
-            expect(text(contribution)).toBe(""); // Question marks are fixed geometry, with no letters beneath.
-            expect(elements(contribution).some((n) => n.type === "text")).toBe(
-              false,
+    for (const self of [false, true])
+      for (const phase of [
+        "choose",
+        "planted",
+        "grown",
+        "fertilized",
+        "harvested",
+      ] as Phase[]) {
+        it(
+          (linked ? "honors" : "core") +
+            (self ? " self " : " cross ") +
+            phase +
+            " renders no genotype text or concealing mask",
+          () => {
+            const e = {
+              ...makeExperiment(
+                "test",
+                "Test cross",
+                linked ? makeHonorsFounders() : makeCoreStarters(),
+                linked,
+              ),
+              phase,
+            };
+            if (self) e.parents = [e.parents[0], e.parents[0]];
+            const tree = h(Garden, { experiment: e });
+            const nodes = elements(tree),
+              visibleText = text(tree);
+            expect(visibleText).not.toMatch(
+              /\b(?:RRYy|rryy|RRYYTT|rryytt|RrYyTt)\b/,
             );
-          }
-        },
-      );
-    }
+            expect(
+              nodes.some((n) => n.type === "mask" || n.type === "clipPath"),
+            ).toBe(false);
+            const contributions = nodes.filter(
+              (n) =>
+                typeof n.props.class === "string" &&
+                n.props.class.startsWith("contribution "),
+            );
+            expect(contributions).toHaveLength(phase === "fertilized" ? 2 : 0);
+            const parents = nodes.filter((n) => "data-parent-copies" in n.props);
+            expect(parents).toHaveLength(phase === "fertilized" ? (self ? 1 : 2) : 0);
+            for (const parent of parents) {
+              expect(elements(parent).filter((n) => "data-hidden-copy" in n.props)).toHaveLength(2);
+            }
+            for (const contribution of contributions) {
+              // One transmitted allele of the displayed gene, never a whole parent pair.
+              expect(elements(contribution).filter((n) => "data-hidden-copy" in n.props)).toHaveLength(1);
+              expect(text(contribution)).toBe(""); // Question marks are fixed geometry, with no letters beneath.
+              expect(elements(contribution).some((n) => n.type === "text")).toBe(
+                false,
+              );
+            }
+          },
+        );
+      }
 });

@@ -181,7 +181,7 @@ function Plant({
 function UnknownMark({ x, y }: { x: number; y: number }) {
   // Fixed geometry, not a genotype string masked by another layer.
   return (
-    <g transform={"translate(" + x + " " + y + ")"} aria-hidden="true">
+    <g data-hidden-copy="" transform={"translate(" + x + " " + y + ")"} aria-hidden="true">
       <path
         d="M-4-4C-4-11 5-11 5-5C5-1 0-1 0 3"
         fill="none"
@@ -193,56 +193,68 @@ function UnknownMark({ x, y }: { x: number; y: number }) {
     </g>
   );
 }
-function Contribution({
-  x,
-  three = false,
-  kind,
-}: {
-  x: number;
-  three?: boolean;
-  kind: string;
-}) {
+function ParentCopies({ x }: { x: number }) {
   return (
-    <g class={"contribution " + kind}>
-      <circle cx={x} cy="112" r="26" fill="#e3eddf" stroke="#4c775b" />
-      {three ? (
-        <>
-          <path
-            d={
-              "M" +
-              x +
-              " 86V112L" +
-              (x - 22.5) +
-              " 125M" +
-              x +
-              " 112L" +
-              (x + 22.5) +
-              " 125"
-            }
-            fill="none"
-            stroke="#4c775b"
-          />
-          <UnknownMark x={x - 12} y={101} />
-          <UnknownMark x={x + 12} y={101} />
-          <UnknownMark x={x} y={124} />
-        </>
-      ) : (
-        <>
-          <path d={"M" + x + " 86V138"} stroke="#4c775b" />
-          <UnknownMark x={x - 12} y={112} />
-          <UnknownMark x={x + 12} y={112} />
-        </>
-      )}
+    <g transform={`translate(${x} 100)`} data-parent-copies="">
+      <g class="copy-shuffle">
+        <circle r="27" fill="#e3eddf" stroke="#4c775b" />
+        <path d="M0-27V27" stroke="#4c775b" />
+        <UnknownMark x={-12} y={0} />
+        <UnknownMark x={12} y={0} />
+      </g>
+    </g>
+  );
+}
+function Contribution({ x, kind }: { x: number; kind: string }) {
+  return (
+    <g transform={`translate(${x} 100)`}>
+      <g class={"contribution " + kind}>
+        <circle r="16" fill="#e3eddf" stroke="#4c775b" />
+        <UnknownMark x={0} y={0} />
+      </g>
+    </g>
+  );
+}
+function Fertilization({ self }: { self: boolean }) {
+  return (
+    <g class={"fertilization " + (self ? "self-pollination" : "cross-pollination")}>
+      <rect x="65" y="30" width="570" height="270" rx="60"
+        fill="#fbfcf8" stroke="#c6daca" stroke-width="2" />
+      <text x="350" y="55">Follow one gene: color</text>
+      <path
+        d={self ? "M350 100Q120 125 333 205M350 100Q580 125 367 205"
+          : "M160 100Q210 165 333 205M540 100Q490 165 367 205"}
+        fill="none" stroke="#b4c9ba" stroke-width="2" stroke-dasharray="4 5" />
+      {(self ? [350] : [160, 540]).map((x) => <ParentCopies x={x} />)}
+      {self ? <text x="350" y="145">Same plant · two copies</text> : <>
+        <text x="160" y="145">Pollen parent · two copies</text>
+        <text x="540" y="145">Egg parent · two copies</text>
+      </>}
+      <g class="seed-flower"><Flower x={350} y={205} scale={2.1} /></g>
+      <g transform="translate(350 205)">
+        <g class="developing-seed">
+          <path d="M-61-6Q-45-48 10-39Q68-32 65 14Q37 53-26 35Q-61 26-61-6Z"
+            fill="#c4d9b6" stroke="#63835b" stroke-width="2" />
+          <ellipse rx="39" ry="28" fill="#faf6e9" stroke="#63835b" stroke-width="2" />
+        </g>
+      </g>
+      <Contribution x={self ? 350 : 160} kind="pollen" />
+      <Contribution x={self ? 350 : 540} kind="egg" />
+      <text x="160" y="214">Pollen: one copy</text>
+      <text x="540" y="214">Egg: one copy</text>
+      <text x="350" y="278">Two copies in the new seed</text>
     </g>
   );
 }
 export function Garden({
   experiment: e,
   onSeeCounts,
+  replay = 0,
   children,
 }: {
   experiment: Experiment;
   onSeeCounts?: () => void;
+  replay?: number;
   children?: ComponentChildren;
 }) {
   const self = e.parents[0].id === e.parents[1].id;
@@ -327,38 +339,7 @@ export function Garden({
             ))}
           </g>
         )}
-        {e.phase === "fertilized" && (
-          <g class="fertilization">
-            <rect
-              x="65"
-              y="30"
-              width="570"
-              height="225"
-              rx="100"
-              fill="#fbfcf8"
-              stroke="#c6daca"
-              stroke-width="2"
-            />
-            <Flower x={350} y={121} scale={2.3} />
-            <path
-              d="M142 120Q220 80 335 145M558 120Q480 80 365 145"
-              fill="none"
-              stroke="#7b9f86"
-              stroke-width="2"
-            />
-            <Contribution x={160} kind="pollen" three={e.linked} />
-            <Contribution x={540} kind="egg" three={e.linked} />
-            <text x="160" y="184">
-              Pollen contribution
-            </text>
-            <text x="540" y="184">
-              Egg contribution
-            </text>
-            <text x="350" y="224">
-              A new seed receives information from both.
-            </text>
-          </g>
-        )}
+        {e.phase === "fertilized" && <Fertilization key={replay} self={self} />}
       </svg>
       {e.phase === "harvested" && batch.length > 0 && (
         <div
@@ -416,7 +397,7 @@ export function Garden({
                 ? "One mature plant. Its pollen will fertilize its own flowers."
                 : "Two mature parent plants. Pollen from one will fertilize a flower on the other."
               : e.phase === "fertilized"
-                ? "Each ? slice stands for hidden information about a trait. Each new seed gets a fresh random contribution."
+                ? "For the color gene, pollen contributes one hidden copy and the egg already has one. Inside the flower, a fertilized ovule develops into a seed. The same one-copy-from-each-parent rule applies to each gene."
                 : "The harvested peas are the offspring. Planting one makes it a parent in the next cross."}
       </div>
     </div>

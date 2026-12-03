@@ -8,7 +8,7 @@ Independent local Git repository on main. Latest implementation includes staged 
 
 Latest completed pass: peas and per-trait counts share one frame; optional joint counts and collapsed prediction review. The investigation now exposes a seed collection drawn from every core/custom harvest, including wrinkled-yellow Cross2 children and individually distinct starter-self offspring. New descendants can be used in further crosses. Selection uses visible appearance and original collection order, with no hidden-genotype preference or purity labels. The original repeat-pattern completion gate was browser-verified, clarified in wording, and given an optional75/25 shape hint. A repeat remains a valid experiment but does not fulfill the report challenge.
 
-Latest checkpoint build passes; 133 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
+Latest animation build passes; 143 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
 
 ## Resume preview
 
@@ -19,7 +19,7 @@ Useful test fixture: `http://127.0.0.1:5173/?trial=breeding-collection&studySeed
 ## Remaining design proposals
 
 - Harmonize shared field feedback and footer next-action targeting.
-- Review visual ambiguity: two halves mean two copies of one gene in the reminder, but one contribution for each of two traits in the flower scene. This was a source-review concern, not demonstrated learner confusion.
+- Next art-pass proposal: reference-based plant/pod geometry, actual offspring shown within attached pods, more pods after larger harvests, and accessible direct manipulation. Neal requested references and a plan before implementation.
 
 ## Study caveats and teacher boundaries
 
@@ -39,4 +39,11 @@ Two fresh serial walkthroughs are complete: one revised at the inline evidence c
 
 ## Scrolling refinement, 2026-12-03
 
-Neal requested collapsing completed experiments and keeping evidence near explanations. Cross 2/3 now offer Use these results after the final pictured harvest, fold the garden at the checkpoint, and retain a reopenable complete experiment. Compact actual-data tables sit beside/above keep/revise and the sampling response. Checked starter fields collapse; the final explanation has both starter tests and a selectable Cross 1/2/3 evidence row. New checkpoint view preferences persist without rewriting experiments or guesses. Root verified handoff, reopen, reload, data fidelity, model edits, 700/390-pixel layouts and continuation using a fresh isolated synthetic run. See TESTING.md and the two new compact-layout screenshots. No new virtual-student study was run for this layout-only iteration.
+Neal requested collapsing completed experiments and keeping evidence near explanations. Cross 2/3 now offer Use these results after the final pictured harvest, fold the garden at the checkpoint, and retain a reopenable complete experiment. Compact actual-data tables sit beside/above keep/revise and the sampling response. Checked starter fields collapse; the final explanation has both starter tests and a selectable Cross 1/2/3 evidence row. New checkpoint view preferences persist without rewriting experiments or guesses. Root verified handoff, reopen, reload, data fidelity, model edits, 700/390-pixel layouts and continuation using a fresh isolated synthetic run. See TESTING.md and the two new compact-layout screenshots. A subsequent fresh small-window walkthrough is recorded below.
+
+
+## Fresh small-window trial and fertilization correction, 2026-12-03
+
+Fresh synthetic walkthrough at 700×850 completed the guided core/debrief on frozen commit 9695a77. Handoffs were obvious; final evidence and question fit while writing. Full child ancestry required reopening Cross 2, and the final cross selector required an upward scroll. See docs/research/2026-12-03-small-window/SUMMARY.md; this is navigation evidence, not human learning or timing. Suggested compact provenance/selector refinements remain proposals.
+
+Neal then identified the apparent four-allele transfer in self-pollination. Fertilization now follows only color: two-copy parent circle shuffles, two single-copy contributions travel, then a neutral seed develops in a pod around the two copies. Self-pollination uses one source circle. No hidden letters or engine changes. Replay now remounts the animation even when already on the fertilized phase and scrolls it into view. Core self/cross browser checks and reduced-motion 700px view pass; automated core/honors checks cover both parent modes. 143 tests and production build pass. Preview remains running.
