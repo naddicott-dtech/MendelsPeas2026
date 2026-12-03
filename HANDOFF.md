@@ -8,7 +8,7 @@ Independent local Git repository on main. Latest implementation includes staged 
 
 Latest completed pass: peas and per-trait counts share one frame; optional joint counts and collapsed prediction review. The investigation now exposes a seed collection drawn from every core/custom harvest, including wrinkled-yellow Cross2 children and individually distinct starter-self offspring. New descendants can be used in further crosses. Selection uses visible appearance and original collection order, with no hidden-genotype preference or purity labels. The original repeat-pattern completion gate was browser-verified, clarified in wording, and given an optional75/25 shape hint. A repeat remains a valid experiment but does not fulfill the report challenge.
 
-Latest connected-harvest build passes; 151 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
+Latest saved-seed provenance build passes; 156 tests pass. GitHub synchronization and fresh walkthrough results are recorded below. Browser tests used separate trial namespaces; Neal's normal localhost session was not reset. Lesson work is saved in that browser's localStorage, not in Git or on a server. Keep the same browser profile and origin when resuming his playthrough.
 
 ## Resume preview
 
@@ -59,3 +59,10 @@ Removed the linked shape–height answer and the independent shape–color clue 
 Neal approved the art/interactivity proposal and requested a Luna visual comparison. Luna was unavailable; he explicitly approved gpt-6.1-terra instead. New botanical SVGs connect actual sampled peas in hanging pods to the tray, including an enlarged opened pod and larger-harvest flower-to-pod growth. Only the egg parent grows the cross offspring pods. Direct seed/pot/plant/flower targets share prediction gates with retained buttons and support Enter/Space. No genetics changes or new required lesson questions.
 
 Terra compared initial and revised artifacts with the photographic reference: all YES, medium confidence. Its initial large/regular-pod observation prompted smaller pods and varied angles/spacing; root reviewed the references and results. Final mixed and short-honors variants had no further substantive mismatch flagged. This is a visual heuristic, not anatomical certification or learner evidence. See docs/qa/art-pass/REVIEW.md and TESTING.md. The full honors spoiler/decision review remains a separate pending task. The local preview remains running.
+
+
+## Saved-seed identity and origin groups, 2026-12-03
+
+Neal questioned already-saved peas and requested compact origin groups plus rapid virtual-student comparison. Verified Saved is individual-ID based, never genotype based; Cross 1 auto-saves two actual children, and trays include earlier batches. Added explicit badges, cumulative tray wording and stable seed numbers. Single catalog now filters by original/self/Cross1/Cross2/Cross3/custom source, with both selected parents held in a sticky summary. Read-only regular-garden source catalog is available within the tray. Same-looking individuals remain separate choices.
+
+Two fresh serial synthetic agents completed the same tasks on frozen accordion/filter variants (92b233e). Both succeeded; accordion required more return travel to the summary. Root selected filter and added sticky summary, then checked the full lesson, save/reload and narrow layouts. 156 tests and production build pass. See docs/research/2026-12-03-seed-picker/SUMMARY.md for caveats, fixture changes and screenshots. Honors puzzle/spoiler audit remains pending; preview still running.

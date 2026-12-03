@@ -1,3 +1,5 @@
+import { SavedSeedPicker } from "./SavedSeedPicker";
+import { availableSeeds, originGroupForCross } from "./seedOrigins";
 import { nextGardenAction } from "./gardenActions";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
@@ -1134,6 +1136,10 @@ export function ExperimentPanel({
                 earlier collections. “Saved” marks this individual pea; it does
                 not identify matching genes.
               </p>
+              <details class="saved-stock" data-testid="saved-stock">
+                <summary>Saved seeds by origin · {availableSeeds(s).length} available</summary>
+                <SavedSeedPicker session={s} readOnly initialOrigin={originGroupForCross(e.id)}/>
+              </details>
               <div class="seed-grid">
                 {candidates.map((seed, i) => {
                   const saved = s.savedSeeds.some((p) => p.id === seed.id);

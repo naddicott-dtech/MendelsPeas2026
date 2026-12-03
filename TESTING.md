@@ -4,7 +4,7 @@ Updated 2026-12-03. All browser trial answers were synthetic; no student records
 
 ## Automated checks
 
-`npm test`: 151 tests in six files.
+`npm test`: 156 tests in seven files.
 
 - Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
 - Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, storage round-trip, free-text allele validation, alternative pair order, legacy dropdown migration, and preserved one-copy attempts.
@@ -169,3 +169,14 @@ Existing Cross 2: actual mixed colors/shapes appeared in attached/opened pods. D
 At 700×850 and 390×844 there was no horizontal page overflow. On the narrowest view the SVG annotations become small; parent labels and action cues remain HTML text, and enlarged seed/trait data remain available below. Reduced motion produced animation:none for pod growth, magnifier and flying peas; finished peas remained visible. Temporary viewport reset verified, test tabs closed. Normal teacher session untouched; local preview stays running.
 
 See [visual comparison and screenshots](docs/qa/art-pass/REVIEW.md). This pass is functional/visual QA, not a new novice-learning or classroom-timing study. New locator: `scene-action` (one or two SVG targets, scoped by experiment), plus `parent-plant`, `attached-pod`, `pod-caption`; pod browsing has accessible Previous/Next harvested pods names. Existing button locators still work. Follow-up novice discovery testing of direct interactions remains useful.
+
+
+## Saved-seed provenance and layout comparison, 2026-12-03
+
+[Protocol, results and root follow-up](docs/research/2026-12-03-seed-picker/SUMMARY.md). Two fresh serial synthetic agents completed source selection, same-looking-individual interpretation, exact-individual selfing, save-another and custom-descendant tasks on frozen prototypes. Root selected the source filter and verified the final sticky summary/read-only tray catalog in the full lesson.
+
+New identity tests: identical-genotype individuals remain distinct; every sampled cross/batch ID is unique; automatic Cross 1 saves refer to actual individuals; saved order does not change source-relative numbers; unknown legacy sources remain accessible. 156 tests and production build pass. Production bundle checked for absence of the study route/fixture strings.
+
+Full UI: explicit Cross 1 auto-save badges; two extra same-looking saves accepted and separately listed; origin filtering preserves parent selections; creating a cross and reloading preserves chosen experiment parents and saved individuals; summary sticks at 8px during scrolling; no horizontal overflow at 390px. Created only synthetic Custom cross 4 in breeding-collection. Saved normal teacher work was not read/reset. Trial viewports restored and tabs closed.
+
+New controls: `saved-stock` disclosure in an individual tray; Show seeds from combobox (`saved-origin` in parent chooser, `tray-saved-origin` in read-only tray); `chosen-parents`; `saved-seed-row`; retained `choose-left-N`/`choose-right-N` IDs only exist for currently displayed source rows. Prefer source/individual-aware accessible button names. Empty groups are available with a no-saved-seeds message; parent selection persists when viewing them. Dev-only study routes are available for future comparison but now include the post-trial sticky refinement.

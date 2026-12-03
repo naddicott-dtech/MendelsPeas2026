@@ -178,3 +178,14 @@ Teacher-approved art/interactivity pass: keep a cartoon style while using refere
 - Pod browsing changes only the pictured group, never the sample, counts or saved individuals. Reloading cannot resample a harvest. Artwork is illustrative; it is not a detailed growth, yield or pollination simulation.
 
 Visual comparison notes and limitations: [art-pass review](docs/qa/art-pass/REVIEW.md). The separate honors linkage-puzzle audit remains pending.
+
+
+## Saved individuals and compact source groups — 2026-12-03
+
+Teacher correction: saved status must never imply that an equivalent genotype already exists. Save/deduplicate only by individual ID. Same-looking individuals, including genetically identical ones, remain separately saveable. The complete experiment tray explicitly includes earlier batches, numbers individuals in harvest order and distinguishes Cross 1’s automatic saved offspring from manually saved individuals.
+
+Regular parent choices now share one catalog with an origin filter: Original seeds; From self-pollination; From Cross 1; From Cross 2; From Cross 3; From your custom crosses. Optional exploration descendants are in the custom category. Rows repeat the specific source and stable source-relative seed number; unknown legacy origins remain in Other saved seeds. Original stock stays distinct from self-pollinated offspring. The existing exclusion of honors source stock from regular breeding is retained.
+
+Both chosen parents stay visible in a sticky summary while browsing. Each row can supply either contribution, and Use the first seed for both explicitly selects the same individual for self-pollination. Switching origin or saving additional individuals does not change existing parent choices. A collapsed Saved seeds by origin view inside each tray provides the same regular-garden catalog without parent-selection controls.
+
+Two compact prototypes were tried by fresh synthetic agents: source accordions and a single-source filter. Both completed the assigned tasks; root selected the filter for compactness and added the sticky summary after trial observations. See [findings](docs/research/2026-12-03-seed-picker/SUMMARY.md). These trials do not establish human learning or an A/B winner. Development-only `?seedStudy=groups` / `?seedStudy=filter` routes use isolated synthetic fixtures, never student/teacher lesson storage, and are omitted from production builds.

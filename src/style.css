@@ -2616,3 +2616,7 @@ dialog::backdrop {
 .seed-picker-study { max-width:800px; padding-bottom:40px; }
 .seed-picker-study h1 { font-size:32px; }
 .seed-picker-study > details { margin-top:20px; }
+
+.chosen-parents { position:sticky; top:8px; z-index:2; box-shadow:0 3px 9px #24453112; }
+.saved-stock { margin:12px 0 18px; padding:12px; border:1px solid #cfdbc4; border-radius:8px; background:#f7f9f1; }
+.saved-stock > summary { font-size:15px; font-weight:650; }

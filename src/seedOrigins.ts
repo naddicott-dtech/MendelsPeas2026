@@ -11,7 +11,9 @@ export const originGroups = [
 ] as const;
 export function seedOriginGroup(seed: Seed): string {
   if (coreSeeds().some(p => p.id === seed.id)) return 'original';
-  const source = seed.crossId ?? '';
+  return originGroupForCross(seed.crossId ?? '');
+}
+export function originGroupForCross(source: string): string {
   if (source.startsWith('self-')) return 'self';
   if (['cross-1','cross-2','cross-3'].includes(source)) return source;
   if (source.startsWith('custom-') || source.startsWith('explore-')) return 'custom';
