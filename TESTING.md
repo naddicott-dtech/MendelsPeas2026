@@ -1,0 +1,78 @@
+# Verification and student-facing locator guide
+
+Updated 2026-12-02. All browser trial answers were synthetic; no student records were used.
+
+## Automated checks
+
+`npm test`: 112 tests in three files.
+
+- Genetics: all 81 core genotype pairings, known crosses, independent inheritance, saved identity/ancestry, multigeneration reachability, explicit linkage phase, RF endpoints, and intermediate RF sampling.
+- Lesson state: no preselected dominance answer, alternative student notation, predictions cannot alter biological outcomes, batch identity, preserved first predictions, honors/core separation, report fidelity, and storage round-trip.
+- Discovery graphics: every biological phase in core/honors renders without a genotype text reveal or masking layer. Contribution question marks are fixed geometry with no text nodes beneath them.
+
+`npm run build`: TypeScript and Vite production build pass. Dependency audit returned zero known vulnerabilities after lockfile updates on 2026-12-02.
+
+## Browser trials and limits
+
+A regular-path virtual student began with “green is dominant because grocery peas are green,” completed Crosses 1–3, selfed a saved child, saved a new descendant, and used it in another custom cross. It reached a complete report, copied it, reloaded/resumed, and checked preserved predictions and sources.
+
+A second honors virtual student used that completed core as a fixture, switched routes, and tested only the honors branch and optional breeding. At a selected 30% RF, a 500-offspring sample yielded recombinant groups of 87 and 67, giving 30.8%. Incorrect category and arithmetic attempts produced recoverable feedback. The report retained RF work; a subsequent optional cross and saved descendant remained available.
+
+These trials occurred before some later teacher corrections. In particular, the first regular trial collected only 10 in the two starter tests before the revised 100 requirement existed. Its report honestly records missing starter predictions from an even earlier UI revision. Do not count it as an end-to-end test of the final starter sequence.
+
+Root browser checks covered the revised requirements: no planting with only one prediction; no larger batch before the first 10; 10 followed by 90 gives 100; picture-frame pea phenotypes match table counts; first-ten percentages remain visible; reflection stays hidden while a starter is incomplete. Mobile results at 390×844 had no page overflow. The explicit starter handoff and moved Cross 2 sample-size prompt are checked in the final browser pass.
+
+Fixes prompted by testing/live review:
+
+- Preserve uppercase/lowercase allele distinctions in Punnett table headers.
+- Name all required allele choices in the planting hint.
+- Collapse recorded predictions and bring biological animations into view.
+- Replace A/B origin labels with phenotype/source descriptions.
+- Retain each custom cross's own note and allow revisiting earlier custom experiments.
+- Preserve familiar prediction phrases in reports alongside percentage notation.
+- Add actual harvested peas and an explicit link to their counts.
+- Require 10 then 90, including starter tests; compare cumulative sample with the first ten.
+- Direct students to the second starter before revealing comparison questions.
+- Delay explicit sample-size reasoning until Cross 2.
+
+These are synthetic workflow checks, not evidence of real student learning or class duration. Keyboard/screen-reader usability has not had a dedicated assistive-technology audit. The target remains a classroom pilot within 60 minutes.
+
+## Virtual student contract
+
+Use only the visible interface, accessible labels, and the locators below. Do not inspect source, bundles, localStorage, internal application state, or hidden genotype records. A supplied locator saves navigation tokens; it is not an answer key. Read current text/results, make a hypothesis, and test it. Wrong answers should be allowed; missing required work should block progress.
+
+Use an isolated URL such as `http://127.0.0.1:5173/?trial=student-new` so synthetic records do not replace a teacher's normal preview. A query parameter is only a storage namespace, not a shortcut past the lesson. Use computer-use tooling and normal UI actions. Do not inject state.
+
+| Visible task | Stable test ID / semantic locator |
+|---|---|
+| Initial idea/reason | `initial-color`, `initial-reason` |
+| Stage / current experiment | `lesson` with `data-step`; `experiment` with `data-experiment` |
+| Continue when ready | `continue` |
+| Resume | `resume` |
+| Shape/color predictions | `{experiment-id}-predict-shape`, `{experiment-id}-predict-color` |
+| Model dominance choices | `cross-2-shape-dominant`, `cross-2-color-dominant` (or `cross-3`) |
+| Proposed parent pairs | `{cross-id}-left-shape`, `-right-shape`, `-left-color`, `-right-color` |
+| Biological steps | `plant-seeds`, `grow-plants`, `fertilize` |
+| First 10 / larger batch | `harvest-10`, `harvest-batch` (not present until permitted) |
+| Active scene and explanation | `garden-scene` with `data-phase`, `phase-description` |
+| Actual newly collected peas | `harvest-display`; each visible pea has a phenotype label |
+| Move from picture to counts | `see-counts` |
+| Current and first-ten data | `offspring-counts` |
+| Starter handoff | `next-starter`, `next-starter-prompt` |
+| Reflection fields | `answer-truebreeding`, `answer-cross1`, `answer-cross2`, `answer-sampleSize` (Cross 2 only), `answer-cross3` |
+| Parentage | `trace-parentage`; then named earlier-cross buttons |
+| Individual offspring tray | Button “Open seed tray”; `save-seed-0` etc. scoped to current tray page |
+| Parent selection | `choose-left-0`, `choose-right-0`, etc.; read the visible source labels |
+| Start custom experiment | `start-custom`; predictions use `custom-1` etc. |
+| Review previous custom cross | `custom-experiment` |
+| Custom explanation | `answer-custom`, associated with the selected custom experiment |
+| Honors predictions | `honors-observe-prediction`, `honors-investigate-prediction` |
+| Honors data views | Buttons “Shape + color” / “Shape + height” |
+| Honors reflection | `answer-honorsPattern`, `answer-honorsReason`, `answer-honorsCompare`, `answer-honorsMap` |
+| RF setting | `rf-setting`, `set-rf` |
+| Recombinant choices | `recombinant-{shape}-{height}`; use labels to reason |
+| RF arithmetic | `rfCount1`, `rfCount2`, `rfTotal`, `rfResult`, `check-rf`, `rf-feedback` |
+| Final explanation/revision | `answer-final`, `answer-revision` |
+| Report | `show-report`, `report-text`, `copy-report`, `download-report` |
+
+The render tree uses semantic native controls; disabled actions stay disabled. Reinspect the current DOM after changes. The recorded prediction is a collapsed `details` after planting; expand it if needed. Keep optional exploration distinct from required completion.

@@ -1,0 +1,144 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import {
+  newSession,
+  makeExperiment,
+  coreSeeds,
+  harvest,
+  getExperiment,
+  modelPercent,
+  modelReady,
+  emptyPrediction,
+  reportText,
+  loadSession,
+  STORAGE_KEY,
+} from "../src/state";
+import { phenotype } from "../src/genetics";
+function session() {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  return { ...newSession(), rngSeed: 1579 };
+}
+afterEach(() => vi.unstubAllGlobals());
+describe("lesson integrity", () => {
+  it("requires an explicit dominance hypothesis; no preselected correct answer", () => {
+    const p = emptyPrediction();
+    expect(p.shapeDominant).toBe("");
+    expect(p.colorDominant).toBe("");
+    expect(
+      modelReady({
+        ...p,
+        leftShape: "1",
+        rightShape: "0",
+        leftColor: "1",
+        rightColor: "0",
+      }),
+    ).toBe(false);
+    expect(
+      modelReady({
+        ...p,
+        shapeDominant: "wrinkled",
+        colorDominant: "green",
+        leftShape: "1",
+        rightShape: "0",
+        leftColor: "1",
+        rightColor: "0",
+      }),
+    ).toBe(true);
+  });
+  it("interprets alternative dominance models consistently, including zero uppercase", () => {
+    expect(modelPercent("1", "1", "green", "yellow")).toBe(25);
+    expect(modelPercent("1", "1", "yellow", "yellow")).toBe(75);
+    expect(modelPercent("0", "0", "green", "yellow")).toBe(100);
+    expect(modelPercent("", "0", "green", "yellow")).toBeNull();
+  });
+  it("wrong student predictions cannot alter biological results", () => {
+    const s = session(),
+      [a, b] = coreSeeds(),
+      e = makeExperiment("cross-1", "Cross 1", [a, b]);
+    const wrong = {
+      ...e,
+      prediction: {
+        ...e.prediction,
+        color: "0% yellow",
+        shape: "0% round",
+        shapeDominant: "wrinkled",
+        colorDominant: "green",
+      },
+    };
+    expect(harvest(s, e, 100).experiments["cross-1"].offspring).toEqual(
+      harvest(s, wrong, 100).experiments["cross-1"].offspring,
+    );
+  });
+  it("batches keep individual identity, genes, ancestry, and initial prediction", () => {
+    const s = session(),
+      e = getExperiment(s, "cross-1");
+    e.firstPrediction = {
+      ...e.prediction,
+      color: "0% yellow",
+      shape: "50% round",
+    };
+    const once = harvest(s, e, 100),
+      twice = harvest(once, once.experiments["cross-1"], 100),
+      all = twice.experiments["cross-1"].offspring;
+    expect(new Set(all.map((p) => p.id)).size).toBe(200);
+    expect(all.slice(0, 100)).toEqual(once.experiments["cross-1"].offspring);
+    expect(twice.experiments["cross-1"].firstPrediction?.color).toBe(
+      "0% yellow",
+    );
+    expect(twice.savedSeeds).toHaveLength(2);
+    expect(
+      twice.savedSeeds.every(
+        (p) => p.parentIds?.join() === e.parents.map((x) => x.id).join(),
+      ),
+    ).toBe(true);
+    const cross2 = getExperiment(twice, "cross-2"),
+      cross3 = getExperiment(twice, "cross-3");
+    expect(phenotype(cross2.parents[0]).color).toBe("yellow");
+    expect(phenotype(cross3.parents[0]).color).toBe("green");
+    expect(cross2.parents[0].crossId).toBe("cross-1");
+    expect(cross2.parents[1].id).toBe(coreSeeds()[1].id);
+  });
+  it("linked RF exploration never changes the core garden or earlier samples", () => {
+    let s = session();
+    s = harvest(s, getExperiment(s, "cross-1"), 100);
+    const core = s.experiments["cross-1"];
+    const e = { ...getExperiment(s, "honors-investigate"), rf: 17 };
+    const next = harvest(s, e, 500);
+    expect(next.experiments["cross-1"]).toEqual(core);
+    expect(next.experiments["honors-investigate"].rf).toBe(17);
+    expect(next.experiments["honors-investigate"].offspring).toHaveLength(500);
+    expect(core.parents[0].color).toEqual(coreSeeds()[0].color);
+  });
+  it("report preserves first predictions and explains missing work honestly", () => {
+    let s = session();
+    const e = getExperiment(s, "cross-1");
+    e.firstPrediction = {
+      ...e.prediction,
+      color: "0% yellow",
+      shape: "100% round",
+    };
+    s = harvest(s, e, 100);
+    s.experiments["cross-1"].prediction.color = "50% yellow";
+    s.firstInitial = { color: "green", reason: "I see green peas in shops." };
+    s.initial.color = "yellow";
+    s.firstNotes.final = "My earlier idea";
+    s.notes.final = "My revised idea";
+    const report = reportText(s);
+    expect(report).toContain("Color dominance: green");
+    expect(report).toContain("Color prediction: All green (0% yellow)");
+    expect(report).toContain("Earlier response: My earlier idea");
+    expect(report).toContain("My revised idea");
+    expect(report).toContain("Core data collection: incomplete");
+    expect(report).toContain("Offspring counted: 100");
+  });
+  it("storage can round-trip the full experiment without losing individual ancestry", () => {
+    let s = session();
+    s = harvest(s, getExperiment(s, "cross-1"), 100);
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) =>
+        key === STORAGE_KEY ? JSON.stringify(s) : null,
+    });
+    expect(loadSession()).toEqual(s);
+    vi.stubGlobal("localStorage", { getItem: () => "{broken" });
+    expect(loadSession()).toBeNull();
+  });
+});

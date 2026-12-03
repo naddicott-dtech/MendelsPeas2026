@@ -1,0 +1,396 @@
+import {
+  aggregateCounts,
+  makeCoreStarters,
+  makeHonorsFounders,
+  phenotype,
+  sampleCross,
+  seededRng,
+  type Seed,
+} from "./genetics";
+
+export type Phase = "choose" | "planted" | "grown" | "fertilized" | "harvested";
+export type Prediction = {
+  shape: string;
+  color: string;
+  leftShape: string;
+  rightShape: string;
+  leftColor: string;
+  rightColor: string;
+  shapeDominant: string;
+  colorDominant: string;
+  reason: string;
+};
+export type Experiment = {
+  id: string;
+  title: string;
+  parents: [Seed, Seed];
+  phase: Phase;
+  prediction: Prediction;
+  firstPrediction?: Prediction;
+  offspring: Seed[];
+  linked: boolean;
+  rf: number;
+  note: string;
+  lastBatchSize?: number;
+};
+export type Session = {
+  version: 1;
+  startedAt: string;
+  route: "regular" | "honors";
+  step: number;
+  maxStep: number;
+  rngSeed: number;
+  initial: { color: string; reason: string };
+  firstInitial?: { color: string; reason: string };
+  experiments: Record<string, Experiment>;
+  savedSeeds: Seed[];
+  notes: Record<string, string>;
+  firstNotes: Record<string, string>;
+  reduceMotion: boolean;
+  reveal: boolean;
+};
+export const STORAGE_KEY =
+  "mendels-peas-2026-v1" +
+  (typeof location !== "undefined" &&
+  new URLSearchParams(location.search).get("trial")
+    ? ":" +
+      new URLSearchParams(location.search)
+        .get("trial")
+        ?.replace(/[^a-z0-9-]/gi, "")
+        .slice(0, 40)
+    : "");
+export const emptyPrediction = (): Prediction => ({
+  shape: "",
+  color: "",
+  leftShape: "",
+  rightShape: "",
+  leftColor: "",
+  rightColor: "",
+  shapeDominant: "",
+  colorDominant: "",
+  reason: "",
+});
+export function newSession(): Session {
+  return {
+    version: 1,
+    startedAt: new Date().toISOString(),
+    route: "regular",
+    step: 0,
+    maxStep: 0,
+    rngSeed: crypto.getRandomValues(new Uint32Array(1))[0],
+    initial: { color: "", reason: "" },
+    experiments: {},
+    savedSeeds: [],
+    notes: {},
+    firstNotes: {},
+    reduceMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    reveal: false,
+  };
+}
+export function loadSession(): Session | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (
+      s?.version !== 1 ||
+      !s.experiments ||
+      !Array.isArray(s.savedSeeds) ||
+      !s.initial ||
+      !s.notes ||
+      !Number.isInteger(s.step) ||
+      s.step < 0 ||
+      s.step > 6
+    )
+      return null;
+    const names: Record<string, string> = {
+      "Starter plant A": "Original round yellow starter",
+      "Starter plant B": "Original wrinkled green starter",
+      "True-breeding founder A": "True-breeding round yellow tall founder",
+      "True-breeding founder B": "True-breeding wrinkled green short founder",
+    };
+    for (const e of Object.values(s.experiments) as Experiment[])
+      e.parents = e.parents.map((p) => ({
+        ...p,
+        origin: names[p.origin] ?? p.origin,
+      })) as [Seed, Seed];
+    return s as Session;
+  } catch {
+    return null;
+  }
+}
+export function coreSeeds(): [Seed, Seed] {
+  return makeCoreStarters();
+}
+export function honorsSeeds(): [Seed, Seed] {
+  const [a, b] = makeHonorsFounders();
+  const hybrid = sampleCross(a, b, 1, {
+    linked: true,
+    rf: 10,
+    rng: seededRng(41),
+    crossId: "honors-source",
+  })[0];
+  return [
+    { ...hybrid, origin: "Hybrid from the honors source cross" },
+    { ...b, origin: "Honors tester: wrinkled green, short" },
+  ];
+}
+export function makeExperiment(
+  id: string,
+  title: string,
+  parents: [Seed, Seed],
+  linked = false,
+  rf = 10,
+): Experiment {
+  return {
+    id,
+    title,
+    parents,
+    phase: "choose",
+    prediction: emptyPrediction(),
+    offspring: [],
+    linked,
+    rf,
+    note: "",
+  };
+}
+export function parentsFor(s: Session, id: string): [Seed, Seed] {
+  const [yellow, green] = coreSeeds();
+  if (id === "self-yellow") return [yellow, yellow];
+  if (id === "self-green") return [green, green];
+  if (id === "cross-1") return [yellow, green];
+  if (id.startsWith("honors")) return honorsSeeds();
+  const wanted = id === "cross-2" ? "yellow" : "green";
+  const children = s.experiments["cross-1"]?.offspring ?? [];
+  const child = children.find((p) => phenotype(p).color === wanted);
+  return [child ?? yellow, green];
+}
+export const experimentTitles: Record<string, string> = {
+  "self-yellow": "Starting yellow seed · self-pollination",
+  "self-green": "Starting green seed · self-pollination",
+  "cross-1": "Cross 1",
+  "cross-2": "Cross 2",
+  "cross-3": "Cross 3",
+  "honors-observe": "Honors · investigate linkage",
+  "honors-investigate": "Honors · your RF experiment",
+};
+export function getExperiment(s: Session, id: string): Experiment {
+  return (
+    s.experiments[id] ??
+    makeExperiment(
+      id,
+      experimentTitles[id] ?? id,
+      parentsFor(s, id),
+      id.startsWith("honors"),
+    )
+  );
+}
+export function harvest(s: Session, e: Experiment, n: number): Session {
+  const salt = [...e.id].reduce(
+    (acc, c) => Math.imul(acc, 31) + c.charCodeAt(0),
+    0,
+  );
+  const fresh = sampleCross(...e.parents, n, {
+    linked: e.linked,
+    rf: e.rf,
+    rng: seededRng(s.rngSeed + salt + e.offspring.length * 7919),
+    crossId: `${e.id}-batch-${e.offspring.length}`,
+  }).map((p) => ({
+    ...p,
+    origin: e.title,
+    crossId: e.id,
+    parentIds: [e.parents[0].id, e.parents[1].id] as [string, string],
+  }));
+  const next = {
+    ...e,
+    phase: "harvested" as Phase,
+    lastBatchSize: n,
+    offspring: [...e.offspring, ...fresh],
+  };
+  let savedSeeds = [...s.savedSeeds];
+  if (e.id === "cross-1")
+    for (const color of ["yellow", "green"]) {
+      if (
+        !savedSeeds.some(
+          (p) => p.crossId === "cross-1" && phenotype(p).color === color,
+        )
+      ) {
+        const p = next.offspring.find((p) => phenotype(p).color === color);
+        if (p) savedSeeds.push(p);
+      }
+    }
+  return { ...s, experiments: { ...s.experiments, [e.id]: next }, savedSeeds };
+}
+export function modelPercent(
+  a: string,
+  b: string,
+  dominantAppearance: string,
+  appearance: string,
+): number | null {
+  if (!a || !b) return null;
+  const p = 1 - (1 - Number(a) / 2) * (1 - Number(b) / 2);
+  return Math.round(100 * (dominantAppearance === appearance ? p : 1 - p));
+}
+export function modelReady(p: Prediction): boolean {
+  return !!(
+    p.shapeDominant &&
+    p.colorDominant &&
+    p.leftShape &&
+    p.rightShape &&
+    p.leftColor &&
+    p.rightColor
+  );
+}
+export function ordinaryPredictionReady(e: Experiment): boolean {
+  return e.id === "cross-2" || e.id === "cross-3"
+    ? modelReady(e.prediction)
+    : !!(e.prediction.shape && e.prediction.color);
+}
+export function noteReady(value: string | undefined): boolean {
+  return !!value?.trim() && !/^(idk|n\/a|\?+|\.+)$/i.test(value.trim());
+}
+export function coreComplete(s: Session): boolean {
+  return (
+    ["self-yellow", "self-green"].every(
+      (id) => (s.experiments[id]?.offspring.length ?? 0) >= 100,
+    ) &&
+    ["cross-1", "cross-2", "cross-3"].every(
+      (id) => (s.experiments[id]?.offspring.length ?? 0) >= 100,
+    )
+  );
+}
+export const noteLabels: Record<string, string> = {
+  truebreeding:
+    "Which starter appears true breeding for BOTH traits? What did your self-crosses show?",
+  cross1:
+    "How did Cross 1 compare with your prediction? What might explain the color and shape patterns?",
+  cross2:
+    "Does Cross 2 fit your proposed alleles? Use the counts to explain or revise your model.",
+  sampleSize:
+    "Compare the first 10 with all 100 offspring. Which percentages changed or stayed stable? Why trust a larger sample more?",
+  cross3:
+    "Compare Cross 2 and Cross 3. What changed, what stayed similar, and what does this tell you?",
+  custom:
+    "Why did you choose these parents? Explain whether their offspring support your prediction.",
+  final:
+    "What alleles do you think were in each ORIGINAL starter? Support your claim with evidence from at least two experiments.",
+  revision: "What did you change your mind about, and which result changed it?",
+  honorsPattern:
+    "Which pair of traits looks linked? What pattern in the combinations supports your claim?",
+  honorsReason:
+    "Why does the recessive tester make the hybrid’s contributions visible?",
+  honorsCompare:
+    "Compare your calculated RF with your setting. Why might they differ, and what would a larger sample change?",
+  honorsMap:
+    "What does your RF estimate tell you about how often the two genes are separated?",
+};
+export function predictionLines(p: Prediction): string[] {
+  if (modelReady(p)) {
+    const a = p.shapeDominant === "round" ? "R" : "W",
+      b = p.colorDominant === "yellow" ? "Y" : "G";
+    const letters = (v: string, c: string) =>
+      v === "2"
+        ? c + c
+        : v === "1"
+          ? c + c.toLowerCase()
+          : c.toLowerCase().repeat(2);
+    return [
+      `Hypothesis: ${a} means ${p.shapeDominant}; ${b} means ${p.colorDominant}.`,
+      `Parent 1: ${letters(p.leftShape, a)}${letters(p.leftColor, b)}; Parent 2: ${letters(p.rightShape, a)}${letters(p.rightColor, b)}.`,
+      `Model predicts ${modelPercent(p.leftShape, p.rightShape, p.shapeDominant, "round")}% round and ${modelPercent(p.leftColor, p.rightColor, p.colorDominant, "yellow")}% yellow.`,
+    ];
+  }
+  if (p.reason && !p.shape && !p.color)
+    return [`Combination prediction: ${p.reason}`];
+  const phrases: Record<string, string> = {
+    "100% round": "All round",
+    "75% round": "Mostly round",
+    "50% round": "About half round, half wrinkled",
+    "25% round": "Mostly wrinkled",
+    "0% round": "All wrinkled",
+    "blended shape": "An in-between shape",
+    "100% yellow": "All yellow",
+    "75% yellow": "Mostly yellow",
+    "50% yellow": "About half yellow, half green",
+    "25% yellow": "Mostly green",
+    "0% yellow": "All green",
+    "blended color": "An in-between color",
+  };
+  const phrase = (v: string) =>
+    v ? (phrases[v] ? phrases[v] + " (" + v + ")" : v) : "(missing)";
+  return [
+    `Shape prediction: ${phrase(p.shape)}`,
+    `Color prediction: ${phrase(p.color)}`,
+    ...(p.reason ? [`Reason: ${p.reason}`] : []),
+  ];
+}
+export function reportText(s: Session): string {
+  const lines = [
+    "MENDEL’S GARDEN · 2026",
+    `Route: ${s.route === "honors" ? "Honors" : "Regular"}`,
+    `Started: ${new Date(s.startedAt).toLocaleString()}`,
+    "This report records browser experiments and explanations; it does not verify authorship.",
+    "",
+    "INITIAL HYPOTHESIS",
+    `Color dominance: ${(s.firstInitial ?? s.initial).color || "(missing)"}`,
+    `Reason: ${(s.firstInitial ?? s.initial).reason || "(missing)"}`,
+    "",
+  ];
+  Object.values(s.experiments)
+    .filter((e) => e.offspring.length)
+    .forEach((e) => {
+      const c = aggregateCounts(e.offspring);
+      const parentText = (p: Seed) =>
+        `${phenotype(p).shape} ${phenotype(p).color}${e.linked ? `, ${phenotype(p).height}` : ""} — ${p.origin}`;
+      lines.push(
+        e.title.toUpperCase(),
+        `Parents: ${parentText(e.parents[0])} × ${parentText(e.parents[1])}`,
+        ...(e.parents[0].id === e.parents[1].id
+          ? ["Self-pollination: both contributions came from the same plant."]
+          : []),
+        ...predictionLines(e.firstPrediction ?? e.prediction),
+        `Offspring counted: ${c.total}`,
+        ...Object.entries(c.shapeColor).map(
+          ([k, v]) => `${k}: ${v} (${((v / c.total) * 100).toFixed(1)}%)`,
+        ),
+      );
+      if (c.total >= 100) {
+        const early = aggregateCounts(e.offspring.slice(0, 10));
+        lines.push(
+          "FIRST 10 (included in the full sample)",
+          ...Object.entries(early.shapeColor).map(
+            ([k, v]) => `${k}: ${v}/10 (${v * 10}%)`,
+          ),
+        );
+      }
+      if (e.linked)
+        lines.push(
+          `RF setting: ${e.rf}%`,
+          ...Object.entries(c.shapeHeight).map(([k, v]) => `${k}: ${v}`),
+        );
+      if (e.note) lines.push(`Experiment note: ${e.note}`);
+      lines.push("");
+    });
+  for (const [key, prompt] of Object.entries(noteLabels)) {
+    if (key.startsWith("honors") && s.route !== "honors" && !s.notes[key])
+      continue;
+    if (key === "custom" && !s.notes[key]) continue;
+    lines.push(prompt, s.notes[key]?.trim() || "(not yet answered)");
+    if (s.firstNotes[key] && s.firstNotes[key] !== s.notes[key])
+      lines.push(`Earlier response: ${s.firstNotes[key]}`);
+    lines.push("");
+  }
+  if (s.route === "honors" || s.experiments["honors-investigate"])
+    lines.push(
+      "RF WORK",
+      `Selected recombinant classes: ${s.notes.rfClasses || "(missing)"}`,
+      `Calculation: (${s.notes.rfCount1 || "?"} + ${s.notes.rfCount2 || "?"}) / ${s.notes.rfTotal || "?"} × 100 = ${s.notes.rfResult || "?"}%`,
+      `Model note: shape and height are linked by design in this adjustable teaching model; this is not a historical chromosome map.`,
+    );
+  lines.push(
+    "",
+    `Core data collection: ${coreComplete(s) ? "complete" : "incomplete"}`,
+    `Further experiments are optional.`,
+  );
+  return lines.join("\n");
+}

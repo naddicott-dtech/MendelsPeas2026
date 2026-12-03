@@ -1,6 +1,6 @@
 # Mendel's Peas 2026 — initial proposal
 
-Updated 2026-12-02. Planning only; the proposed flow and implementation choices below are not yet teacher-approved specifications.
+Updated 2026-12-02. Historical planning record. Neal subsequently authorized implementation and virtual testing; see SPEC.md for the current specification and teacher corrections from live review. Details below that conflict with SPEC.md are superseded.
 
 ## Teacher decisions and context
 
