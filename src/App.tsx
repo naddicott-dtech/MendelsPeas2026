@@ -98,9 +98,9 @@ function download(text: string, name: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-export function App() {
+export function App({ makeInitialSession = newSession }: { makeInitialSession?: () => Session } = {}) {
   const [stored] = useState(() => loadSession());
-  const [s, setS] = useState<Session>(() => stored ?? newSession());
+  const [s, setS] = useState<Session>(() => stored ?? makeInitialSession());
   const [resume, setResume] = useState(!!stored),
     [reset, setReset] = useState(false),
     [history, setHistory] = useState(false);

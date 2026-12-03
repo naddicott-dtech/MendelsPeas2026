@@ -89,3 +89,7 @@ Teacher concurrently found Cross2's in-picture handoff did not feel like Next. A
 ## Explain Cross 2's disabled Continue, 2026-12-03
 
 Teacher's mock `idk` response exposed silent placeholder rejection. Added inline, accessible feedback and a precise linked list of unfinished requirements beside Continue; no new prose grading rules. Specific uncertainty enables progression even with the same wrong model. Dynamic sample-size prompt/report now say300 when appropriate. Browser reproducer and167 tests/build pass; see TESTING.md. Preview remains running.
+
+## Struggling learner checkpoint probe, 2026-12-03
+
+Fresh role-constrained learner moved from `idk` to a count-based Keep rationale plus an ambiguous starter uncertainty. Follow-up showed the latter initially followed the scaffold without deriving a prediction; a useful teacher question emerged only in interview. Separate root control: literal unfilled sentence-starter blanks still enable Continue. This is a partial success for expression/navigation, not evidence the gate ensures understanding. See docs/research/2026-12-03-cross2-struggle/SUMMARY.md for proposed comparison-focused scaffolding and caveats. No instructional/validation change made; only a DEV-only isolated fixture initializer was added.167 tests/build pass, production fixture exclusion checked, preview remains running.
