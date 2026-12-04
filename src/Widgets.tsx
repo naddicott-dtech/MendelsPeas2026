@@ -12,7 +12,7 @@ import {
   HypothesisInAction,
 } from "./AlleleModel";
 import {
-  modelPercent,
+  predictionTraitText,
   upgradePrediction,
   type AlleleIssue,
   type AlleleField,
@@ -610,13 +610,7 @@ export function PredictionEditor({
       )}
     </section>
   );
-  const summary =
-    isModel && modelReady(p)
-      ? modelPercent(p.leftShape, p.rightShape, p.shapeDominant, "round") +
-        "% round · " +
-        modelPercent(p.leftColor, p.rightColor, p.colorDominant, "yellow") +
-        "% yellow"
-      : p.shape + " · " + p.color;
+  const summary = `${predictionTraitText(p, "shape")} · ${predictionTraitText(p, "color")}`;
   return locked ? (
     <details class="recorded-prediction">
       <summary>Your recorded prediction: {summary}</summary>
@@ -636,32 +630,9 @@ function TraitResults({
   const all = aggregateCounts(e.offspring),
     early = aggregateCounts(e.offspring.slice(0, 10)),
     p = upgradePrediction(e.firstPrediction ?? e.prediction);
+  const predictionText = predictionTraitText(p, trait);
   const firstLabel = trait === "shape" ? "round" : "yellow",
     secondLabel = trait === "shape" ? "wrinkled" : "green";
-  const typed = modelReady(p),
-    raw = trait === "shape" ? p.shape : p.color;
-  const predicted = typed
-    ? modelPercent(
-        trait === "shape" ? p.leftShape : p.leftColor,
-        trait === "shape" ? p.rightShape : p.rightColor,
-        trait === "shape" ? p.shapeDominant : p.colorDominant,
-        firstLabel,
-      )
-    : /^\d+%/.test(raw)
-      ? Number.parseFloat(raw)
-      : null;
-  const predictionText =
-    predicted === null
-      ? raw.startsWith("blended")
-        ? "An in-between " + trait
-        : "No prediction recorded"
-      : predicted +
-        "% " +
-        firstLabel +
-        " · " +
-        (100 - predicted) +
-        "% " +
-        secondLabel;
   const totals = all[trait] as Record<string, number>,
     initial = early[trait] as Record<string, number>;
   const compare = all.total >= 100;

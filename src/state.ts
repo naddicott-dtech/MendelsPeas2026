@@ -604,6 +604,34 @@ export const noteLabels: Record<string, string> = {
   honorsMap:
     "What does your RF estimate tell you about how often the two genes are separated?",
 };
+// Name both appearances equally; the chosen key must not make one the default.
+export function predictionTraitText(
+  raw: Prediction,
+  trait: "shape" | "color",
+): string {
+  const p = upgradePrediction(raw);
+  const first = trait === "shape" ? "round" : "yellow";
+  const second = trait === "shape" ? "wrinkled" : "green";
+  const value = p[trait];
+  const percent = modelReady(p)
+    ? modelPercent(
+        trait === "shape" ? p.leftShape : p.leftColor,
+        trait === "shape" ? p.rightShape : p.rightColor,
+        trait === "shape" ? p.shapeDominant : p.colorDominant,
+        first,
+      )
+    : /^\d+%/.test(value)
+      ? Number.parseFloat(value)
+      : null;
+  if (percent === null)
+    return value.startsWith("blended")
+      ? `An in-between ${trait}`
+      : "No prediction recorded";
+  if (percent === 100) return `100% ${first}`;
+  if (percent === 0) return `100% ${second}`;
+  return `${percent}% ${first}, ${100 - percent}% ${second}`;
+}
+
 export function predictionLines(raw: Prediction): string[] {
   const p = upgradePrediction(raw);
   if (modelReady(p)) {
@@ -612,7 +640,7 @@ export function predictionLines(raw: Prediction): string[] {
     return [
       `Hypothesis: ${a} means ${p.shapeDominant}; ${b} means ${p.colorDominant}.`,
       `Parent 1: ${compactAlleles(p.leftShape)}${compactAlleles(p.leftColor)}; Parent 2: ${compactAlleles(p.rightShape)}${compactAlleles(p.rightColor)}.`,
-      `Model predicts ${modelPercent(p.leftShape, p.rightShape, p.shapeDominant, "round")}% round and ${modelPercent(p.leftColor, p.rightColor, p.colorDominant, "yellow")}% yellow.`,
+      `Model predicts ${predictionTraitText(p, "shape")} · ${predictionTraitText(p, "color")}.`,
       ...(p.attempts ?? []).map((x) => {
         const fieldNames: Record<AlleleField, string> = {
           leftShape: "Selected offspring shape",
@@ -647,11 +675,15 @@ export function predictionLines(raw: Prediction): string[] {
     "0% yellow": "All green",
     "blended color": "An in-between color",
   };
-  const phrase = (v: string) =>
-    v ? (phrases[v] ? phrases[v] + " (" + v + ")" : v) : "(missing)";
+  const phrase = (v: string, trait: "shape" | "color") => {
+    if (!v) return "(missing)";
+    if (!phrases[v]) return v;
+    if (v.startsWith("blended")) return phrases[v];
+    return `${phrases[v]} (${predictionTraitText(p, trait)})`;
+  };
   return [
-    `Shape prediction: ${phrase(p.shape)}`,
-    `Color prediction: ${phrase(p.color)}`,
+    `Shape prediction: ${phrase(p.shape, "shape")}`,
+    `Color prediction: ${phrase(p.color, "color")}`,
     ...(p.reason ? [`Reason: ${p.reason}`] : []),
   ];
 }

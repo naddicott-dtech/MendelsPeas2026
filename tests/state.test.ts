@@ -346,7 +346,7 @@ describe("lesson integrity", () => {
     s.notes.final = "My revised idea";
     const report = reportText(s);
     expect(report).toContain("Color dominance: green");
-    expect(report).toContain("Color prediction: All green (0% yellow)");
+    expect(report).toContain("Color prediction: All green (100% green)");
     expect(report).toContain("Earlier response: My earlier idea");
     expect(report).toContain("My revised idea");
     expect(report).toContain("Core data collection: incomplete");
