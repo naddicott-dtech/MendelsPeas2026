@@ -643,7 +643,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
                         </>
                       : s.step === 4
                         ? debriefModelChecked(s)
-                          ? "Write your evidence explanation, then select Record my explanation."
+                          ? "Complete the contribution checks, then select Finish debrief."
                           : "Enter the original starters’ allele pairs and check them against your evidence."
                         : "Explain how the result compares with your prediction.",
                   s.step === 4 ? "Choose your investigation" : "Continue",

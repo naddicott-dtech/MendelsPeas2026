@@ -1,0 +1,5 @@
+I think no yellow seed could appear from this yy plant, even with 1,000 offspring. Pollen can supply only y, and the egg can supply only y. Each seed gets one from each, so its pair is yy. In the final key, y is green, and two little y copies make the seed green. There is no big Y copy in this parent to make a yellow seed.
+
+My earlier G = green idea did not fit the original yellow starter self-cross. If big G made green when the copies were different, then a yellow plant would have to be gg. Its pollen and eggs would both supply only g, so I would expect all yellow seeds. But the evidence had 75 yellow and 25 green. That is why the yellow starter needs a hidden green copy under the final yellow-dominant key instead.
+
+While playing, I understood from the help that only one copy goes in each contribution, and that Yy can give y from both pollen and egg to make green. I also used that idea for YY: only Y can travel. Applying it to yy is reasoning I am doing in this question. During play I changed away from G = green because the yellow starter had green children, but working out the old gg prediction explicitly is also something I first did here.

@@ -1,3 +1,4 @@
+import { traceComplete, type ContributionTrace } from "./contributionTrace";
 import { aggregateCounts } from "./genetics";
 import {
   alleleCount,
@@ -24,6 +25,7 @@ export type Debrief = {
   model: Prediction;
   attempts: { model: Prediction; feedback: string }[];
   explanation: string;
+  trace?: ContributionTrace;
   complete: boolean;
 };
 export function initialDebrief(s: Session): Debrief {
@@ -39,6 +41,7 @@ export function initialDebrief(s: Session): Debrief {
     },
     attempts: [],
     explanation: "",
+    trace: {},
     complete: false,
   };
 }
@@ -178,7 +181,7 @@ export function finishDebrief(s: Session): Session {
   if (
     !coreComplete(s) ||
     !debriefModelChecked(s) ||
-    !noteReady(s.debrief?.explanation)
+    !traceComplete(s)
   )
     return s;
   return { ...s, debrief: { ...s.debrief!, complete: true } };
@@ -187,6 +190,6 @@ export function debriefComplete(s: Session): boolean {
   return (
     !!s.debrief?.complete &&
     debriefModelChecked(s) &&
-    noteReady(s.debrief.explanation)
+    (s.debrief.trace ? traceComplete(s) : noteReady(s.debrief.explanation))
   );
 }

@@ -1,3 +1,4 @@
+import { advanceTrace, nextTraceCase, recordTraceAttempt, traceExpected } from "../src/contributionTrace";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   commitReview,
@@ -162,6 +163,12 @@ describe("evidence checkpoints", () => {
     expect(debriefModelChecked(s)).toBe(false);
     expect(s.debrief!.attempts[1].model.leftShape).toBe("RR");
     s.debrief!.model = starterModel();
+    expect(finishDebrief(s)).toBe(s); // prose alone no longer finishes new work
+    while (nextTraceCase(s)) {
+      const c = nextTraceCase(s)!;
+      s = recordTraceAttempt(s, c.id, traceExpected(c), "check");
+      s = advanceTrace(s, c.id);
+    }
     s = finishDebrief(s);
     expect(debriefComplete(s)).toBe(true);
     expect(submitDebrief(s)).toBe(s);

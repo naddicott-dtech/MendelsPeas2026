@@ -1,3 +1,4 @@
+import { commitReview } from "./inquiry";
 import { App } from "./App";
 import { emptyPrediction, getExperiment, harvest, newSession, type Session } from "./state";
 
@@ -24,3 +25,14 @@ export function cross2StudySession(): Session {
   return s;
 }
 export function Cross2Study() { return <App makeInitialSession={cross2StudySession} />; }
+
+export function debriefStudySession(): Session {
+  let s = cross2StudySession();
+  s.notes = { reviewChoice: 'keep', reviewReason: "I don't know how to predict the Yellow Starter self-cross yet.", sampleSize: 'there are more of them' };
+  s = commitReview(s);
+  const prediction = { ...emptyPrediction(), shapeDominant: 'round', colorDominant: 'green', leftShape: 'Rr', leftColor: 'Gg', rightShape: 'rr', rightColor: 'Gg' };
+  s = harvest(s, { ...getExperiment(s, 'cross-3'), prediction, firstPrediction: structuredClone(prediction) }, 10);
+  s = harvest(s, getExperiment(s, 'cross-3'), 90);
+  return { ...s, step: 4, maxStep: 4, checkpointViews: { ...s.checkpointViews, 'cross-3': true } };
+}
+export function DebriefStudy() { return <App makeInitialSession={debriefStudySession} />; }

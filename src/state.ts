@@ -1,3 +1,4 @@
+import { traceReport } from "./contributionTrace";
 import { honorsReady, pairNames, type HonorsDecision } from "./honorsInquiry";
 import type { ModelReview, Debrief } from "./inquiry";
 import {
@@ -724,7 +725,8 @@ export function reportText(s: Session): string {
       ),
     );
     lines.push(
-      `Debrief explanation: ${s.debrief.explanation || "(not yet answered)"}`,
+      ...(s.debrief.explanation ? [`Earlier debrief explanation: ${s.debrief.explanation}`] : []),
+      ...traceReport(s),
       `Debrief: ${s.debrief.complete ? "completed" : "in progress"}`,
       "",
     );

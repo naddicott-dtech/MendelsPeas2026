@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { ContributionTrace } from "./ContributionTracePanel";
 import { Pea } from "./Garden";
 import { aggregateCounts } from "./genetics";
 import { Help, SelectField, TextAnswer } from "./Widgets";
@@ -19,7 +19,6 @@ import {
 } from "./state";
 import {
   debriefModelChecked,
-  finishDebrief,
   initialDebrief,
   submitDebrief,
 } from "./inquiry";
@@ -343,7 +342,6 @@ export function DebriefPanel({
   session: Session;
   setSession: Setter;
 }) {
-  const [evidenceCross, setEvidenceCross] = useState("cross-3");
   const d = s.debrief ?? initialDebrief(s),
     p = d.model;
   const experiment = {
@@ -368,7 +366,7 @@ export function DebriefPanel({
   if (d.complete)
     return (
       <section class="checkpoint" data-testid="debrief-complete">
-        <h2>Your evidence-based model is recorded.</h2>
+        <h2>Your model and checks are recorded.</h2>
         <p>
           Original round yellow:{" "}
           <strong>
@@ -382,7 +380,8 @@ export function DebriefPanel({
           </strong>
           .
         </p>
-        <p>{d.explanation}</p>
+        {d.explanation && <p>{d.explanation}</p>}
+        {d.trace && <p>{Object.values(d.trace).some(r => r.outcome === "needs-help") ? "Some contribution checks still need help. Those uncertainties remain in your report." : "Your contribution traces are recorded, including any help and retries."}</p>}
         <p class="small">
           Your earlier guesses and revisions remain in your report.
         </p>
@@ -556,49 +555,8 @@ export function DebriefPanel({
           </details>
         </>
       )}
-      {checked && (
-        <div class="evidence-and-task debrief-writing">
-          <EvidenceStrip
-            session={s}
-            laterCross={evidenceCross}
-            onSelectCross={setEvidenceCross}
-            testId="debrief-writing-evidence"
-          />
-          <div class="debrief-explain checkpoint-task">
-            <p>
-              <strong>Your checked starters:</strong> {p.leftShape}
-              {p.leftColor} × {p.rightShape}
-              {p.rightColor}.
-            </p>
-            <TextAnswer
-              id="debrief-explanation"
-              label="Use a starter-test result and a later cross to explain your letters. What did you keep or change from your earlier model, and why?"
-              value={d.explanation}
-              onChange={(value) =>
-                setSession((prev) => ({
-                  ...prev,
-                  debrief: {
-                    ...(prev.debrief ?? initialDebrief(prev)),
-                    explanation: value,
-                  },
-                }))
-              }
-            />
-            <button
-              class="button primary"
-              data-testid="finish-debrief"
-              disabled={!noteReady(d.explanation)}
-              onClick={() => setSession(finishDebrief)}
-            >
-              Record my explanation
-            </button>
-            <p class="small muted">
-              One short explanation is enough. An early guess can be wrong;
-              explain what the evidence changed or supported.
-            </p>
-          </div>
-        </div>
-      )}
+      {checked && <ContributionTrace session={s} setSession={setSession} />}
+
     </section>
   );
 }

@@ -2676,3 +2676,19 @@ dialog::backdrop {
 .remaining-actions { margin: .35rem 0 0; padding-left: 1.2rem; }
 .remaining-actions li + li { margin-top: .4rem; }
 .remaining-actions button { text-align: left; white-space: normal; }
+
+/* Compact, keyboard-operable contribution checks replace the debrief essay. */
+.contribution-trace { margin-top: 1.2rem; }
+.trace-context { display: flex; align-items: center; gap: 1rem; }
+.trace-context svg { flex: 0 0 82px; }
+.trace-context p { margin: .2rem 0; }
+.trace-observation { background: #edf2df; padding: .7rem 1rem; border-radius: .5rem; }
+.trace-draws { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.trace-draws fieldset, .trace-green { min-width: 0; padding: .6rem .8rem; }
+.trace-options { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.trace-options label { display: flex; align-items: center; gap: .4rem; padding: .45rem .15rem; cursor: pointer; }
+.trace-options input { width: 1.1rem; height: 1.1rem; margin: 0; }
+.trace-green { margin: .8rem 0; }
+.trace-feedback { margin-top: 1rem; }
+.trace-example { margin: 1rem 0; }
+@media(max-width: 650px) { .trace-draws { grid-template-columns: 1fr; gap: .6rem; } }

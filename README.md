@@ -2,7 +2,7 @@
 
 A self-contained inheritance investigation after Pigeonetics: predict, grow, cross, compare actual offspring, and explain the genetic information hidden in the starting peas.
 
-**Status, 2026-12-03:** working local prototype with regular and honors routes, original SVG garden, saved individual offspring, ancestry, autosave, keep/revise checkpoints, an honors testcross pairing puzzle before RF, an integrated evidence debrief, and copy/download reports. Implementation and virtual testing authorized. Source repository: [MendelsPeas2026](https://github.com/naddicott-dtech/MendelsPeas2026). No hosted deployment yet.
+**Status, 2026-12-04:** working local prototype with regular and honors routes, original SVG garden, saved individual offspring, ancestry, autosave, keep/revise checkpoints, an honors testcross pairing puzzle before RF, an integrated evidence debrief with contribution tracing and recorded help/retries, and copy/download reports. Implementation and virtual testing authorized. Source repository: [MendelsPeas2026](https://github.com/naddicott-dtech/MendelsPeas2026). No hosted deployment yet.
 
 - [SPEC.md](SPEC.md): current teacher decisions and implementation contract.
 - [TESTING.md](TESTING.md): checks, limitations, and student-visible DOM guide.
