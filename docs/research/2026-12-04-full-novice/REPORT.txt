@@ -1,0 +1,141 @@
+MENDEL’S GARDEN · 2026
+Route: Regular
+Started: 12/4/2026, 10:32:11 AM
+This report records browser experiments and explanations; it does not verify authorship.
+
+INITIAL HYPOTHESIS
+Color dominance: green
+Reason: I think green is dominant because most peas I have seen are green, so that seems like the usual kind.
+
+STARTING YELLOW SEED · SELF-POLLINATION
+Parents: round yellow — Original round yellow starter × round yellow — Original round yellow starter
+Self-pollination: both contributions came from the same plant.
+Shape prediction: All round (100% round)
+Color prediction: All yellow (100% yellow)
+Offspring counted: 100
+round-yellow: 77 (77.0%)
+round-green: 23 (23.0%)
+wrinkled-yellow: 0 (0.0%)
+wrinkled-green: 0 (0.0%)
+FIRST 10 (included in the full sample)
+round-yellow: 9/10 (90%)
+round-green: 1/10 (10%)
+wrinkled-yellow: 0/10 (0%)
+wrinkled-green: 0/10 (0%)
+
+STARTING GREEN SEED · SELF-POLLINATION
+Parents: wrinkled green — Original wrinkled green starter × wrinkled green — Original wrinkled green starter
+Self-pollination: both contributions came from the same plant.
+Shape prediction: All wrinkled (0% round)
+Color prediction: All green (0% yellow)
+Offspring counted: 100
+round-yellow: 0 (0.0%)
+round-green: 0 (0.0%)
+wrinkled-yellow: 0 (0.0%)
+wrinkled-green: 100 (100.0%)
+FIRST 10 (included in the full sample)
+round-yellow: 0/10 (0%)
+round-green: 0/10 (0%)
+wrinkled-yellow: 0/10 (0%)
+wrinkled-green: 10/10 (100%)
+
+CROSS 1
+Parents: round yellow — Original round yellow starter × wrinkled green — Original wrinkled green starter
+Shape prediction: About half round, half wrinkled (50% round)
+Color prediction: About half yellow, half green (50% yellow)
+Offspring counted: 100
+round-yellow: 55 (55.0%)
+round-green: 45 (45.0%)
+wrinkled-yellow: 0 (0.0%)
+wrinkled-green: 0 (0.0%)
+FIRST 10 (included in the full sample)
+round-yellow: 8/10 (80%)
+round-green: 2/10 (20%)
+wrinkled-yellow: 0/10 (0%)
+wrinkled-green: 0/10 (0%)
+
+CROSS 2
+Parents: round yellow — Cross 1 × wrinkled green — Original wrinkled green starter
+Hypothesis: R means round; Y means yellow.
+Parent 1: RrYy; Parent 2: rryy.
+Model predicts 50% round and 50% yellow.
+Offspring counted: 100
+round-yellow: 17 (17.0%)
+round-green: 30 (30.0%)
+wrinkled-yellow: 27 (27.0%)
+wrinkled-green: 26 (26.0%)
+FIRST 10 (included in the full sample)
+round-yellow: 2/10 (20%)
+round-green: 4/10 (40%)
+wrinkled-yellow: 2/10 (20%)
+wrinkled-green: 2/10 (20%)
+
+CROSS 3
+Parents: round green — Cross 1 × wrinkled green — Original wrinkled green starter
+Hypothesis: R means round; Y means yellow.
+Parent 1: Rryy; Parent 2: rryy.
+Model predicts 50% round and 0% yellow.
+Offspring counted: 100
+round-yellow: 0 (0.0%)
+round-green: 46 (46.0%)
+wrinkled-yellow: 0 (0.0%)
+wrinkled-green: 54 (54.0%)
+FIRST 10 (included in the full sample)
+round-yellow: 0/10 (0%)
+round-green: 3/10 (30%)
+wrinkled-yellow: 0/10 (0%)
+wrinkled-green: 7/10 (70%)
+
+CUSTOM CROSS 1
+Parents: wrinkled yellow — Cross 2 × wrinkled yellow — Cross 2
+Self-pollination: both contributions came from the same plant.
+Shape prediction: All wrinkled (0% round)
+Color prediction: Mostly yellow (75% yellow)
+Offspring counted: 100
+round-yellow: 0 (0.0%)
+round-green: 0 (0.0%)
+wrinkled-yellow: 81 (81.0%)
+wrinkled-green: 19 (19.0%)
+FIRST 10 (included in the full sample)
+round-yellow: 0/10 (0%)
+round-green: 0/10 (0%)
+wrinkled-yellow: 9/10 (90%)
+wrinkled-green: 1/10 (10%)
+Experiment note: I chose a wrinkled yellow seed from Cross 2 and used it as both parents because we hadn't tested a wrinkled plant that was yellow. I predicted all wrinkled and mostly yellow. All 100 were wrinkled and 81 were yellow, with 19 green, so that supports my prediction. I think this seed was rrYy: it only has r for shape, but each pollen or egg can get Y or y, and two y picks make green.
+
+BEFORE CROSS 3 · KEEP OR REVISE
+Hypothesis: R means round; Y means yellow.
+Parent 1: RrYy; Parent 2: rryy.
+Model predicts 50% round and 50% yellow.
+Decision: keep. Next key: round dominant; yellow dominant.
+Reason: In Cross 2 my letters predicted half round and half yellow. I got 47 round and 44 yellow out of 100, so that seems close to my idea. The green parent only gives the small letters and the yellow child can give either.
+
+AFTER CROSS 3 · RECONCILING THE STARTERS
+Parent 1 below is the ORIGINAL round yellow starter; Parent 2 is the ORIGINAL wrinkled green starter.
+Submitted model 1:
+Hypothesis: R means round; Y means yellow.
+Parent 1: RRYy; Parent 2: rryy.
+Model predicts 100% round and 50% yellow.
+Evidence feedback: This starter model explains the guided patterns. Next, connect the letters to your evidence.
+CONTRIBUTION TRACING · one copy from pollen, one from the egg
+Make sense of the yellow starter: Yy self-cross; yellow dominant.
+Attempt 1: pollen Y or y (one at a time); egg Y or y (one at a time); green possible yes. Fits this model.
+Outcome: Trace checked
+Try a different yellow seed: YY self-cross; yellow dominant.
+Attempt 1: pollen Y only; egg Y only; green possible no. Fits this model.
+Outcome: Trace checked
+Debrief: completed
+
+Which starter appears true breeding for BOTH traits? What did your self-crosses show?
+The wrinkled green starter seems true breeding for both traits because all 100 seeds were wrinkled and green. The round yellow starter made 100 round seeds, but 23 were green and only 77 yellow, so its color did not stay the same.
+
+How did Cross 1 compare with your prediction? What might explain the color and shape patterns?
+I predicted half of each shape but all 100 were round, so round seems to show when it is mixed with wrinkled. The colors got closer to half: 55 yellow and 45 green. I think the yellow starter can pass yellow or hidden green, and the green starter passes green.
+
+Compare the first 10 with all 100 offspring. Which percentages changed or stayed stable? Why trust a larger sample more?
+Round changed from 60% to 47%, and yellow changed from 40% to 44%. Wrinkled went from 40% to 53% and green from 60% to 56%. I trust 100 more because a few lucky picks change ten a lot more than they change a hundred.
+
+
+Core data collection: complete
+Further experiments are optional.
+Required investigation: complete
