@@ -1,0 +1,145 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation":
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report":
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Honors · Report
+  - heading "The story your evidence tells." [level=1]
+  - heading "Your model and checks are recorded." [level=2]
+  - paragraph:
+    - text: "Original round yellow:"
+    - strong: RRYy
+    - text: ". Original wrinkled green:"
+    - strong: rryy
+    - text: .
+  - paragraph: Synthetic completed core work for honors interface QA.
+  - paragraph: Your earlier guesses and revisions remain in your report.
+  - generic: Your record of the investigation
+  - heading "Your report is ready." [level=2]
+  - paragraph: Includes your first predictions, actual counts, parent sources, and explanations. Your initial guesses, keep/revise decision, and submitted starter models remain visible alongside your final explanation.
+  - button "Copy report"
+  - button "Download text file"
+  - button "Read report"
+  - status
+  - generic: Optional · keep exploring
+  - heading "The garden is still yours." [level=2]
+  - paragraph: Keep your saved offspring, engineer a new cross, or explore another generation. Your required experiment records stay intact.
+  - button "Open the breeding garden"
+  - button "Close RF exploration" [expanded]
+  - region "Optional RF experiments":
+    - heading "Try another RF" [level=2]
+    - paragraph: Same F1 trihybrid × recessive tester, with a new RF setting and a fresh sample. Your required experiment and report stay as they are. No extra writing is needed.
+    - heading "Set up your next experiment" [level=3]
+    - generic: New RF setting (%) · 0–50
+    - spinbutton "New RF setting (%) · 0–50": "1"
+    - slider "Adjust new RF setting": "1"
+    - paragraph: Preview for your next experiment · the R–T gap changes with the RF setting.
+    - 'figure "Inside the F1 trihybrid: RrYyTt Same hybrid used in the test cross · RF setting 1%"':
+      - strong: "Inside the F1 trihybrid: RrYyTt"
+      - generic: Same hybrid used in the test cross · RF setting 1%
+      - heading "Color · one chromosome pair" [level=4]
+      - 'img "Color: Y is on one homolog and y is on the other, at the same gene position."':
+        - generic: "Y"
+        - generic: "y"
+      - heading "Shape + height · another pair" [level=4]
+      - 'img "Linked shape and height: R and T on one homolog; r and t on the other. RF 1%. Band spacing is schematic."':
+        - generic: R
+        - generic: r
+        - generic: T
+        - generic: t
+      - paragraph:
+        - generic: From the round yellow tall founder
+        - generic: From the wrinkled green short founder
+      - paragraph:
+        - text: Each pair has one chromosome from each founder.
+        - strong: R and T share a chromosome; r and t share its partner.
+        - text: Y/y is on a separate pair.
+      - paragraph: Only these two pairs are shown. Band spacing is schematic, not a measured chromosome map. Higher RF spreads the R–T bands farther apart here; 50% does not prove that genes are on different chromosomes.
+    - paragraph: "Original combinations: round + tall and wrinkled + short. Recombinant combinations: round + short and wrinkled + tall."
+    - generic: What pattern do you predict?
+    - combobox "What pattern do you predict?":
+      - option "Choose a prediction" [selected]
+      - option "Original combinations more common"
+      - option "All four combinations about equal"
+      - option "Recombinant combinations more common"
+      - option "I’m not sure yet"
+    - button "Start this RF experiment" [disabled]
+    - heading "Compare your experiments" [level=3]
+    - paragraph: All four groups share the same total. Larger samples usually give a more stable estimate.
+    - region "RF experiment comparison":
+      - table:
+        - rowgroup:
+          - row "Experiment RF setting Offspring round + tall round + short wrinkled + tall wrinkled + short":
+            - columnheader "Experiment"
+            - columnheader "RF setting"
+            - columnheader "Offspring"
+            - columnheader "round + tall"
+            - columnheader "round + short"
+            - columnheader "wrinkled + tall"
+            - columnheader "wrinkled + short"
+        - rowgroup:
+          - row "First testcross 10% 500 45.2% 226/500 4.4% 22/500 4.8% 24/500 45.6% 228/500":
+            - rowheader "First testcross"
+            - cell "10%"
+            - cell "500"
+            - cell "45.2% 226/500":
+              - text: 45.2%
+              - generic: 226/500
+            - cell "4.4% 22/500":
+              - text: 4.4%
+              - generic: 22/500
+            - cell "4.8% 24/500":
+              - text: 4.8%
+              - generic: 24/500
+            - cell "45.6% 228/500":
+              - text: 45.6%
+              - generic: 228/500
+          - row "Required RF experiment 17% 500 39.2% 196/500 8.2% 41/500 10.2% 51/500 42.4% 212/500":
+            - rowheader "Required RF experiment"
+            - cell "17%"
+            - cell "500"
+            - cell "39.2% 196/500":
+              - text: 39.2%
+              - generic: 196/500
+            - cell "8.2% 41/500":
+              - text: 8.2%
+              - generic: 41/500
+            - cell "10.2% 51/500":
+              - text: 10.2%
+              - generic: 51/500
+            - cell "42.4% 212/500":
+              - text: 42.4%
+              - generic: 212/500
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

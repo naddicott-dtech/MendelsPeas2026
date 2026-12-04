@@ -1,3 +1,5 @@
+import { aggregateCounts } from "./genetics";
+import { commitHonors, finishHonorsReview } from "./honorsInquiry";
 import { commitReview } from "./inquiry";
 import { App } from "./App";
 import { emptyPrediction, getExperiment, harvest, newSession, type Session } from "./state";
@@ -38,13 +40,31 @@ export function debriefStudySession(): Session {
 export function DebriefStudy() { return <App makeInitialSession={debriefStudySession} />; }
 
 // Development QA starts at honors with explicitly synthetic completed core work.
-export function HonorsStudy() {
-  return <App makeInitialSession={() => {
+export function honorsStudySession(): Session {
     const s = debriefStudySession();
     const model = { ...emptyPrediction(), shapeDominant: "round", colorDominant: "yellow",
       leftShape: "RR", leftColor: "Yy", rightShape: "rr", rightColor: "yy" };
     return { ...s, route: "honors", step: 5, maxStep: 5,
       debrief: { model, attempts: [{ model, feedback: "Synthetic QA setup" }],
         explanation: "Synthetic completed core work for honors interface QA.", complete: true } };
-  }} />;
 }
+export function HonorsStudy() { return <App makeInitialSession={honorsStudySession} />; }
+
+// Starts after synthetic required work; optional RF records are intentionally empty.
+export function rfStudySession(): Session {
+  let s = honorsStudySession();
+  s = harvest(s, getExperiment(s, "honors-observe"), 500);
+  Object.assign(s.notes, { honorsPair: "shape-height", honorsEvidence: "Synthetic prerequisite: shape and height favor the founding combinations." });
+  s = commitHonors(s);
+  Object.assign(s.notes, { honorsFinalPair: "shape-height", honorsReview: "Synthetic prerequisite: the recessive tester lets us infer the hybrid contribution." });
+  s = finishHonorsReview(s);
+  s = harvest(s, { ...getExperiment(s, "honors-investigate"), rf: 17 }, 500);
+  const counts = aggregateCounts(s.experiments["honors-investigate"].offspring);
+  const a = counts.shapeHeight["round-short"], b = counts.shapeHeight["wrinkled-tall"];
+  Object.assign(s.notes, { honorsCompare: "Synthetic required sample completed before this focused trial.",
+    honorsMap: "Synthetic prerequisite; not the virtual learner's explanation.",
+    rfCount1: String(a), rfCount2: String(b), rfTotal: "500", rfResult: ((a + b) / 5).toFixed(1),
+    rfClasses: "round-short,wrinkled-tall" });
+  return { ...s, step: 6, maxStep: 6, honorsFamilySeen: true };
+}
+export function RFStudy() { return <App makeInitialSession={rfStudySession} />; }
