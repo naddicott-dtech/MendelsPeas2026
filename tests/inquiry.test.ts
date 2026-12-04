@@ -197,6 +197,18 @@ describe("Cross 2 tells students exactly what is unfinished", () => {
     expect(cross2NextActions(s)).toEqual([]);
     expect(reviewReady(s)).toBe(true);
   });
+  it("accepts an explicit inability to predict without demanding a guessed explanation", () => {
+    const s = fixture();
+    s.notes = { reviewChoice: "keep", reviewReason: "I don't know how to predict this yet", sampleSize: "there are more of them" };
+    expect(cross2NextActions(s)).toEqual([]);
+    expect(reviewReady(s)).toBe(true);
+    const committed = commitReview(s);
+    expect(committed.modelReview?.reason).toBe("I don't know how to predict this yet");
+    expect(committed.modelReview?.colorDominant).toBe("green");
+    expect(reportText(committed)).toContain("I don't know how to predict this yet");
+    s.notes.reviewReason = "I don’t know how to predict this yet.";
+    expect(reviewReady(s)).toBe(true);
+  });
   it("names missing revision keys and sample response, and respects a previously recorded decision", () => {
     let s = fixture();
     s.notes = { reviewChoice: "revise", reviewReason: "The yellow starter made green children." };

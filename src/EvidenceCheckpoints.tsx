@@ -317,11 +317,12 @@ export function ModelReview({
               )}
               <TextAnswer
                 id="review-reason"
-                label="Which result supports your decision—or leaves you unsure? Explain what you are keeping or changing."
+                label="Pick one experiment. What did your current idea lead you to expect? What happened? If you don’t know how to predict this yet, say so; name the step you need help with if you can."
+                placeholder="Name the experiment you are thinking about. A comparison or an honest uncertainty is useful."
                 value={s.notes.reviewReason ?? ""}
                 onChange={(v) => setNote("reviewReason", v)}
                 error={s.notes.reviewReason?.trim() && !noteReady(s.notes.reviewReason)
-                  ? "“idk” or another placeholder alone does not tell us what you noticed yet. Point to one result, or say what about it leaves you unsure. Try: ‘I noticed ___, but I am unsure why ___.’"
+                  ? "“idk” alone doesn’t locate the difficulty. You can write “I don’t know how to predict this yet.” Name the experiment or step you need help with if you can."
                   : undefined}
               />
               <p class="small muted">

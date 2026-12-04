@@ -94,8 +94,8 @@ export function cross2NextActions(s: Session): { target: string; message: string
     }
     if (!noteReady(s.notes.reviewReason))
       actions.push({ target: "review-reason", message: s.notes.reviewReason?.trim()
-        ? "Expand your keep/revise explanation: name one result or a specific uncertainty. A placeholder alone does not count."
-        : "Explain your keep/revise decision using one result, or say what about it leaves you unsure." });
+        ? "Compare what you expected with one experiment’s result—or say you don’t know how to predict this yet."
+        : "Pick one experiment to compare your expectation with its result, or say where you need help predicting." });
   }
   if (!noteReady(s.notes.sampleSize))
     actions.push({ target: "answer-sampleSize", message: s.notes.sampleSize?.trim()
