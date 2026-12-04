@@ -918,27 +918,6 @@ export function ExperimentPanel({
       >
         <Garden experiment={e} onSeeCounts={seeCounts} replay={replay}
           action={gardenAction} onAction={runGardenAction} podPage={podPage} onPodPage={setPodPage}>
-          {onReview && e.offspring.length >= 100 && (
-            <div class="checkpoint-handoff">
-              <p>
-                <strong>{e.offspring.length} offspring collected.</strong> Bring
-                these results into your explanation.
-              </p>
-              <button
-                class="button primary"
-                data-testid="use-results"
-                onClick={onReview}
-              >
-                {e.id === "cross-2"
-                  ? "Next: keep or revise your model"
-                  : "Next: explain the starting peas"}
-              </button>
-              <small>
-                You can reopen this experiment. The relevant counts stay beside
-                your questions.
-              </small>
-            </div>
-          )}
           {collected && <Results experiment={e} />}
         </Garden>
         {hasModel && e.phase !== "choose" && !collected && (
@@ -1165,6 +1144,25 @@ export function ExperimentPanel({
           There is no required generation limit. Saved offspring can become
           parents in another cross.
         </p>
+      )}
+      {onReview && (
+        <div class="continue-row">
+          <button
+            class="button primary"
+            data-testid="next-checkpoint"
+            disabled={e.offspring.length < 100}
+            onClick={onReview}
+          >
+            {e.id === "cross-2"
+              ? "Next: keep or revise your model"
+              : "Next: explain the starting peas"}
+          </button>
+          <p class="gate-hint" role="status">
+            {e.offspring.length < 100
+              ? `Collect at least 100 offspring first (${e.offspring.length} collected).`
+              : "Save any favorites above, or continue. All offspring stay available: you can save seeds at the next step or in Your investigation."}
+          </p>
+        </div>
       )}
     </div>
   );

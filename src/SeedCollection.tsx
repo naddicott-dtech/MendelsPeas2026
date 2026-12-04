@@ -8,10 +8,12 @@ export function SeedCollection({
   session: s,
   onSave,
   expanded,
+  experimentId,
 }: {
   session: Session;
   onSave: (seed: Seed) => void;
   expanded: boolean;
+  experimentId?: string;
 }) {
   const sources = Object.values(s.experiments).filter(
     (e) => !e.linked && e.offspring.length > 0,
@@ -21,7 +23,7 @@ export function SeedCollection({
       sources.find((e) => e.id === "cross-2")?.id ?? sources.at(-1)?.id ?? "",
   );
   const [notice, setNotice] = useState("");
-  const source = sources.find((e) => e.id === sourceId) ?? sources.at(-1);
+  const source = sources.find((e) => e.id === (experimentId ?? sourceId)) ?? sources.at(-1);
   if (!source) return null;
   const counts = aggregateCounts(source.offspring).shapeColor;
   return (
@@ -32,13 +34,16 @@ export function SeedCollection({
       aria-labelledby="collection-title"
     >
       <summary id="collection-title">
-        Your seed collection · choose from every harvest
+        {experimentId
+          ? `Save seeds from ${source.title} · optional`
+          : "Your seed collection · choose from every harvest"}
       </summary>
       <p>
-        Every cross you have grown is still here. Pick seeds to add to your
-        parent choices below.
+        {experimentId
+          ? `All ${source.offspring.length} offspring are still here. Save favorites for Your investigation now, or choose from this harvest when you get there.`
+          : "Every cross you have grown is still here. Pick seeds to add to your parent choices below."}
       </p>
-      <SelectField
+      {!experimentId && <SelectField
         id="seed-collection-source"
         label="Seeds from"
         placeholder="Choose a harvest"
@@ -51,7 +56,7 @@ export function SeedCollection({
           e.id,
           e.title + " · " + e.offspring.length + " offspring",
         ])}
-      />
+      />}
       <div class="collection-appearances">
         {Object.entries(counts)
           .filter(([, count]) => count > 0)
@@ -110,7 +115,9 @@ export function SeedCollection({
                         color +
                         " seed from " +
                         source.title +
-                        ". It is available in both parent lists below.",
+                        (experimentId
+                          ? ". Saved for Your investigation."
+                          : ". It is available in both parent lists below."),
                     );
                   }}
                 >
@@ -132,7 +139,7 @@ export function SeedCollection({
         guarantee the same genes. Use offspring evidence to investigate what a
         seed carries.
       </p>
-      <details class="breeding-ideas">
+      {!experimentId && <details class="breeding-ideas">
         <summary>Ideas to explore</summary>
         <ul>
           <li>What happens when two offspring become parents?</li>
@@ -148,7 +155,7 @@ export function SeedCollection({
           Save a child from your experiment and keep breeding. Each new
           generation joins this collection.
         </p>
-      </details>
+      </details>}
     </details>
   );
 }

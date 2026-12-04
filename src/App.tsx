@@ -580,25 +580,6 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
             ) : (
               panel(crossId)
             )}
-            {[3, 4].includes(s.step) && !checkpointActive && (
-              <div class="continue-row">
-                <button
-                  class="button primary"
-                  data-testid="next-checkpoint"
-                  disabled={observed < 100}
-                  onClick={startCheckpoint}
-                >
-                  {s.step === 3
-                    ? "Next: keep or revise your model"
-                    : "Next: explain the starting peas"}
-                </button>
-                <p class="gate-hint" role="status">
-                  {observed < 100
-                    ? `Collect at least 100 offspring first (${observed} collected).`
-                    : "Next, explain your results. Saving seeds is optional; your experiment stays available."}
-                </p>
-              </div>
-            )}
             {observed >= 100 && (s.step === 2 || checkpointActive) && (
               <section
                 class="reflection checkpoint-stage"
@@ -606,6 +587,14 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
                 tabIndex={-1}
                 data-testid="checkpoint-stage"
               >
+                {checkpointActive && (
+                  <SeedCollection
+                    session={s}
+                    onSave={saveSeed}
+                    expanded={false}
+                    experimentId={crossId}
+                  />
+                )}
                 {s.step === 2 && <h2>Compare before you explain.</h2>}
                 {s.step === 2 && answer("cross1")}
                 {s.step === 3 && (

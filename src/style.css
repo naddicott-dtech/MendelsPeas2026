@@ -2445,21 +2445,6 @@ dialog::backdrop {
   margin-top: 0;
   padding-top: 0;
 }
-.checkpoint-handoff {
-  margin: 16px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #edf3e5;
-}
-.checkpoint-handoff p {
-  margin: 0 0 12px;
-}
-.checkpoint-handoff small {
-  display: block;
-  margin-top: 10px;
-  font-size: 14px;
-}
 .evidence-and-task {
   display: grid;
   grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.2fr);
