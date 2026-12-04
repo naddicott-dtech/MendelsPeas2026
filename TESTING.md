@@ -1,5 +1,13 @@
 # Verification and student-facing locator guide
 
+## Honors family, third pairing and RF resume — 2026-12-04
+
+178 tests across nine files and production build pass. New checks compare color+height probabilities at RF 0, 10, 27 and 50 against 25% per category, verify derived counts against actual individual phenotypes, retain a wrong color+height guess, preserve answer gating, and restore optional honors visibility through a session round trip while respecting an explicit close. RF settings change shape+height probabilities without changing the expected color+height distribution.
+
+Manual QA used a synthetic DEV-only `?checkpointStudy=honors&trial=checkpoint-honors-family-1204` session. It supplies completed core work solely to inspect the honors UI; it is not a novice-learning trial. Followed P founders → F1 contributions → same F1 × tester, then opened the actual prediction. Fixed step changes leaving the diagram above the viewport. Verified three same-sample tables after 510 offspring; committed a deliberately wrong color+height choice, saw the answer only afterward, then revised and unlocked RF. At RF25, collected500, entered recombinant counts54+70 and denominator500, left percentage blank, and reloaded. Resume restored the inputs in the RF stage, with Build my report disabled. Entering24.8 and checking produced matching-data feedback without navigating away. Optional report-panel persistence was covered by state regression checks; it was not a second end-to-end optional-route UI trial. No user session was changed.
+
+Screenshots: [F1 contributions](docs/qa/honors-family-f1.png), [test-cross family](docs/qa/honors-family-testcross.png), [all three pairings before committing](docs/qa/honors-three-pairings.png), [RF after resume/check](docs/qa/honors-rf-resumed.png). Actual inspected viewport1280×720; responsive CSS stacks comparison tables below760px but no narrow-window browser trial was performed in this pass. These are interface checks, not evidence of human comprehension. Existing historical study logs remain unchanged.
+
 Updated 2026-12-03. All browser trial answers were synthetic; no student records were used.
 
 ## Automated checks

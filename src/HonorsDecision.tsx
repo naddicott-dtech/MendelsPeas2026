@@ -1,4 +1,4 @@
-import { aggregateCounts } from "./genetics";
+import { aggregateCounts, colorHeightCounts } from "./genetics";
 import { Help, TextAnswer } from "./Widgets";
 import { type Session } from "./state";
 import { canCommitHonors, canReviewHonors, commitHonors, finishHonorsReview, honorsReady, pairNames } from "./honorsInquiry";
@@ -15,19 +15,21 @@ export function HonorsDecision({ session: s, setSession, setNote, onContinue }: 
   const ready = honorsReady(s);
   const originalHeight = counts.shapeHeight["round-tall"] + counts.shapeHeight["wrinkled-short"];
   const colorShares = Object.values(counts.shapeColor).map(n => 100 * n / counts.total);
+  const colorHeight = colorHeightCounts(counts);
+  const colorHeightShares = Object.values(colorHeight).map(n => 100 * n / counts.total);
   const choose = (id: string, label: string) => <label class="field" for={id}>
     <span>{label}</span>
     <select id={id} data-testid={id} value={s.notes[id] ?? ""} onChange={ev => setNote(id, ev.currentTarget.value)}>
       <option value="">Choose a pairing…</option>
-      {Object.entries(pairNames).map(([value, name]) => <option value={value}>{name}</option>)}
+      {Object.entries(pairNames).filter(([value]) => value !== "both").map(([value, name]) => <option value={value}>{name}</option>)}
     </select>
   </label>;
   return <section class="reflection honors-decision" data-testid="honors-decision">
     <h2 id="honors-decision-heading" tabIndex={-1}>Which trait pairing looks linked?</h2>
     <p>Testcross: <strong>hybrid round yellow tall × wrinkled green short tester</strong>.
-      Both tables describe the same {counts.total} offspring{decision ? " recorded with your first choice" : ""}.</p>
+      All three tables describe the same {counts.total} offspring{decision ? " recorded with your first choice" : ""}.</p>
     <div class="honors-evidence">
-      {([ ["Shape + color", counts.shapeColor], ["Shape + height", counts.shapeHeight] ] as const).map(([label, rows]) => <table>
+      {([ ["Shape + color", counts.shapeColor], ["Shape + height", counts.shapeHeight], ["Color + height", colorHeight] ] as const).map(([label, rows]) => <table>
         <caption>{label}</caption>
         <thead><tr><th scope="col">Appearance</th><th scope="col">Count</th><th scope="col">%</th></tr></thead>
         <tbody>{Object.entries(rows).map(([key, count]) => <tr>
@@ -38,11 +40,11 @@ export function HonorsDecision({ session: s, setSession, setNote, onContinue }: 
     {!decision ? <>
       <details class="honors-clue"><summary>What pattern should I look for?</summary>
         <p>In this testcross, independently assorted genes predict four combinations in roughly equal numbers. Linked genes are close enough on one chromosome that the original combinations tend to travel together more often. Crossing over can still produce other combinations.</p>
-        <p>The hybrid’s original parents were round yellow tall and wrinkled green short. Compare both tables: which pairing favors those original combinations?</p>
+        <p>The hybrid’s original parents were round yellow tall and wrinkled green short. Compare all three tables: which pairing favors those original combinations?</p>
         <p>The tester contributes recessive alleles, so each offspring’s appearance lets you infer which versions the hybrid passed on.</p>
       </details>
       {choose("honorsPair", "My first choice: which pairing is linked?")}
-      <TextAnswer id="honorsEvidence" label="Use both tables to explain your choice. Which combinations are common, and which are rare?" value={s.notes.honorsEvidence ?? ""} onChange={v => setNote("honorsEvidence", v)} />
+      <TextAnswer id="honorsEvidence" label="Compare the three pairings to explain your choice. Which combinations are common, and which are rare?" value={s.notes.honorsEvidence ?? ""} onChange={v => setNote("honorsEvidence", v)} />
       <p class="hint">Commit your choice to see the explanation. Your first idea stays in your report; you can revise it next.</p>
       <button class="button primary" data-testid="commit-honors" disabled={!canCommitHonors(s)} onClick={() => setSession(commitHonors)}>Record my choice & compare</button>
     </> : <>
@@ -50,6 +52,7 @@ export function HonorsDecision({ session: s, setSession, setNote, onContinue }: 
       <section class="honors-explanation" data-testid="honors-explanation">
         <h3 id="honors-explanation-heading" tabIndex={-1}>In this model, shape + height are linked.</h3>
         <p>Your recorded sample: <strong>{originalHeight}/{counts.total}</strong> offspring are round + tall or wrinkled + short, the original height combinations. The four shape + color groups each make up <strong>{Math.min(...colorShares).toFixed(1)}–{Math.max(...colorShares).toFixed(1)}%</strong>.</p>
+        <p>Color + height also assort independently in this model. Those four groups each make up <strong>{Math.min(...colorHeightShares).toFixed(1)}–{Math.max(...colorHeightShares).toFixed(1)}%</strong> of your recorded sample. Color is independent of each of the other two traits.</p>
         <p>Linkage favors the original combinations. Independent assortment predicts four equal shares in this testcross. These are expected patterns; a random sample need not match them exactly.</p>
         <p>The tester supplies only recessive versions. Its contribution does not mask the hybrid’s alleles, so the offspring reveal what the hybrid passed on. This is why we use a testcross to compare the pairings.</p>
         <Help topic="linkage" label="See chromosomes and crossing over" />

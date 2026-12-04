@@ -58,6 +58,7 @@ export interface Phenotype {
 }
 export type ShapeColorBin = `${Shape}-${Color}`;
 export type ShapeHeightBin = `${Shape}-${Height}`;
+export type ColorHeightBin = `${Color}-${Height}`;
 export type JointBin = `${Shape}-${Color}-${Height}`;
 export interface Counts {
   total: number;
@@ -289,6 +290,16 @@ export function seedLabel(seed: Seed, includeHeight = false): string {
   return `${includeHeight ? `${p.height}, ` : ""}${p.shape}, ${p.color} pea`;
 }
 export const labelSeed = seedLabel;
+
+/** Derive the third pairing from the same sample, including older saved counts. */
+export function colorHeightCounts(counts: Pick<Counts, "joint">): Record<ColorHeightBin, number> {
+  return {
+    "yellow-tall": counts.joint["round-yellow-tall"] + counts.joint["wrinkled-yellow-tall"],
+    "yellow-short": counts.joint["round-yellow-short"] + counts.joint["wrinkled-yellow-short"],
+    "green-tall": counts.joint["round-green-tall"] + counts.joint["wrinkled-green-tall"],
+    "green-short": counts.joint["round-green-short"] + counts.joint["wrinkled-green-short"],
+  };
+}
 
 function emptyCounts(): Counts {
   return {

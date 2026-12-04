@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   aggregateCounts,
+  colorHeightCounts,
   combineGametes,
   enumerateGametes,
   expectedDistribution,
@@ -33,6 +34,25 @@ const heterozygote = () =>
   });
 const tester = () =>
   makeSeed({ id: "tester", shape: [0, 0], color: [0, 0], height: [0, 0] });
+
+it("color + height stays independent across RF settings while shape + height changes", () => {
+  for (const rf of [0, 10, 27, 50]) {
+    const expected = expectedDistribution(heterozygote(), tester(), { linked: true, rf });
+    const thirdPair = colorHeightCounts(expected);
+    for (const share of Object.values(thirdPair)) expect(share).toBeCloseTo(.25);
+    expect(expected.shapeHeight["round-short"]).toBeCloseTo(rf / 200);
+    const offspring = sampleCross(heterozygote(), tester(), 137, { linked: true, rf, rng: seededRng(71) });
+    const counts = aggregateCounts(offspring);
+    const derived = colorHeightCounts(JSON.parse(JSON.stringify(counts)));
+    for (const [label, count] of Object.entries(derived)) {
+      expect(count).toBe(offspring.filter(seed => {
+        const p = phenotype(seed);
+        return `${p.color}-${p.height}` === label;
+      }).length);
+    }
+    expect(Object.values(derived).reduce((a, b) => a + b, 0)).toBe(137);
+  }
+});
 function recessiveProbability(a: AllelePair, b: AllelePair): number {
   return (
     (a.filter((allele) => allele === 0).length *

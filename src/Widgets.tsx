@@ -3,7 +3,7 @@ import { availableSeeds, originGroupForCross } from "./seedOrigins";
 import { nextGardenAction } from "./gardenActions";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
-import { aggregateCounts, phenotype, type Seed } from "./genetics";
+import { aggregateCounts, colorHeightCounts, phenotype, type Seed } from "./genetics";
 import { Garden, Pea } from "./Garden";
 import { Lineage, CrossOrigin } from "./Lineage";
 import {
@@ -692,15 +692,17 @@ function TraitResults({
   );
 }
 export function Results({ experiment: e }: { experiment: Experiment }) {
-  const [pair, setPair] = useState<"color" | "height">("color");
+  const [pair, setPair] = useState<"color" | "height" | "color-height">("color");
   const c = aggregateCounts(e.offspring);
   if (!c.total) return null;
   const rows = Object.entries(
-    e.linked && pair === "height" ? c.shapeHeight : c.shapeColor,
+    e.linked && pair === "color-height" ? colorHeightCounts(c)
+      : e.linked && pair === "height" ? c.shapeHeight : c.shapeColor,
   );
   const first = aggregateCounts(e.offspring.slice(0, 10)),
     early =
-      e.linked && pair === "height" ? first.shapeHeight : first.shapeColor;
+      e.linked && pair === "color-height" ? colorHeightCounts(first)
+        : e.linked && pair === "height" ? first.shapeHeight : first.shapeColor;
   const compare = c.total >= 100;
   const combinationTable = (
     <table data-testid="offspring-counts">
@@ -767,6 +769,12 @@ export function Results({ experiment: e }: { experiment: Experiment }) {
               onClick={() => setPair("height")}
             >
               Shape + height
+            </button>
+            <button
+              aria-pressed={pair === "color-height"}
+              onClick={() => setPair("color-height")}
+            >
+              Color + height
             </button>
           </div>
         </>

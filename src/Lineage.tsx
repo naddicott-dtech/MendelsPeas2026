@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { phenotype, type Seed } from "./genetics";
+import { makeHonorsFounders, phenotype, type Seed } from "./genetics";
 import { Pea } from "./Garden";
 import { Modal } from "./Widgets";
 import { coreSeeds, type Experiment, type Session } from "./state";
@@ -21,10 +21,12 @@ export function Lineage({
   const [open, setOpen] = useState(false),
     [cross, setCross] = useState(experiment.id);
   const e = session.experiments[cross] ?? experiment;
-  const label = (p: Seed) => phenotype(p).shape + " " + phenotype(p).color;
+  const label = (p: Seed) => phenotype(p).shape + " " + phenotype(p).color +
+    (e.linked ? " · " + phenotype(p).height : "");
   const known = new Map(
     [
       ...coreSeeds(),
+      ...(e.linked ? makeHonorsFounders() : []),
       ...Object.values(session.experiments).flatMap((x) => [
         ...x.parents,
         ...x.offspring,

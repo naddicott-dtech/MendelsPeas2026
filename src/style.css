@@ -2645,7 +2645,7 @@ dialog::backdrop {
 .saved-stock > summary { font-size:15px; font-weight:650; }
 
 /* Two readings of the same testcross stay beside the linkage decision. */
-.honors-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.honors-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
 .honors-evidence table { font-size: .9rem; margin: 0; }
 .honors-evidence caption { text-align: left; font-weight: 700; padding: .5rem 0; }
 .honors-evidence th, .honors-evidence td { padding: .55rem .35rem; }
@@ -2654,7 +2654,48 @@ dialog::backdrop {
 .recorded-honors-choice { padding: 1rem; background: #edf2e5; border-radius: .6rem; }
 .recorded-honors-choice p { margin-bottom: 0; }
 .honors-explanation { margin: 1.5rem 0; }
-@media (max-width: 520px) { .honors-evidence { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .honors-evidence { grid-template-columns: 1fr; } }
+
+.honors-family { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: #f4f7ee; }
+.honors-family > summary { font-weight: 700; cursor: pointer; }
+.family-steps { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+.family-steps button { padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: #fffef8; color: #345542; font: inherit; }
+.family-steps [aria-current="step"] { background: #285b43; color: white; }
+.family-steps button:disabled { opacity: .55; }
+.family-cross { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; }
+.family-parent { text-align: center; background: #fffef9; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.family-parent h4 { margin: 0 0 .4rem; }
+.family-parent p { margin: .7rem 0 0; font-size: .9rem; }
+.family-parent > strong { display: block; text-transform: capitalize; }
+.family-appearance { display: flex; align-items: flex-end; justify-content: center; gap: .6rem; }
+.family-appearance > svg:last-child { margin-bottom: 1rem; }
+.family-plant { width: 100px; height: 167px; }
+.family-cross-symbol { font-size: 2rem; }
+.family-copies { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 250px; margin: .5rem auto 0; }
+.family-copies small { display: block; }
+.family-copies svg { display: block; width: 100%; max-height: 64px; }
+.family-copies text { font: 700 25px system-ui; text-anchor: middle; fill: #284b36; text-transform: none; }
+.family-contributions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+.family-contributions > div { display: grid; justify-items: center; gap: .35rem; }
+.family-contributions > div > span:last-child { font-size: 2rem; line-height: 1; }
+.family-child { max-width: 420px; margin: 0 auto; }
+.family-descendants { display: grid; justify-items: center; gap: .2rem; padding-top: .6rem; }
+.family-descendants > span { font-size: 1.8rem; }
+.family-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.family-step { outline: none; scroll-margin-top: 20px; }
+.honors-workspace { outline: none; scroll-margin-top: 20px; }
+@media (max-width: 540px) {
+  .honors-family { padding: .8rem; }
+  .family-cross { gap: .35rem; }
+  .family-parent { padding: .5rem; }
+  .family-parent h4, .family-parent > strong { font-size: .85rem; }
+  .family-parent p { font-size: .8rem; }
+  .family-plant { width: 65px; height: 108px; }
+  .family-appearance { gap: 0; }
+  .family-appearance > svg:last-child { width: 34px; height: 34px; }
+  .family-copies { gap: .1rem; }
+  .family-copies small { font-size: .65rem; }
+}
 
 .field-feedback { display: block; color: #71521c; background: #faf3df; padding: .65rem .8rem; border-left: 3px solid #b69145; font-size: .9rem; line-height: 1.5; }
 .field textarea[aria-invalid="true"] { border-color: #b69145; }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { canCommitHonors, commitHonors, finishHonorsReview, honorsReady } from "../src/honorsInquiry";
+import { canCommitHonors, commitHonors, finishHonorsReview, honorsExplorationVisible, honorsReady } from "../src/honorsInquiry";
 import { getExperiment, harvest, newSession, reportText, type Session } from "../src/state";
 import { HonorsDecision } from "../src/HonorsDecision";
 function fixture(n = 100): Session {
@@ -20,6 +20,24 @@ function text(value: any): string {
   return text(value.props?.children);
 }
 describe("honors evidence before answer", () => {
+  it("resumes unfinished optional honors after reload and respects an explicit close", () => {
+    const s = fixture();
+    s.route = "regular";
+    s.notes.rfCount1 = "67";
+    s.notes.rfCount2 = "72";
+    s.notes.rfTotal = "510";
+    const restored: Session = JSON.parse(JSON.stringify(s));
+    expect(honorsExplorationVisible(restored)).toBe(true);
+    restored.honorsExplorationOpen = false;
+    expect(honorsExplorationVisible(restored)).toBe(false);
+    restored.honorsExplorationOpen = true;
+    restored.notes.rfResult = "27.3";
+    expect(honorsExplorationVisible(JSON.parse(JSON.stringify(restored)))).toBe(true);
+    const reviewed = commitHonors(s);
+    reviewed.notes.honorsFinalPair = "shape-height";
+    reviewed.notes.honorsReview = "The original shape and height combinations dominate; the recessive tester reveals what the hybrid passed.";
+    expect(reportText(finishHonorsReview(reviewed))).toContain("RF calculation not yet entered");
+  });
   it("requires a sample, explicit choice, and evidence before revealing", () => {
     const s = fixture(10);
     expect(commitHonors(s)).toBe(s);
@@ -42,6 +60,15 @@ describe("honors evidence before answer", () => {
     expect(later.honorsDecision).toBe(s.honorsDecision);
     expect(later.honorsDecision?.counts.total).toBe(100);
     expect(later.experiments["honors-observe"].offspring.length).toBe(600);
+  });
+  it("accepts and preserves a color + height guess without unlocking the answer-dependent RF step", () => {
+    const initial = fixture();
+    initial.notes.honorsPair = "color-height";
+    const s = commitHonors(initial);
+    expect(s.honorsDecision?.pair).toBe("color-height");
+    expect(honorsReady(s)).toBe(false);
+    expect(reportText(s)).toContain("First recorded choice: Color + height");
+    expect(reportText(s)).toContain("Color + height (from the same recorded sample)");
   });
   it("unlocks RF only after a supported final pairing and explanation", () => {
     let s = commitHonors(fixture());
@@ -88,6 +115,8 @@ describe("honors evidence before answer", () => {
     const rendered = text(HonorsDecision({session:s, setSession:()=>{}, setNote:()=>{}, onContinue:()=>{}}));
     expect(rendered).toContain("Shape + color");
     expect(rendered).toContain("Shape + height");
+    expect(rendered).toContain("Color + height");
+    expect(rendered).not.toContain("Color + height also assort independently");
     expect(rendered).not.toContain("shape + height are linked");
     expect(rendered).not.toContain("See chromosomes and crossing over");
     expect(rendered).not.toContain("10%");
@@ -103,7 +132,7 @@ describe("honors evidence before answer", () => {
     expect(report).not.toContain("RF WORK");
     s = commitHonors(s);
     report = reportText(s);
-    expect(report).toContain("Explanation shown after committing");
+    expect(report).toContain("Model explanation after committing");
     expect(report).not.toContain("RF setting:");
     s.notes.honorsFinalPair = "shape-height";
     s.notes.honorsReview = "The original height combinations are common and the tester reveals the hybrid's contribution.";

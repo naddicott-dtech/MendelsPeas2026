@@ -36,3 +36,15 @@ export function debriefStudySession(): Session {
   return { ...s, step: 4, maxStep: 4, checkpointViews: { ...s.checkpointViews, 'cross-3': true } };
 }
 export function DebriefStudy() { return <App makeInitialSession={debriefStudySession} />; }
+
+// Development QA starts at honors with explicitly synthetic completed core work.
+export function HonorsStudy() {
+  return <App makeInitialSession={() => {
+    const s = debriefStudySession();
+    const model = { ...emptyPrediction(), shapeDominant: "round", colorDominant: "yellow",
+      leftShape: "RR", leftColor: "Yy", rightShape: "rr", rightColor: "yy" };
+    return { ...s, route: "honors", step: 5, maxStep: 5,
+      debrief: { model, attempts: [{ model, feedback: "Synthetic QA setup" }],
+        explanation: "Synthetic completed core work for honors interface QA.", complete: true } };
+  }} />;
+}

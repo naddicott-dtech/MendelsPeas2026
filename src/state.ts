@@ -3,6 +3,7 @@ import { honorsReady, pairNames, type HonorsDecision } from "./honorsInquiry";
 import type { ModelReview, Debrief } from "./inquiry";
 import {
   aggregateCounts,
+  colorHeightCounts,
   makeCoreStarters,
   makeHonorsFounders,
   phenotype,
@@ -68,6 +69,8 @@ export type Session = {
   modelReview?: ModelReview;
   debrief?: Debrief;
   honorsDecision?: HonorsDecision;
+  honorsFamilySeen?: boolean;
+  honorsExplorationOpen?: boolean;
 };
 export const STORAGE_KEY =
   "mendels-peas-2026-v1" +
@@ -729,7 +732,10 @@ export function reportText(s: Session): string {
       if (e.linked)
         lines.push(
           ...(honorsReady(s) ? [`RF setting: ${e.rf}%`] : []),
-          ...Object.entries(c.shapeHeight).map(([k, v]) => `${k}: ${v}`),
+          "Shape + height",
+          ...Object.entries(c.shapeHeight).map(([k, v]) => `${k}: ${v} (${(100 * v / c.total).toFixed(1)}%)`),
+          "Color + height",
+          ...Object.entries(colorHeightCounts(c)).map(([k, v]) => `${k}: ${v} (${(100 * v / c.total).toFixed(1)}%)`),
         );
       if (e.note) lines.push(`Experiment note: ${e.note}`);
       lines.push("");
@@ -769,10 +775,10 @@ export function reportText(s: Session): string {
       `First recorded choice: ${pairNames[d.pair]}`,
       `Evidence: ${d.reason}`,
       `Sample at decision: ${d.counts.total} offspring`,
-      ...([ ["Shape + color", d.counts.shapeColor], ["Shape + height", d.counts.shapeHeight] ] as const).flatMap(([label, rows]) =>
+      ...([ ["Shape + color", d.counts.shapeColor], ["Shape + height", d.counts.shapeHeight], ["Color + height (from the same recorded sample)", colorHeightCounts(d.counts)] ] as const).flatMap(([label, rows]) =>
         [label, ...Object.entries(rows).map(([key, n]) => `${key}: ${n} (${(100 * n / d.counts.total).toFixed(1)}%)`)]),
       ...(d.priorRfWork ? ["This checkpoint was added after RF work had already begun in this saved investigation."] : []),
-      "Explanation shown after committing: shape + height are linked in this model; shape + color assort independently.",
+      "Model explanation after committing: shape + height are linked; shape + color and color + height assort independently.",
       ...(d.review ? [
         `${d.review.pair === d.pair ? "Kept" : "Revised"} choice: ${pairNames[d.review.pair]}`,
         `Explanation: ${d.review.explanation}`,
@@ -796,6 +802,11 @@ export function reportText(s: Session): string {
   if (honorsReady(s))
     lines.push(
       "RF WORK",
+      ...(s.route === "regular" ? [
+        s.notes.rfResult?.trim()
+          ? "Optional honors exploration; separate from the required Biology investigation."
+          : "Optional honors exploration: RF calculation not yet entered. The required Biology investigation can still be complete.",
+      ] : []),
       `Selected recombinant classes: ${s.notes.rfClasses || "(missing)"}`,
       `Calculation: (${s.notes.rfCount1 || "?"} + ${s.notes.rfCount2 || "?"}) / ${s.notes.rfTotal || "?"} × 100 = ${s.notes.rfResult || "?"}%`,
       `Model note: shape and height are linked by design in this adjustable teaching model; this is not a historical chromosome map.`,

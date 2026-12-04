@@ -4,8 +4,10 @@ import { noteReady, type Session } from "./state";
 export const pairNames = {
   "shape-color": "Shape + color",
   "shape-height": "Shape + height",
-  both: "Both pairings",
-  neither: "Neither pairing",
+  "color-height": "Color + height",
+  multiple: "More than one pairing",
+  neither: "No pairings",
+  both: "Both original pairings (shape + color and shape + height)",
 } as const;
 export type HonorsPair = keyof typeof pairNames;
 export type HonorsDecision = {
@@ -45,4 +47,9 @@ export function finishHonorsReview(s: Session): Session {
 export function honorsReady(s: Session): boolean {
   return s.honorsDecision?.review?.pair === "shape-height" &&
     noteReady(s.honorsDecision.review.explanation);
+}
+
+export function honorsExplorationVisible(s: Session): boolean {
+  return s.honorsExplorationOpen ??
+    (s.route === "regular" && !!s.experiments["honors-observe"] && !s.notes.rfResult?.trim());
 }

@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { HonorsDecision } from "./HonorsDecision";
-import { honorsReady } from "./honorsInquiry";
+import { HonorsFamily } from "./HonorsFamily";
+import { honorsExplorationVisible, honorsReady } from "./honorsInquiry";
 import { SavedSeedPicker } from "./SavedSeedPicker";
 import { availableSeeds } from "./seedOrigins";
 import {
@@ -106,8 +107,10 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
     [history, setHistory] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Saved on this device"),
     [selfTab, setSelfTab] = useState("self-yellow");
-  const [openGarden, setOpenGarden] = useState(false),
-    [showHonors, setShowHonors] = useState(false);
+  const [openGarden, setOpenGarden] = useState(false);
+  const showHonors = honorsExplorationVisible(s);
+  const setShowHonors = (open: boolean) =>
+    setS(prev => ({ ...prev, honorsExplorationOpen: open }));
   const heading = useRef<HTMLHeadingElement>(null);
   const checkpoint = useRef<HTMLElement>(null);
   const completedExperiment = useRef<HTMLDetailsElement>(null);
@@ -1023,6 +1026,9 @@ function Honors({
   const tab = requestedTab === "honors-investigate" && honorsReady(s) ? requestedTab : "honors-observe";
   const e = getExperiment(s, tab),
     observed = (s.experiments["honors-observe"]?.offspring.length ?? 0) >= 100;
+  const familyReady = !!s.honorsFamilySeen || !!s.honorsDecision ||
+    Object.values(s.experiments).some(experiment => experiment.linked && experiment.phase !== "choose");
+  const testcrossStart = useRef<HTMLDivElement>(null);
   const previousCheckpoint = useRef({ observed, decided: !!s.honorsDecision });
   useEffect(() => {
     const previous = previousCheckpoint.current;
@@ -1114,21 +1120,16 @@ function Honors({
     <section class="honors">
       <p class="lead narrow">
         Add one trait: mature plant height. Tall and short plants are compared
-        at the same age. Do shape and height behave like shape and color?
+        at the same age. Compare shape + color, shape + height, and color + height.
       </p>
-      <details class="source-cross">
-        <summary>Where the honors hybrid comes from</summary>
-        <p>
-          We start a separate family: a true-breeding round yellow tall plant
-          crossed with a true-breeding wrinkled green short plant. Their hybrid
-          child is the parent used below.
-        </p>
-        <p>
-          Height uses T for tall and t for short. The hybrid is crossed with a
-          wrinkled green short tester. These are new starting plants; the
-          original garden has not changed.
-        </p>
-      </details>
+      <HonorsFamily ready={familyReady} onReady={() => {
+        setSession(prev => ({ ...prev, honorsFamilySeen: true }));
+        requestAnimationFrame(() => {
+          testcrossStart.current?.focus({ preventScroll: true });
+          testcrossStart.current?.scrollIntoView({ block: "start", behavior: s.reduceMotion ? "instant" : "smooth" });
+        });
+      }} />
+      {familyReady && <div ref={testcrossStart} tabIndex={-1} class="honors-workspace">
       <div class="segmented honors-tabs">
         <button
           aria-pressed={tab === "honors-observe"}
@@ -1306,6 +1307,7 @@ function Honors({
         This is a configured teaching model, not a reconstruction of the
         historical locations of Mendel’s genes.
       </p>
+      </div>}
     </section>
   );
 }

@@ -75,6 +75,13 @@ function Plant({ x, grown, short, planted, seed, pods = [], podOffset = 0, harve
     </g>}
   </g>;
 }
+export function PlantPortrait({ seed }: { seed: Seed }) {
+  const p = phenotype(seed);
+  return <svg class="family-plant" viewBox="0 0 210 350" role="img"
+    aria-label={`${p.height} mature pea plant; its seeds are ${p.shape} and ${p.color}`}>
+    <Plant x={105} seed={seed} grown short={p.height === "short"} planted />
+  </svg>;
+}
 function SceneTarget({ x, y, width, height, action, onAction }: {
   x:number; y:number; width:number; height:number; action:GardenAction; onAction:()=>void;
 }) {
@@ -191,7 +198,7 @@ export function Garden({
             <Pea seed={p} size={38} />
             <span>
               <strong>
-                {phenotype(p).shape} {phenotype(p).color}
+                {phenotype(p).shape} {phenotype(p).color}{e.linked ? ` · ${phenotype(p).height}` : ""}
               </strong>
               <small>{sources[i]}</small>
             </span>
@@ -316,7 +323,9 @@ export function Garden({
         data-testid="phase-description"
       >
         {e.phase === "choose"
-          ? "These are the seeds you will plant. Their genetic information stays hidden."
+          ? e.linked
+            ? "Plant the F1 hybrid and recessive tester from the family diagram. Investigate which allele combinations the F1 passes on."
+            : "These are the seeds you will plant. Their genetic information stays hidden."
           : e.phase === "planted"
             ? "The selected seed is now growing into a parent plant."
             : e.phase === "grown"
