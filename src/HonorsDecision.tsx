@@ -1,3 +1,4 @@
+import { ChromosomeModel } from "./ChromosomeModel";
 import { aggregateCounts, colorHeightCounts } from "./genetics";
 import { Help, TextAnswer } from "./Widgets";
 import { type Session } from "./state";
@@ -60,6 +61,7 @@ export function HonorsDecision({ session: s, setSession, setNote, onContinue }: 
       {ready ? <>
         <p><strong>{decision.pair === decision.review!.pair ? "Kept" : "Revised"} choice: {pairNames[decision.review!.pair]}</strong></p>
         <p>{decision.review!.explanation}</p>
+        <ChromosomeModel rf={s.experiments["honors-observe"]?.rf ?? 10} />
         <button class="button primary" onClick={onContinue}>Investigate a new RF</button>
       </> : <>
         {choose("honorsFinalPair", "After comparing: which pairing will I keep or revise to?")}

@@ -1,3 +1,4 @@
+import type { RFExploration } from "./rfExploration";
 import { traceReport } from "./contributionTrace";
 import { honorsReady, pairNames, type HonorsDecision } from "./honorsInquiry";
 import type { ModelReview, Debrief } from "./inquiry";
@@ -71,6 +72,7 @@ export type Session = {
   honorsDecision?: HonorsDecision;
   honorsFamilySeen?: boolean;
   honorsExplorationOpen?: boolean;
+  rfExploration?: RFExploration;
 };
 export const STORAGE_KEY =
   "mendels-peas-2026-v1" +

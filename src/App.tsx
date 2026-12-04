@@ -1,3 +1,6 @@
+import { RFExplorationPanel } from "./RFExplorationPanel";
+import { requiredHonorsComplete } from "./rfExploration";
+import { ChromosomeModel } from "./ChromosomeModel";
 import type { ComponentChildren } from "preact";
 import { HonorsDecision } from "./HonorsDecision";
 import { HonorsFamily } from "./HonorsFamily";
@@ -80,16 +83,7 @@ function routeDone(s: Session): boolean {
         isDifferent(e, s) &&
         noteReady(e.note || s.notes.custom),
     );
-  return (
-    (s.experiments["honors-investigate"]?.offspring.length ?? 0) >= 500 &&
-    honorsReady(s) &&
-    ["honorsCompare", "honorsMap"].every((k) =>
-      noteReady(s.notes[k]),
-    ) &&
-    ["rfCount1", "rfCount2", "rfTotal", "rfResult", "rfClasses"].every(
-      (k) => !!s.notes[k]?.trim(),
-    )
-  );
+  return requiredHonorsComplete(s);
 }
 function download(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
@@ -709,7 +703,13 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
                       : "Explore honors linkage"}
                   </button>
                 )}
+                {requiredHonorsComplete(s) && <button class="button" aria-expanded={!!s.rfExploration?.open}
+                  onClick={() => setS(prev => ({ ...prev, rfExploration: {
+                    trials: prev.rfExploration?.trials ?? [], selectedId: prev.rfExploration?.selectedId ?? "",
+                    open: !prev.rfExploration?.open,
+                  } }))}>{s.rfExploration?.open ? "Close RF exploration" : "Try another RF"}</button>}
               </div>
+              {requiredHonorsComplete(s) && s.rfExploration?.open && <RFExplorationPanel session={s} setSession={setS} />}
               {openGarden && <CustomGarden session={s} setSession={setS} />}
               {showHonors && (
                 <Honors
@@ -1179,12 +1179,13 @@ function Honors({
           >
             Use this RF
           </button>
+          {rf.trim() && Number.isFinite(Number(rf)) && Number(rf) >= 0 && Number(rf) <= 50 && <><p class="small">Preview for this RF setting:</p><ChromosomeModel rf={Number(rf)} /></>}
         </section>
       )}
       {(tab === "honors-observe" || (s.experiments[tab] && e.rf !== 10)) && (
         <>
           {tab === "honors-investigate" && (
-            <div class="setting-badge">RF setting: {e.rf}%</div>
+            <div><div class="setting-badge">RF setting: {e.rf}%</div>{e.phase !== "choose" && <details><summary>Revisit the F1 trihybrid’s chromosomes</summary><ChromosomeModel rf={e.rf} /></details>}</div>
           )}
           {tab === "honors-observe" && observed ? (
             <details class="completed-experiment">

@@ -825,6 +825,8 @@ export function ExperimentPanel({
   free = false,
   onLineageSeen,
   onReview,
+  predictionChoices,
+  allowSeedSaving = true,
 }: {
   experiment: Experiment;
   onChange: (e: Experiment) => void;
@@ -834,6 +836,8 @@ export function ExperimentPanel({
   free?: boolean;
   onLineageSeen?: () => void;
   onReview?: () => void;
+  predictionChoices?: [string, string][];
+  allowSeedSaving?: boolean;
 }) {
   const [tray, setTray] = useState(false),
     [page, setPage] = useState(0),
@@ -940,7 +944,10 @@ export function ExperimentPanel({
       {!honors && !collected && (
         <PredictionEditor experiment={e} onChange={onChange} />
       )}
-      {honors && e.phase === "choose" && (
+      {honors && e.phase === "choose" && (predictionChoices ? <SelectField
+          id={`${e.id}-prediction`} label="What pattern do you predict in the combinations?"
+          options={predictionChoices} value={e.prediction.reason}
+          onChange={reason => onChange({ ...e, prediction: { ...e.prediction, reason } })} /> :
         <TextAnswer
           id={`${e.id}-prediction`}
           label="What pattern do you predict in the combinations?"
@@ -1075,7 +1082,7 @@ export function ExperimentPanel({
               <Lineage experiment={e} session={s} />
             </div>
           )}
-          <div class="section-heading">
+          {allowSeedSaving && <div class="section-heading">
             <p class="small muted">
               {e.id === "cross-1"
                 ? "One yellow and one green offspring are saved automatically when available."
@@ -1088,8 +1095,8 @@ export function ExperimentPanel({
             >
               {tray ? "Close seed tray" : "Open seed tray"}
             </button>
-          </div>
-          {tray && (
+          </div>}
+          {allowSeedSaving && tray && (
             <section
               aria-label="Individual offspring seed tray"
               class="seed-tray"

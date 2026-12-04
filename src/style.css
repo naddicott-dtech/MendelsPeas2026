@@ -2718,3 +2718,24 @@ dialog::backdrop {
 .trace-feedback { margin-top: 1rem; }
 .trace-example { margin: 1rem 0; }
 @media(max-width: 650px) { .trace-draws { grid-template-columns: 1fr; gap: .6rem; } }
+
+/* The post-discovery trihybrid diagram uses separate homologs, not a single Yy chromosome. */
+.chromosome-model { margin: 1.25rem 0; padding: 1rem 1.25rem; border: 1px solid var(--line, #c9d7c5); border-radius: 16px; background: #f5f8ef; }
+.chromosome-model figcaption { display: grid; gap: .25rem; }
+.chromosome-model figcaption span { font-size: .88rem; }
+.chromosome-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 640px; margin: auto; }
+.chromosome-views h4 { margin: 1rem 0 .25rem; text-align: center; }
+.chromosome-views svg { width: 100%; height: 240px; display: block; }
+.chromosome-views .chromosome-allele { font: 700 24px system-ui, sans-serif; text-transform: none; text-anchor: start; fill: #243f30; }
+.chromosome-origin-key { display: flex; gap: .6rem 1.5rem; flex-wrap: wrap; font-size: .83rem; }
+.chromosome-origin-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.chromosome-origin-key i { display: inline-block; width: 12px; height: 18px; border: 1px solid #4b6856; border-radius: 6px; flex-shrink: 0; }
+.founder-first { background: #e9d6a4; }.founder-second { background: #b7d3c4; }
+.rf-exploration { margin-top: 1.5rem; border-top: 1px solid #c9d7c5; padding-top: 1rem; }
+.rf-trial-setup > input[type="range"] { width: min(100%, 480px); accent-color: #285d43; }
+.rf-optional-check { padding: 1rem; background: #f5f8ef; border-radius: 12px; margin: 1rem 0; }
+.rf-comparison-scroll { overflow-x: auto; }
+.rf-comparison { width: 100%; min-width: 650px; border-collapse: collapse; }
+.rf-comparison th, .rf-comparison td { padding: .65rem; border-bottom: 1px solid #c9d7c5; text-align: left; }
+.rf-comparison small { display: block; }
+@media (max-width: 480px) { .chromosome-views { gap: .2rem; } .chromosome-views h4 { font-size: .85rem; } .chromosome-views svg { height: auto; } .chromosome-model { padding: .75rem; } }
