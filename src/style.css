@@ -2730,7 +2730,7 @@ dialog::backdrop {
 .chromosome-origin-key { display: flex; gap: .6rem 1.5rem; flex-wrap: wrap; font-size: .83rem; }
 .chromosome-origin-key span { display: inline-flex; align-items: center; gap: .4rem; }
 .chromosome-origin-key i { display: inline-block; width: 12px; height: 18px; border: 1px solid #4b6856; border-radius: 6px; flex-shrink: 0; }
-.founder-first { background: #e9d6a4; }.founder-second { background: #b7d3c4; }
+.founder-first { background: #f0cc6b; }.founder-second { background: #397474; }
 .rf-exploration { margin-top: 1.5rem; border-top: 1px solid #c9d7c5; padding-top: 1rem; }
 .rf-trial-setup > input[type="range"] { width: min(100%, 480px); accent-color: #285d43; }
 .rf-optional-check { padding: 1rem; background: #f5f8ef; border-radius: 12px; margin: 1rem 0; }
@@ -2739,3 +2739,47 @@ dialog::backdrop {
 .rf-comparison th, .rf-comparison td { padding: .65rem; border-bottom: 1px solid #c9d7c5; text-align: left; }
 .rf-comparison small { display: block; }
 @media (max-width: 480px) { .chromosome-views { gap: .2rem; } .chromosome-views h4 { font-size: .85rem; } .chromosome-views svg { height: auto; } .chromosome-model { padding: .75rem; } }
+
+.recombinant-example { margin-top: 1rem; border-top: 1px solid #c9d7c5; padding-top: .7rem; }
+.recombinant-example > summary { font-weight: 700; cursor: pointer; }
+.recombinant-steps { display: flex; gap: .4rem; margin-top: 1rem; }
+.recombinant-steps button { flex: 1; border: 1px solid #a9bba3; border-radius: 8px; padding: .5rem; background: #fffdf4; color: #345643; font: inherit; font-size: .88rem; cursor: pointer; }
+.recombinant-steps [aria-current="step"] { background: #285d43; color: white; }
+.recombinant-scene { max-width: 760px; min-height: 285px; margin: auto; }
+.recombinant-scene h4 { margin: .8rem 0 .4rem; }
+.recombinant-scene p { margin: .55rem 0; }
+.recombinant-scene svg text { font: 700 23px system-ui, sans-serif; text-transform: none; text-anchor: start; fill: #345643; }
+.recombinant-gamete-layout { display: grid; grid-template-columns: minmax(130px, 235px) 1fr; gap: 1rem; align-items: center; }
+.recombinant-pollen { display: block; width: 100%; }
+.recombinant-letters { font-size: 1.2rem; white-space: nowrap; }
+.recombinant-fertilization { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: .7rem; align-items: center; }
+.recombinant-fertilization table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.recombinant-fertilization th, .recombinant-fertilization td { padding: .4rem .2rem; text-align: center; border-bottom: 1px solid #d6dfcd; text-transform: none; }
+.recombinant-fertilization thead th { font-size: .8rem; background: none; }
+.recombinant-fertilization tbody th { font-size: .85rem; font-weight: 500; }
+.recombinant-fertilization .allele-token { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; }
+
+.seed-alleles { display: inline-grid; grid-template-columns: 1fr 1fr; align-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #8c9e86; overflow: hidden; font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+.seed-alleles span { height: 100%; display: grid; place-items: center; }
+.seed-alleles span + span { border-left: 1px solid #fff; }
+.recombinant-outcome { display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .85rem; text-align: center; position: relative; }
+.recombinant-result-arrow { position: absolute; left: -10px; top: 25px; font-size: 1.5rem; }
+.recombinant-next { display: flex; justify-content: space-between; gap: .6rem; align-items: center; margin-top: .7rem; }
+.recombinant-frequency { margin-bottom: 0; }
+@media (max-width: 560px) {
+  .recombinant-fertilization { grid-template-columns: 1fr; }
+  .recombinant-outcome { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .recombinant-result-arrow { display: none; }
+  .recombinant-gamete-layout { grid-template-columns: 120px 1fr; gap: .5rem; }
+  .recombinant-next { flex-wrap: wrap; }
+}
+
+.recombinant-possibilities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; max-width: 560px; margin: .6rem auto; }
+.recombinant-possibility { text-align: center; border: 1px solid transparent; border-radius: 10px; padding: .3rem; display: flex; flex-direction: column; align-items: center; }
+.recombinant-possibility svg { width: 100%; max-width: 100px; }
+.recombinant-possibility span { font-size: .8rem; }
+.recombinant-possibility small { font-size: .75rem; }
+.recombinant-possibility.followed { border-color: #668261; background: #eaf0df; }
+@media (max-width: 480px) { .recombinant-possibilities { gap: .1rem; } .recombinant-possibility { padding: .1rem; } .recombinant-possibility span { font-size: .67rem; } .recombinant-possibility small { font-size: .65rem; } }
+
+.chromosome-interval-note { text-align: center; line-height: 1.4; margin: .25rem 0 .5rem; }
