@@ -1,0 +1,61 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation":
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report":
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Honors · Report
+  - heading "The story your evidence tells." [active] [level=1]
+  - heading "Your model and checks are recorded." [level=2]
+  - paragraph:
+    - text: "Original round yellow:"
+    - strong: RRYy
+    - text: ". Original wrinkled green:"
+    - strong: rryy
+    - text: .
+  - paragraph: Synthetic completed core work for honors interface QA.
+  - paragraph: Your earlier guesses and revisions remain in your report.
+  - generic: Your record of the investigation
+  - heading "Your report is ready." [level=2]
+  - paragraph: Includes your first predictions, actual counts, parent sources, and explanations. Your initial guesses, keep/revise decision, and submitted starter models remain visible alongside your final explanation.
+  - button "Copy report"
+  - button "Download text file"
+  - button "Read report"
+  - status
+  - generic: Optional · keep exploring
+  - heading "The garden is still yours." [level=2]
+  - paragraph: Keep your saved offspring, engineer a new cross, or explore another generation. Your required experiment records stay intact.
+  - button "Open the breeding garden"
+  - button "Try another RF"
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

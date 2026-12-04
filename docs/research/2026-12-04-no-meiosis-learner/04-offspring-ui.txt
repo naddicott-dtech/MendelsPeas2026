@@ -1,0 +1,50 @@
+Browser tab: 18, Title: "Report · Mendel’s garden", URL: "http://127.0.0.1:5173/?checkpointStudy=rf&trial=checkpoint-no-meiosis-1204".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 205-206, 211-215
+~							207 container 3. Add the tester’s egg to make a seed. One allele per gene from each gamete becomes two per gene in the seed round green pea Round, green seed Grows into a short plant Rr · yy · tt The tester always adds r · y · t. Rr makes the seed round; tt makes the plant short. Count this offspring in round + short—one of the two recombinant groups.
+~								208 heading 3. Add the tester’s egg to make a seed., Value: 4
+~									209 text 3. Add the tester’s egg to make a seed.
+~								210 table One allele per gene from each gamete becomes two per gene in the seed
++									211 row
++										212 cell
++											213 text Gene
++										214 cell
++											215 text F1 pollen
++										216 cell
++											217 text Tester egg
++										218 cell
++											219 text New seed
++									220 row
++										221 cell
++											222 text Shape
++										223 cell
++											224 text R
++										225 cell
++											226 text r
++										227 cell
++											228 container Rr
++									229 row
++										230 cell
++											231 text Color
++										232 cell
++											233 text y
++										234 cell
++											235 text y
++										236 cell
++											237 container yy
++									238 row
++										239 cell
++											240 text Height
++										241 cell
++											242 text t
++										243 cell
++											244 text t
++										245 cell
++											246 container tt
++								247 container
++									248 image round green pea
++									249 text Round, green seed Grows into a short plant Rr · yy · tt
++								250 container
++									251 text The tester always adds  r · y · t . Rr makes the seed round; tt makes the plant short. Count this offspring in  round + short —one of the two recombinant groups.
+~							204 text Illustration only · adds no offspring to your results. RF 1% counts BOTH recombinant combinations (Rt and rT) together. This example follows just one Rt gamete with y; it is not the outcome of every fertilization.
+The focused UI element is 207 container 3. Add the tester’s egg to make a seed. One allele per gene from each gamete becomes two per gene in the seed round green pea Round, green seed Grows into a short plant Rr · yy · tt The tester always adds r · y · t. Rr makes the seed round; tt makes the plant short. Count this offspring in round + short—one of the two recombinant groups.

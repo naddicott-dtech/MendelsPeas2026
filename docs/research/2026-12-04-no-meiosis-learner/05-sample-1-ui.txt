@@ -1,0 +1,330 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation":
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report":
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Honors · Report
+  - heading "The story your evidence tells." [level=1]
+  - heading "Your model and checks are recorded." [level=2]
+  - paragraph:
+    - text: "Original round yellow:"
+    - strong: RRYy
+    - text: ". Original wrinkled green:"
+    - strong: rryy
+    - text: .
+  - paragraph: Synthetic completed core work for honors interface QA.
+  - paragraph: Your earlier guesses and revisions remain in your report.
+  - generic: Your record of the investigation
+  - heading "Your report is ready." [level=2]
+  - paragraph: Includes your first predictions, actual counts, parent sources, and explanations. Your initial guesses, keep/revise decision, and submitted starter models remain visible alongside your final explanation.
+  - button "Copy report"
+  - button "Download text file"
+  - button "Read report"
+  - status
+  - generic: Optional · keep exploring
+  - heading "The garden is still yours." [level=2]
+  - paragraph: Keep your saved offspring, engineer a new cross, or explore another generation. Your required experiment records stay intact.
+  - button "Open the breeding garden"
+  - button "Close RF exploration" [expanded]
+  - region "Optional RF experiments":
+    - heading "Try another RF" [level=2]
+    - paragraph: Same F1 trihybrid × recessive tester, with a new RF setting and a fresh sample. Your required experiment and report stay as they are. No extra writing is needed.
+    - button "Set up another RF"
+    - heading "Optional RF experiment 1 · RF 1%" [level=3]
+    - generic "See this experiment’s trihybrid chromosomes"
+    - generic: Optional RF experiment 1
+    - 'button "Help: Follow the seed"':
+      - generic: "?"
+      - text: Follow the seed
+    - generic "Where these parents came from":
+      - img "round yellow pea"
+      - strong: round yellow · tall
+      - generic: Hybrid from the honors source cross
+      - img "wrinkled green pea"
+      - strong: wrinkled green · short
+      - generic: "Honors tester: wrinkled green, short"
+    - 'group "Two parent plants: Hybrid from the honors source cross and Honors tester: wrinkled green, short. harvested."':
+      - generic: "1"
+      - generic: "2"
+      - generic: "3"
+      - generic: "4"
+      - generic: "5"
+      - generic: Pollen parent
+      - generic: Egg parent · grows the pods
+      - generic: Pod 1 · opened
+      - generic: Mature seeds
+      - button "Collect and grow 500"
+    - strong: Collect and grow 500
+    - generic: Or click the pod-bearing plant to grow and harvest again.
+    - strong: From this plant to your tray.
+    - text: Actual peas from this harvest, shown inside opened pods.
+    - button "Previous harvested pods" [disabled]: Previous pods
+    - generic: Pods 1–5 of 100 · grown over time
+    - button "Next harvested pods": Next pods
+    - generic: Five seeds per illustrated pod; real pods can vary.
+    - text: ↓
+    - strong: 500 offspring collected
+    - generic: 510 total in this experiment
+    - generic "Actual offspring in this harvest":
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "round green pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "round green pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled green pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "round yellow pea"
+      - img "round green pea"
+      - img "round green pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled green pea"
+      - img "round green pea"
+      - img "round green pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "wrinkled green pea"
+      - img "round green pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "wrinkled green pea"
+      - img "round green pea"
+      - img "round green pea"
+      - img "round yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled green pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "round yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "round yellow pea"
+      - img "round yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "round yellow pea"
+      - img "round yellow pea"
+      - img "wrinkled green pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "round green pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "round yellow pea"
+      - img "round yellow pea"
+      - img "round green pea"
+      - img "wrinkled green pea"
+      - img "round yellow pea"
+      - img "round green pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled yellow pea"
+      - img "wrinkled yellow pea"
+      - img "round green pea"
+      - img "wrinkled yellow pea"
+    - paragraph: Showing the first 100 of 500 actual offspring in this batch. The table counts all of them.
+    - button "These are the same offspring, now counted below. See their counts below":
+      - generic: These are the same offspring, now counted below.
+      - strong: See their counts below ↓
+    - heading "510 offspring" [level=3]
+    - 'button "Help: Why not exact ratios?"':
+      - generic: "?"
+      - text: Why not exact ratios?
+    - paragraph: Offspring have been grown to maturity so height can be observed.
+    - group "Compare pairs of traits":
+      - button "Shape + color"
+      - button "Shape + height" [active] [pressed]
+      - button "Color + height"
+    - paragraph:
+      - text: Compare your
+      - strong: first 10
+      - text: with
+      - strong: all 510
+      - text: . The larger sample includes those first ten.
+    - table "Observed offspring counts and percentages compared with the first ten":
+      - caption: Observed offspring counts and percentages compared with the first ten
+      - rowgroup:
+        - row "Appearance First 10 Count / 510 Percent now":
+          - columnheader "Appearance"
+          - columnheader "First 10"
+          - columnheader "Count / 510"
+          - columnheader "Percent now"
+      - rowgroup:
+        - row "round + tall 3/10 30% 250 49.0%":
+          - rowheader "round + tall": round + tall
+          - cell "3/10 30%":
+            - text: 3/10
+            - generic: 30%
+          - cell "250"
+          - cell "49.0%"
+        - row "round + short 0/10 0% 5 1.0%":
+          - rowheader "round + short": round + short
+          - cell "0/10 0%":
+            - text: 0/10
+            - generic: 0%
+          - cell "5"
+          - cell "1.0%"
+        - row "wrinkled + tall 0/10 0% 0 0.0%":
+          - rowheader "wrinkled + tall": wrinkled + tall
+          - cell "0/10 0%":
+            - text: 0/10
+            - generic: 0%
+          - cell "0"
+          - cell "0.0%"
+        - row "wrinkled + short 7/10 70% 255 50.0%":
+          - rowheader "wrinkled + short": wrinkled + short
+          - cell "7/10 70%":
+            - text: 7/10
+            - generic: 70%
+          - cell "255"
+          - cell "50.0%"
+    - generic: The harvested peas are the offspring. Planting one makes it a parent in the next cross.
+    - button "Collect 10 more"
+    - button "Collect and grow 500"
+    - button "Replay fertilization"
+    - button "Trace parentage"
+    - heading "Check an RF estimate · optional" [level=3]
+    - paragraph: "Recombinants: 5 round + short and 0 wrinkled + tall. Total: 510 offspring."
+    - paragraph: Add the two recombinant counts, divide by all offspring, then multiply by 100.
+    - generic: My calculated RF (%)
+    - spinbutton "My calculated RF (%)"
+    - button "Check this estimate" [disabled]
+    - heading "Compare your experiments" [level=3]
+    - paragraph: All four groups share the same total. Larger samples usually give a more stable estimate.
+    - region "RF experiment comparison":
+      - table:
+        - rowgroup:
+          - row "Experiment RF setting Offspring round + tall round + short wrinkled + tall wrinkled + short":
+            - columnheader "Experiment"
+            - columnheader "RF setting"
+            - columnheader "Offspring"
+            - columnheader "round + tall"
+            - columnheader "round + short"
+            - columnheader "wrinkled + tall"
+            - columnheader "wrinkled + short"
+        - rowgroup:
+          - row "First testcross 10% 500 45.2% 226/500 4.4% 22/500 4.8% 24/500 45.6% 228/500":
+            - rowheader "First testcross"
+            - cell "10%"
+            - cell "500"
+            - cell "45.2% 226/500":
+              - text: 45.2%
+              - generic: 226/500
+            - cell "4.4% 22/500":
+              - text: 4.4%
+              - generic: 22/500
+            - cell "4.8% 24/500":
+              - text: 4.8%
+              - generic: 24/500
+            - cell "45.6% 228/500":
+              - text: 45.6%
+              - generic: 228/500
+          - row "Required RF experiment 17% 500 39.2% 196/500 8.2% 41/500 10.2% 51/500 42.4% 212/500":
+            - rowheader "Required RF experiment"
+            - cell "17%"
+            - cell "500"
+            - cell "39.2% 196/500":
+              - text: 39.2%
+              - generic: 196/500
+            - cell "8.2% 41/500":
+              - text: 8.2%
+              - generic: 41/500
+            - cell "10.2% 51/500":
+              - text: 10.2%
+              - generic: 51/500
+            - cell "42.4% 212/500":
+              - text: 42.4%
+              - generic: 212/500
+          - row "Optional RF experiment 1 1% 510 49.0% 250/510 1.0% 5/510 0.0% 0/510 50.0% 255/510":
+            - rowheader "Optional RF experiment 1"
+            - cell "1%"
+            - cell "510"
+            - cell "49.0% 250/510":
+              - text: 49.0%
+              - generic: 250/510
+            - cell "1.0% 5/510":
+              - text: 1.0%
+              - generic: 5/510
+            - cell "0.0% 0/510":
+              - text: 0.0%
+              - generic: 0/510
+            - cell "50.0% 255/510":
+              - text: 50.0%
+              - generic: 255/510
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

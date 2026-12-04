@@ -2,7 +2,7 @@
 
 A self-contained inheritance investigation after Pigeonetics: predict, grow, cross, compare actual offspring, and explain the genetic information hidden in the starting peas.
 
-**Status, 2026-12-04:** working local prototype with regular and honors routes, original SVG garden, saved individual offspring, ancestry, autosave, keep/revise checkpoints, an honors testcross pairing puzzle before RF, an integrated evidence debrief with contribution tracing and recorded help/retries, and copy/download reports. Implementation and virtual testing authorized. Source repository: [MendelsPeas2026](https://github.com/naddicott-dtech/MendelsPeas2026). No hosted deployment yet.
+**Status, 2026-12-04:** published classroom pilot with regular and honors routes, original SVG garden, saved individual offspring, ancestry, autosave, keep/revise checkpoints, an honors testcross pairing puzzle before RF, an integrated evidence debrief with contribution tracing and recorded help/retries, and copy/download reports. Implementation and virtual testing authorized. Source repository: [MendelsPeas2026](https://github.com/naddicott-dtech/MendelsPeas2026). Student link: [Mendel’s Garden](https://naddicott-dtech.github.io/MendelsPeas2026/).
 
 - [SPEC.md](SPEC.md): current teacher decisions and implementation contract.
 - [TESTING.md](TESTING.md): checks, limitations, and student-visible DOM guide.
@@ -26,7 +26,9 @@ npm run build
 npm run preview
 ```
 
-`dist/` is static, with relative asset paths ready for a future GitHub Pages deployment. Keep the live preview during teacher review; no hosted backend is required.
+`dist/` is static, with relative asset paths. GitHub Pages uses the GitHub Actions source. `.github/workflows/pages.yml` installs from the lockfile, runs tests, builds, and deploys only `dist/` after app changes reach `main`. Markdown and `docs/`-only pushes do not redeploy; manual workflow dispatch is also available. No hosted backend is required. Keep the local preview during teacher review.
+
+First compiled deployment verified 2026-12-04: workflow run [47445319247](https://github.com/naddicott-dtech/MendelsPeas2026/actions/runs/47445319247), commit `94ea93b`. Build and deployment passed; the public page loaded and accepted an opening prediction to enter the garden. Learner responses remain in their own browser; publishing does not upload them.
 
 ## Repository boundaries
 
