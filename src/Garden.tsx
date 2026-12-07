@@ -189,10 +189,11 @@ export function Garden({
   const receiverX = self ? 460 : 530;
   return (
     <div
-      class={`garden-scene phase-${e.phase}`}
+      class={`garden-scene phase-${e.phase}${children && !e.linked ? " garden-with-results" : ""}`}
       data-testid="garden-scene"
       data-phase={e.phase}
     >
+      <div class="garden-work">
       <div class="source-row" aria-label="Where these parents came from">
         {(self ? [e.parents[0]] : e.parents).map((p, i) => (
           <div class="source">
@@ -311,13 +312,14 @@ export function Garden({
             data-testid="see-counts"
             onClick={onSeeCounts}
           >
-            <span>These are the same offspring, now counted below.</span>
+            <span>These same offspring make up your results.</span>
             <strong>
-              See their counts below <span aria-hidden="true">↓</span>
+              See their counts <span aria-hidden="true">↗</span>
             </strong>
           </button>
         </div>
       )}
+      </div>
       {children}
       <div
         class="scene-caption"

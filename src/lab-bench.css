@@ -1,0 +1,120 @@
+/* Lab bench: presentation only. Garden SVG artwork and lesson state stay independent. */
+@font-face { font-family: Atkinson; src: url('/fonts/atkinson-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Atkinson; src: url('/fonts/atkinson-bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+:root { font-family: Atkinson, system-ui, sans-serif; color: #263746; background: #fff; line-height: 1.45; --ink: #263746; --muted: #586776; --green: #194cbd; --line: #ced7e1; --paper: #fff; --soft: #edf2f8; }
+h1,h2,.brand { font-family: inherit; font-weight: 700; letter-spacing: -.015em; }
+h1 { font-size: clamp(1.65rem, 3vw, 2rem); margin-bottom: 14px; }
+h2 { font-size: 1.45rem; margin-bottom: 14px; }
+h3 { font-size: 1.13rem; }
+p { margin-bottom: 14px; }
+.site-header { max-width: none; padding: 15px max(24px, calc((100vw - 1320px)/2)); background: #102d49; color: white; border: 0; }
+.brand { color: white; font-size: 24px; }
+.brand img { width: 36px; height: 36px; }
+.brand small { font-family: inherit; font-size: 10px; color: #d0dceb; letter-spacing: .1em; margin-top: 4px; }
+.header-actions { gap: 18px; }
+.header-actions .help-button { color: white; }
+.header-actions button { color: white; }
+.lesson-shell { display: grid; grid-template-columns: 158px minmax(0,1fr); max-width: 1320px; margin: auto; }
+.steps { display: flex; flex-direction: column; align-self: start; position: sticky; top: 16px; margin: 0; max-width: none; padding: 24px 12px; border: 0; gap: 5px; }
+.steps button { flex: none; width: 100%; border-radius: 3px; padding: 11px 8px; white-space: normal; font-size: 14px; }
+.steps button[aria-current] { background: #e7eefb; color: #153f9c; box-shadow: inset 3px 0 #194cbd; font-weight: 700; }
+.steps [aria-current] .step-number { color: white; background: #194cbd; }
+.steps button:disabled { opacity: .65; }
+main { max-width: none; min-width: 0; width: 100%; margin: 0; padding: 28px 28px 40px; border-left: 1px solid #e0e6ed; }
+.eyebrow { color: #194cbd; letter-spacing: .08em; font-size: 12px; }
+.lead { font-size: 18px; line-height: 1.5; color: var(--ink); max-width: 850px; }
+.entry-panel,.experiment,.checkpoint,.seed-collection,.honors-family { border-radius: 4px; box-shadow: none; padding: 20px; }
+.experiment { margin: 20px 0 26px; }
+.experiment-heading { margin-bottom: 14px; }
+.button,button.primary,input,select,textarea,fieldset,details,.trait-result,.nearby-evidence,.family-parent,.chosen-parents,.saved-stock,.seed-origin-group,.origin-chosen { border-radius: 3px; }
+.button { padding: 10px 16px; min-height: 44px; font-size: 16px; }
+.button.primary { background: #194cbd; border-color: #194cbd; color: white; }
+.button:hover:not(:disabled) { transform: none; }
+.button.primary:hover:not(:disabled) { background: #123e9e; }
+fieldset { padding: 14px; margin-bottom: 16px; }
+details { padding: 13px 16px; margin: 14px 0; background: #f5f7fa; }
+summary { color: #153f77; }
+.two-fields { gap: 16px; }
+.garden-scene { border-color: #bdcbd5; border-radius: 4px; background: #fff; margin-bottom: 18px; container-type: inline-size; }
+.garden-work { min-width: 0; }
+.source-row { padding: 12px 16px; background: #f2f6f5; }
+.source-row .source { min-width: 0; }
+.source-row small { line-height: 1.3; }
+.garden-controls { padding: 12px 16px; background: #edf2f8; border-top: 1px solid var(--line); }
+.garden-controls .actions { gap: 10px; }
+.scene-action-bar { background: #edf2f8; padding: 0 16px 12px; color: var(--muted); }
+.scene-caption { grid-column: 1/-1; background: #edf2f8; padding: 12px 16px; color: var(--ink); text-align: left; font-size: 14px; }
+.pod-caption { padding: 12px 16px; }
+.harvest-display { padding: 12px 16px; background: #f7f8f5; }
+.harvest-heading { margin-bottom: 8px; gap: 8px; }
+.harvest-peas { border-radius: 4px; padding: 8px; margin-bottom: 8px; box-shadow: none; }
+.harvest-cue { color: #194cbd; font-size: 14px; padding-top: 9px; }
+.garden-scene > .results { padding: 16px; min-width: 0; }
+.results h3 { margin-bottom: 0; }
+.trait-results-grid { gap: 12px; }
+.trait-result { background: #f5f7fa; padding: 12px; }
+.trait-result h4 { font-size: 17px; }
+.trait-result table { font-size: 14px; }
+.trait-result th,.trait-result td { padding: 8px 4px; }
+.trait-result thead th,.trait-result td small { font-size: 12px; }
+.trait-prediction { font-size: 14px; }
+.trait-scope { font-size: 13px; }
+.combination-results { overflow-x: auto; }
+thead th { background: #edf2f8; color: #42566b; }
+.sample-message { background: #edf2f8; border-radius: 3px; padding: 12px; }
+.sample-ready-cue { border-radius: 4px; padding: 14px; }
+.prediction-review { background: #f0f3f8; }
+.checkpoint,.nearby-evidence,.honors-family,.recorded-honors-choice { background: #f3f6fa; }
+.checkpoint { border-left-color: #194cbd; }
+.evidence-and-task { grid-template-columns: minmax(280px,.95fr) minmax(0,1.2fr); gap: 20px; }
+.nearby-evidence { position: sticky; top: 16px; }
+.compact-evidence th,.compact-evidence td { padding: 9px 7px; }
+.debrief-parents,.integrated-debrief .debrief-parents { grid-template-columns: 1fr; }
+.debrief-parents fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.debrief-parents fieldset > div { min-width: 0; }
+.checkpoint-task .two-fields { grid-template-columns: 1fr; }
+.lesson-footer { font-size: 13px; margin-top: 28px; }
+.modal { border-radius: 5px; }
+/* Keep full-size art at narrow widths; use a bench/results split on roomy screens. */
+@media (min-width: 1160px) {
+ .garden-with-results { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(320px,1fr); align-items: start; }
+ .garden-with-results > .results { border-top: 0; border-left: 1px solid var(--line); align-self: stretch; }
+ .garden-with-results .trait-results-grid { grid-template-columns: 1fr; }
+ .garden-with-results .sample-ready-cue { flex-direction: column; align-items: stretch; }
+ .garden-with-results .sample-ready-cue .button { width: 100%; }
+}
+@media (max-width: 900px) {
+ .lesson-shell { display: block; }
+ .steps { position: static; flex-direction: row; flex-wrap: wrap; padding: 10px 20px; background: #f0f4f8; border-bottom: 1px solid var(--line); gap: 4px; }
+ .steps button { width: auto; padding: 7px 9px; font-size: 13px; }
+ .steps button[aria-current] { box-shadow: inset 0 -3px #194cbd; }
+ .step-number { min-width: 21px; height: 21px; }
+ main { border: 0; padding: 22px 20px 32px; }
+ .evidence-and-task { grid-template-columns: minmax(260px,.95fr) minmax(0,1.2fr); gap: 16px; }
+ .nearby-evidence { position: static; }
+}
+@media (max-width: 680px) {
+ .site-header { padding: 14px 16px; gap: 10px; }
+ .brand { font-size: 21px; gap: 8px; }
+ .brand small { font-size: 9px; }
+ .header-actions { gap: 10px; }
+ .motion { font-size: 12px; }
+ .steps { padding: 8px 12px; }
+ main { padding: 20px 14px 30px; }
+ .entry-panel,.experiment,.checkpoint,.seed-collection,.honors-family { padding: 15px; }
+ .evidence-and-task { grid-template-columns: 1fr; }
+ .trait-results-grid { grid-template-columns: 1fr 1fr; }
+ .source-row { gap: 10px; padding: 10px; }
+ .source-row strong { font-size: 14px; }
+ .source-row small { font-size: 12px; }
+}
+@media (max-width: 480px) {
+ .brand small { display: none; }
+ .header-actions { flex-wrap: wrap; justify-content: flex-end; }
+ .trait-results-grid,.debrief-parents fieldset { grid-template-columns: 1fr; }
+ .steps button { font-size: 12px; padding: 6px; }
+}
+/* Keep explanatory panels in the same type system; biological artwork stays green. */
+.hypothesis-in-action h3 { font-family: inherit; font-size: 20px; }
+.hypothesis-in-action,.cross-origin { border-radius: 4px; }
+.family-steps [aria-current="step"] { background: #194cbd; color: white; }

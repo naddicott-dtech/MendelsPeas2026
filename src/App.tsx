@@ -275,6 +275,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
           <Help topic="model" label="About" />
         </div>
       </header>
+      <div class="lesson-shell">
       <nav class="steps" aria-label="Investigation stages">
         {steps.map((label, i) => (
           <button
@@ -737,6 +738,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
           </div>
         </footer>
       </main>
+      </div>
       {resume && (
         <Modal title="Your garden is waiting" close={() => setResume(false)}>
           <p>
