@@ -1,0 +1,190 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation" [disabled]:
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report" [disabled]:
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Biology · Cross 3
+  - heading "Change one parent. Look again." [level=1]
+  - generic "Cross 3 complete · 100 offspring · reopen garden and full results"
+  - text: ↓
+  - option "Choose a prediction"
+  - option "Round · use R/r" [selected]
+  - option "Wrinkled · use W/w"
+  - option "Choose a prediction"
+  - option "Yellow · use Y/y"
+  - option "Green · use G/g" [selected]
+  - text: →
+  - group "Save seeds from Cross 3 · optional":
+    - generic "Save seeds from Cross 3 · optional"
+  - generic: Bring the experiments together
+  - heading "One model for all your evidence." [level=2]
+  - paragraph:
+    - text: For each
+    - strong: original starter
+    - text: ", enter the two shape alleles and the two color alleles you think that pea carries. These are the starting peas, not the Cross 2 or Cross 3 children. Your first submitted guesses stay in your report."
+  - generic "Build your original-starter model"
+  - complementary:
+    - table "Your collected evidence":
+      - caption: Your collected evidence
+      - rowgroup:
+        - row "Experiment Shape Color":
+          - columnheader "Experiment"
+          - columnheader "Shape"
+          - columnheader "Color"
+      - rowgroup:
+        - row "Yellow starter · self-cross 100 offspring 100 round 0 wrinkled 75 yellow 25 green":
+          - rowheader "Yellow starter · self-cross 100 offspring":
+            - text: Yellow starter · self-cross
+            - generic: 100 offspring
+          - cell "100 round 0 wrinkled":
+            - strong: "100"
+            - text: round
+            - strong: "0"
+            - text: wrinkled
+          - cell "75 yellow 25 green":
+            - strong: "75"
+            - text: yellow
+            - strong: "25"
+            - text: green
+        - row "Green starter · self-cross 100 offspring 0 round 100 wrinkled 0 yellow 100 green":
+          - rowheader "Green starter · self-cross 100 offspring":
+            - text: Green starter · self-cross
+            - generic: 100 offspring
+          - cell "0 round 100 wrinkled":
+            - strong: "0"
+            - text: round
+            - strong: "100"
+            - text: wrinkled
+          - cell "0 yellow 100 green":
+            - strong: "0"
+            - text: yellow
+            - strong: "100"
+            - text: green
+        - row "Cross 1 · original starters 100 offspring 100 round 0 wrinkled 53 yellow 47 green":
+          - rowheader "Cross 1 · original starters 100 offspring":
+            - text: Cross 1 · original starters
+            - generic: 100 offspring
+          - cell "100 round 0 wrinkled":
+            - strong: "100"
+            - text: round
+            - strong: "0"
+            - text: wrinkled
+          - cell "53 yellow 47 green":
+            - strong: "53"
+            - text: yellow
+            - strong: "47"
+            - text: green
+        - row "Cross 2 · yellow child + green starter 300 offspring 144 round 156 wrinkled 149 yellow 151 green":
+          - rowheader "Cross 2 · yellow child + green starter 300 offspring":
+            - text: Cross 2 · yellow child + green starter
+            - generic: 300 offspring
+          - cell "144 round 156 wrinkled":
+            - strong: "144"
+            - text: round
+            - strong: "156"
+            - text: wrinkled
+          - cell "149 yellow 151 green":
+            - strong: "149"
+            - text: yellow
+            - strong: "151"
+            - text: green
+        - row "Cross 3 · green child + green starter 100 offspring 44 round 56 wrinkled 0 yellow 100 green":
+          - rowheader "Cross 3 · green child + green starter 100 offspring":
+            - text: Cross 3 · green child + green starter
+            - generic: 100 offspring
+          - cell "44 round 56 wrinkled":
+            - strong: "44"
+            - text: round
+            - strong: "56"
+            - text: wrinkled
+          - cell "0 yellow 100 green":
+            - strong: "0"
+            - text: yellow
+            - strong: "100"
+            - text: green
+  - generic "Review my Cross 3 prediction"
+  - heading "1. Choose what your letters mean" [level=3]
+  - generic: I think this shape is dominant
+  - combobox "I think this shape is dominant":
+    - option "Choose a prediction"
+    - option "Round · use R/r" [selected]
+    - option "Wrinkled · use W/w"
+  - generic: I think this color is dominant
+  - combobox "I think this color is dominant":
+    - option "Choose a prediction"
+    - option "Yellow · use Y/y"
+    - option "Green · use G/g" [selected]
+  - heading "2. Give each original pea its allele pairs" [level=3]
+  - paragraph: "Each box needs two letters: one for each copy of that gene in this pea. The two letters can match or differ."
+  - group "round yellow peaOriginal round yellow starter":
+    - img "round yellow pea"
+    - text: Original round yellow starter
+    - generic: Shape · two alleles
+    - textbox "Shape · two alleles":
+      - /placeholder: Type two letters
+    - generic: Color · two alleles
+    - textbox "Color · two alleles":
+      - /placeholder: Type two letters
+  - group "wrinkled green peaOriginal wrinkled green starter":
+    - img "wrinkled green pea"
+    - text: Original wrinkled green starter
+    - generic: Shape · two alleles
+    - textbox "Shape · two alleles":
+      - /placeholder: Type two letters
+    - generic: Color · two alleles
+    - textbox "Color · two alleles":
+      - /placeholder: Type two letters
+  - 'button "Help: Two copies, one contribution"':
+    - generic: "?"
+    - text: Two copies, one contribution
+  - 'button "Help: Dominant and recessive"':
+    - generic: "?"
+    - text: Dominant and recessive
+  - dialog "Dominant does not mean common":
+    - heading "Dominant does not mean common" [level=2]
+    - button "Close dialog" [active]: ×
+    - paragraph:
+      - text: For the simple traits in this model, a
+      - strong: dominant
+      - text: allele determines the appearance when the two copies differ. The other allele is still present and can still be inherited.
+    - paragraph: A recessive appearance occurs when both copies are recessive. This says nothing about which appearance is more common in a shop or a population.
+    - paragraph: Your task is to use the experiments to decide which pea appearances are dominant.
+    - generic "Are all traits dominant or recessive like this?"
+    - button "Back to the garden"
+  - button "Check against my evidence" [disabled]
+  - paragraph: Choose which shape and color you think are dominant, then type two letters in each of the four boxes.
+  - button "Choose your investigation" [disabled]
+  - status: Enter the original starters’ allele pairs and check them against your evidence.
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

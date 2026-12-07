@@ -165,7 +165,7 @@ export function Garden({
   onSeeCounts,
   replay = 0,
   action, onAction, podPage = 0, onPodPage,
-  children,
+  children, controls,
 }: {
   experiment: Experiment;
   onSeeCounts?: () => void;
@@ -175,6 +175,7 @@ export function Garden({
   podPage?: number;
   onPodPage?: (page:number) => void;
   children?: ComponentChildren;
+  controls?: ComponentChildren;
 }) {
   const self = e.parents[0].id === e.parents[1].id;
   const grown = ["grown", "fertilized", "harvested"].includes(e.phase);
@@ -260,8 +261,9 @@ export function Garden({
             <SceneTarget x={x-85} y={e.phase === "choose" || e.phase === "planted" ? 160 : 32} width={170}
               height={e.phase === "choose" || e.phase === "planted" ? 180 : 306} action={action} onAction={onAction} />))}
       </svg>
+      {controls && <div class="garden-controls" data-testid="garden-controls">{controls}</div>}
       {action && onAction && <div class="scene-action-bar">
-        <strong>{action.label}</strong>
+        {!controls && <strong>{action.label}</strong>}
         <span>{action.disabled ? action.kind === "harvest" ? "Use your results below, then find the next step." : "Finish your prediction below to unlock the seed." : action.kind === "plant" ? "Or click the seed or pot." : action.kind === "grow" ? "Or click the planted pot." : action.kind === "pollinate" ? "Or click a flower on the pod-bearing plant." : e.phase === "fertilized" ? "Or click the new seed in the flower." : "Or click the pod-bearing plant to grow and harvest again."}</span>
       </div>}
       {e.phase === "harvested" && pods.length > 0 && <div class="pod-caption" data-testid="pod-caption">

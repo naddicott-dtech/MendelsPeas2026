@@ -68,3 +68,12 @@ export function rfStudySession(): Session {
   return { ...s, step: 6, maxStep: 6, honorsFamilySeen: true };
 }
 export function RFStudy() { return <App makeInitialSession={rfStudySession} />; }
+
+// Focused transition trial: prior Cross2 work assigned; Cross3 is still unplanted.
+export function transitionStudySession(): Session {
+  let s = cross2StudySession();
+  s.notes = { reviewChoice: 'keep', reviewReason: 'I am keeping my choices for now, but need help comparing them with the starter tests.', sampleSize: 'The larger sample is closer to half of each appearance.' };
+  s = commitReview(s);
+  return { ...s, step: 4, maxStep: 4 };
+}
+export function TransitionStudy() { return <App makeInitialSession={transitionStudySession} />; }

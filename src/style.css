@@ -2814,3 +2814,11 @@ dialog::backdrop {
 @media (max-width: 700px) {
   .sample-ready-cue { align-items: flex-start; flex-direction: column; }
 }
+
+/* Keep both ways of acting on a plant in the same frame, ahead of its harvest. */
+.garden-controls { padding: 16px 20px; border-top: 1px solid #d1dfc5; background: #f7f9f1; }
+.garden-controls .experiment-actions { margin: 0; padding: 0; border: 0; }
+.garden-controls .sample-ready-cue { padding: 14px; }
+.prediction-return { display: block; margin: 12px 0 22px; font-weight: 700; }
+.debrief-input-heading { margin: 24px 0 12px; font-size: 18px; }
+@media (max-width: 700px) { .garden-controls { padding: 14px; } }

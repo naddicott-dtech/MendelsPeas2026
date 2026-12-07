@@ -256,3 +256,9 @@ Teacher observed one student reach about Cross 3 in roughly15 minutes. The keep/
 Teacher/TA observation: students keep collecting100 more instead of noticing the unlocked next section. Guided starter tests and Crosses1–3 now stop at300 offspring; required10→100 sequence remains. Limit applies through the shared harvest operation, normal buttons, direct scene targets, and replay; existing larger saved samples are not truncated. Honors RF and custom/open breeding samples remain uncapped.
 
 At100, collection becomes secondary and a gold “Find next step” cue beside collection scrolls/focuses the actual next starter, explanation section, or end-of-experiment checkpoint action. It does not advance or bypass writing/seed saving. Enabled next actions have a persistent gold outline plus three gentle1.6-second pulses; labels stay visible, and app/system reduced motion removes animation. No timed auto-advance.
+
+### Garden controls and debrief answer format — 2026-12-07
+
+Teacher decision: preserve buttons and direct plant interaction, colocating the primary plant/grow/pollinate/collect controls immediately beneath the garden picture. Put tray/results and prediction details after those controls. When a prediction is ready, a return-to-garden link scrolls/focuses the unlocked plant action. Collection focus prefers Find next step once the required sample is complete. No duplicate distant primary controls or gate bypass.
+
+Debrief separates (1) choosing dominance and letter families from (2) typing two shape alleles and two color alleles for each original starter. Explicitly name the original peas, label each input as two alleles, and say the two letters can match or differ. Preserve original guesses and all existing help/uncertainty paths. After submitting a starter model, bring its feedback into view so collapsing the editor cannot hide the explanation introducing the earlier-key trace. No extra required writing.

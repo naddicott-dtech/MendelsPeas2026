@@ -1,0 +1,126 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation" [disabled]:
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report" [disabled]:
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Biology · Cross 3
+  - heading "Change one parent. Look again." [level=1]
+  - paragraph: This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Your letter choices carry forward. Now propose allele pairs for each of these two parent peas.
+  - generic: Cross 3
+  - 'button "Help: Follow the seed"':
+    - generic: "?"
+    - text: Follow the seed
+  - region "From Cross 1 to Cross 3":
+    - generic: Previously · Cross 1
+    - img "round yellow pea"
+    - text: round
+    - text: yellow
+    - img "wrinkled green pea"
+    - text: wrinkled
+    - text: green
+    - generic: offspring
+    - img "round green pea"
+    - strong: round green
+    - generic: Child of Cross 1
+    - generic: Now a parent in Cross 3
+    - paragraph: The same seed keeps its inherited information when you plant it.
+    - button "Follow this seed"
+  - generic "Where these parents came from":
+    - img "round green pea"
+    - strong: round green
+    - generic: Cross 1
+    - img "wrinkled green pea"
+    - strong: wrinkled green
+    - generic: Original wrinkled green starter
+  - 'group "Two parent plants: Cross 1 and Original wrinkled green starter. fertilized."':
+    - generic: "Follow one gene: color"
+    - generic: Pollen parent · two copies
+    - generic: Egg parent · two copies
+    - generic: "Pollen: one copy"
+    - generic: "Egg: one copy"
+    - generic: Two copies in the new seed
+    - button "Collect the first 10"
+  - button "Collect the first 10" [active]
+  - button "Replay fertilization"
+  - generic: Or click the new seed in the flower.
+  - generic: For the color gene, pollen contributes one hidden copy and the egg already has one. Inside the flower, a fertilized ovule develops into a seed. The same one-copy-from-each-parent rule applies to each gene.
+  - complementary:
+    - generic: Your hypothesis · not revealed plant genes
+    - heading "Your predicted letters in action" [level=3]
+    - generic "Watch a trait prediction":
+      - button "Shape" [pressed]
+      - button "Color"
+    - paragraph: "Across the top: selected offspring’s contributions"
+    - table "shape Punnett setup from your hypothesis. Selected offspring across the top; other parent down the side.":
+      - caption: shape Punnett setup from your hypothesis. Selected offspring across the top; other parent down the side.
+      - rowgroup:
+        - row "One from each R r":
+          - columnheader "One from each"
+          - columnheader "R"
+          - columnheader "r"
+      - rowgroup:
+        - row "r Proposed offspring pair Rr Proposed offspring pair rr":
+          - rowheader "r"
+          - cell "Proposed offspring pair Rr":
+            - generic: R
+            - generic: r
+          - cell "Proposed offspring pair rr":
+            - generic: r
+            - generic: r
+        - row "r Proposed offspring pair Rr Proposed offspring pair rr":
+          - rowheader "r"
+          - cell "Proposed offspring pair Rr":
+            - generic: R
+            - generic: r
+          - cell "Proposed offspring pair rr":
+            - generic: r
+            - generic: r
+    - paragraph: "Down the side: other parent’s contributions"
+    - paragraph: Each box receives one copy from each parent. All four pairings are equally likely.
+    - paragraph:
+      - strong: Your model predicts
+      - generic: 50% round · 50% wrinkled
+    - paragraph: These are predicted possibilities. The garden’s actual offspring will test your idea.
+    - button "Replay my prediction"
+  - 'generic "Your recorded prediction: 50% round, 50% wrinkled · 100% green"'
+  - option "Choose a prediction"
+  - option "Round · use R/r" [selected]
+  - option "Wrinkled · use W/w"
+  - option "Choose a prediction"
+  - option "Yellow · use Y/y"
+  - option "Green · use G/g" [selected]
+  - 'button "Next: explain the starting peas" [disabled]'
+  - status: Collect at least 100 offspring first (0 collected).
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

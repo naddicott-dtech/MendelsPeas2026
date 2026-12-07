@@ -1,0 +1,110 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation" [disabled]:
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report" [disabled]:
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Biology · Cross 3
+  - heading "Change one parent. Look again." [level=1]
+  - generic "Cross 3 complete · 100 offspring · reopen garden and full results"
+  - text: ↓
+  - option "Choose a prediction"
+  - option "Round · use R/r" [selected]
+  - option "Wrinkled · use W/w"
+  - option "Choose a prediction"
+  - option "Yellow · use Y/y"
+  - option "Green · use G/g" [selected]
+  - text: →
+  - group "Save seeds from Cross 3 · optional":
+    - generic "Save seeds from Cross 3 · optional"
+  - generic: Bring the experiments together
+  - heading "One model for all your evidence." [level=2]
+  - paragraph:
+    - text: For each
+    - strong: original starter
+    - text: ", enter the two shape alleles and the two color alleles you think that pea carries. These are the starting peas, not the Cross 2 or Cross 3 children. Your first submitted guesses stay in your report."
+  - 'generic "Starter model checked: RRYy × rryy · review or edit"'
+  - option "Choose a prediction"
+  - option "Round · use R/r" [selected]
+  - option "Wrinkled · use W/w"
+  - option "Choose a prediction"
+  - option "Yellow · use Y/y" [selected]
+  - option "Green · use G/g"
+  - status:
+    - strong: This starter model explains the guided patterns. Next, connect the letters to your evidence.
+  - generic "Walk me through the evidence"
+  - generic: Color only · check 1 of 3
+  - heading "Trace your earlier color key" [level=3]
+  - paragraph: Your recorded Cross 2 key used G = green. With that key, a yellow starter would have to be gg. Trace that self-cross prediction, not the plant’s revealed genes.
+  - 'img "Parent has two color copies: g and g"':
+    - generic: g
+    - generic: g
+  - strong: "Parent: gg"
+  - paragraph: "Your key here: G = green (dominant); g = yellow."
+  - paragraph:
+    - text: "Actual yellow starter self-cross:"
+    - strong: 75 yellow and 25 green / 100
+    - text: . We are checking what your earlier model would allow.
+  - paragraph:
+    - text: Select every version that could be passed.
+    - strong: Only one copy travels each time.
+    - text: Pollen and egg each get a separate draw.
+  - group "Pollen could pass…":
+    - generic: Pollen could pass…
+    - radio "G only"
+    - text: G only
+    - radio "g only"
+    - text: g only
+    - radio "G or g (one at a time)"
+    - text: G or g (one at a time)
+  - group "An egg could contribute…":
+    - generic: An egg could contribute…
+    - radio "G only"
+    - text: G only
+    - radio "g only"
+    - text: g only
+    - radio "G or g (one at a time)"
+    - text: G or g (one at a time)
+  - group "Could these contributions make a green pea under this key?":
+    - generic: Could these contributions make a green pea under this key?
+    - radio "Yes"
+    - text: "Yes"
+    - radio "No"
+    - text: "No"
+  - button "Check my contributions" [disabled]
+  - button "I don’t know how to predict this yet"
+  - paragraph: Choose pollen, egg, and whether green is possible—or use the help button.
+  - button "Choose your investigation" [disabled]
+  - status: Complete the contribution checks, then select Finish debrief.
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

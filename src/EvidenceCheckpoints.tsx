@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "preact/hooks";
 import { ContributionTrace } from "./ContributionTracePanel";
 import { Pea } from "./Garden";
 import { aggregateCounts } from "./genetics";
@@ -350,6 +351,15 @@ export function DebriefPanel({
   };
   const last = d.attempts.at(-1),
     checked = debriefModelChecked(s);
+  const feedback = useRef<HTMLDivElement>(null);
+  const previousAttempts = useRef(d.attempts.length);
+  useEffect(() => {
+    if (d.attempts.length > previousAttempts.current) {
+      feedback.current?.scrollIntoView({ block: "start", behavior: s.reduceMotion ? "instant" : "smooth" });
+      feedback.current?.focus({ preventScroll: true });
+    }
+    previousAttempts.current = d.attempts.length;
+  }, [d.attempts.length, s.reduceMotion]);
   const setModel = (field: keyof Prediction, value: string) =>
     setSession((prev) => {
       const current = prev.debrief ?? initialDebrief(prev);
@@ -395,10 +405,10 @@ export function DebriefPanel({
       <span class="eyebrow">Bring the experiments together</span>
       <h2>One model for all your evidence.</h2>
       <p>
-        Before your own investigation, explain the two{" "}
-        <strong>original starters</strong>. These are not the Cross 2 or Cross 3
-        children. Your first submitted answer stays in the record if you revise
-        it.
+        For each <strong>original starter</strong>, enter the two shape alleles
+        and the two color alleles you think that pea carries. These are the
+        starting peas, not the Cross 2 or Cross 3 children. Your first submitted
+        guesses stay in your report.
       </p>
       {!coreComplete(s) && (
         <p class="checkpoint" role="status">
@@ -429,6 +439,7 @@ export function DebriefPanel({
                 <p>{line}</p>
               ))}
             </details>
+            <h3 class="debrief-input-heading">1. Choose what your letters mean</h3>
             <KeyFields
               prefix="debrief"
               shape={p.shapeDominant}
@@ -440,6 +451,8 @@ export function DebriefPanel({
                 )
               }
             />
+            <h3 class="debrief-input-heading">2. Give each original pea its allele pairs</h3>
+            <p id="debrief-pair-instructions" class="small">Each box needs two letters: one for each copy of that gene in this pea. The two letters can match or differ.</p>
             <div class="two-fields debrief-parents">
               {coreSeeds().map((seed, i) => (
                 <fieldset>
@@ -454,7 +467,7 @@ export function DebriefPanel({
                     return (
                       <div>
                         <label class="field" for={"debrief-" + field}>
-                          <span>{trait} alleles</span>
+                          <span>{trait} · two alleles</span>
                           <input
                             id={"debrief-" + field}
                             data-testid={"debrief-" + field}
@@ -463,7 +476,7 @@ export function DebriefPanel({
                             autoCapitalize="off"
                             spellcheck={false}
                             maxLength={16}
-                            placeholder="Two copies"
+                            placeholder="Type two letters"
                             onInput={(ev) =>
                               setModel(field, ev.currentTarget.value)
                             }
@@ -472,8 +485,8 @@ export function DebriefPanel({
                             }
                             aria-describedby={
                               problem && p[field]
-                                ? "debrief-" + field + "-hint"
-                                : undefined
+                                ? "debrief-pair-instructions debrief-" + field + "-hint"
+                                : "debrief-pair-instructions"
                             }
                           />
                         </label>
@@ -502,8 +515,8 @@ export function DebriefPanel({
             </button>
             {!modelReady(p) && (
               <p class="gate-hint">
-                Choose both dominance ideas and enter two copies for each trait
-                in both starters.
+                Choose which shape and color you think are dominant, then type
+                two letters in each of the four boxes.
               </p>
             )}
           </div>
@@ -511,7 +524,7 @@ export function DebriefPanel({
       </details>
       {last && (
         <>
-          <div class="checkpoint" role="status" data-testid="debrief-feedback">
+          <div ref={feedback} tabIndex={-1} class="checkpoint" role="status" data-testid="debrief-feedback">
             <strong>
               {JSON.stringify(last.model) === JSON.stringify(p)
                 ? last.feedback

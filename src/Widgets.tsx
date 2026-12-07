@@ -867,9 +867,9 @@ export function ExperimentPanel({
           block: "start",
           behavior: s.reduceMotion ? "instant" : "smooth",
         });
-      scene.current
-        ?.querySelector<HTMLButtonElement>('[data-testid="see-counts"]')
-        ?.focus({ preventScroll: true });
+      const nextControl = scene.current?.querySelector<HTMLButtonElement>('[data-testid="find-next-step"]')
+        ?? scene.current?.querySelector<HTMLButtonElement>('.experiment-actions button:not(:disabled)');
+      nextControl?.focus({ preventScroll: true });
     }
     if (e.offspring.length !== previousTotal.current) setPodPage(0);
     previousTotal.current = e.offspring.length;
@@ -919,57 +919,11 @@ export function ExperimentPanel({
     if (gardenAction.phase) phase(gardenAction.phase);
     else if (gardenAction.count) onHarvest(gardenAction.count);
   };
-  const candidates = e.offspring.slice(page * 12, page * 12 + 12);
-  return (
-    <div
-      ref={scene}
-      class="experiment"
-      data-testid="experiment"
-      data-experiment={e.id}
-    >
-      <div class="experiment-heading">
-        <span class="eyebrow">{e.title}</span>
-        <Help topic="pedigree" label="Follow the seed" />
-      </div>
-      {(e.id === "cross-2" || e.id === "cross-3") && (
-        <CrossOrigin experiment={e} session={s} onSeen={onLineageSeen} />
-      )}
-      <div
-        class={
-          hasModel && e.phase !== "choose" && !collected
-            ? "garden-and-prediction"
-            : "garden-stage"
-        }
-      >
-        <Garden experiment={e} onSeeCounts={seeCounts} replay={replay}
-          action={gardenAction} onAction={runGardenAction} podPage={podPage} onPodPage={setPodPage}>
-          {collected && <Results experiment={e} />}
-        </Garden>
-        {hasModel && e.phase !== "choose" && !collected && (
-          <HypothesisInAction experiment={e} />
-        )}
-      </div>
-      {!collected && !hasModel && (
-        <div class="parentage-action">
-          <Lineage experiment={e} session={s} />
-        </div>
-      )}
-      {!honors && !collected && (
-        <PredictionEditor experiment={e} onChange={onChange} />
-      )}
-      {honors && e.phase === "choose" && (predictionChoices ? <SelectField
-          id={`${e.id}-prediction`} label="What pattern do you predict in the combinations?"
-          options={predictionChoices} value={e.prediction.reason}
-          onChange={reason => onChange({ ...e, prediction: { ...e.prediction, reason } })} /> :
-        <TextAnswer
-          id={`${e.id}-prediction`}
-          label="What pattern do you predict in the combinations?"
-          value={e.prediction.reason}
-          onChange={(reason) =>
-            onChange({ ...e, prediction: { ...e.prediction, reason } })
-          }
-        />
-      )}
+  function backToGarden() {
+    scene.current?.querySelector('.garden-scene')?.scrollIntoView({ block: 'start', behavior: s.reduceMotion ? 'instant' : 'smooth' });
+    scene.current?.querySelector<HTMLButtonElement>('.experiment-actions button:not(:disabled)')?.focus({ preventScroll: true });
+  }
+  const gardenControls = (
       <div class="experiment-actions">
         {e.phase === "choose" && (
           <>
@@ -1090,6 +1044,64 @@ export function ExperimentPanel({
           </>
         )}
       </div>
+  );
+  const candidates = e.offspring.slice(page * 12, page * 12 + 12);
+  return (
+    <div
+      ref={scene}
+      class="experiment"
+      data-testid="experiment"
+      data-experiment={e.id}
+    >
+      <div class="experiment-heading">
+        <span class="eyebrow">{e.title}</span>
+        <Help topic="pedigree" label="Follow the seed" />
+      </div>
+      {(e.id === "cross-2" || e.id === "cross-3") && (
+        <CrossOrigin experiment={e} session={s} onSeen={onLineageSeen} />
+      )}
+      <div
+        class={
+          hasModel && e.phase !== "choose" && !collected
+            ? "garden-and-prediction"
+            : "garden-stage"
+        }
+      >
+        <Garden experiment={e} onSeeCounts={seeCounts} replay={replay}
+          action={gardenAction} onAction={runGardenAction} podPage={podPage} onPodPage={setPodPage} controls={gardenControls}>
+          {collected && <Results experiment={e} />}
+        </Garden>
+        {hasModel && e.phase !== "choose" && !collected && (
+          <HypothesisInAction experiment={e} />
+        )}
+      </div>
+      {!collected && !hasModel && (
+        <div class="parentage-action">
+          <Lineage experiment={e} session={s} />
+        </div>
+      )}
+      {!honors && !collected && (
+        <PredictionEditor experiment={e} onChange={onChange} />
+      )}
+      {honors && e.phase === "choose" && (predictionChoices ? <SelectField
+          id={`${e.id}-prediction`} label="What pattern do you predict in the combinations?"
+          options={predictionChoices} value={e.prediction.reason}
+          onChange={reason => onChange({ ...e, prediction: { ...e.prediction, reason } })} /> :
+        <TextAnswer
+          id={`${e.id}-prediction`}
+          label="What pattern do you predict in the combinations?"
+          value={e.prediction.reason}
+          onChange={(reason) =>
+            onChange({ ...e, prediction: { ...e.prediction, reason } })
+          }
+        />
+      )}
+      {e.phase === "choose" && ready && (
+        <button class="text-button prediction-return" data-testid="back-to-garden" onClick={backToGarden}>
+          Prediction ready · back to the garden ↑
+        </button>
+      )}
+
       {!!e.offspring.length && (
         <>
           {hasModel && (

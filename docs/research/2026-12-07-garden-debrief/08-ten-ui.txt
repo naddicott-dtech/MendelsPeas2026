@@ -1,0 +1,164 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation" [disabled]:
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report" [disabled]:
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Biology · Cross 3
+  - heading "Change one parent. Look again." [level=1]
+  - paragraph: This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Your letter choices carry forward. Now propose allele pairs for each of these two parent peas.
+  - generic: Cross 3
+  - 'button "Help: Follow the seed"':
+    - generic: "?"
+    - text: Follow the seed
+  - region "From Cross 1 to Cross 3":
+    - generic: Previously · Cross 1
+    - img "round yellow pea"
+    - text: round
+    - text: yellow
+    - img "wrinkled green pea"
+    - text: wrinkled
+    - text: green
+    - generic: offspring
+    - img "round green pea"
+    - strong: round green
+    - generic: Child of Cross 1
+    - generic: Now a parent in Cross 3
+    - paragraph: The same seed keeps its inherited information when you plant it.
+    - button "Follow this seed"
+  - generic "Where these parents came from":
+    - img "round green pea"
+    - strong: round green
+    - generic: Cross 1
+    - img "wrinkled green pea"
+    - strong: wrinkled green
+    - generic: Original wrinkled green starter
+  - 'group "Two parent plants: Cross 1 and Original wrinkled green starter. harvested."':
+    - generic: "1"
+    - generic: "2"
+    - generic: Pollen parent
+    - generic: Egg parent · grows the pods
+    - generic: Pod 1 · opened
+    - generic: Mature seeds
+    - button "Collect 90 more · reach 100"
+  - button "Collect 90 more · reach 100" [active]
+  - generic: Keep this first sample. Next, grow the total to 100 and compare percentages.
+  - button "Replay fertilization"
+  - generic: Or click the pod-bearing plant to grow and harvest again.
+  - strong: From this plant to your tray.
+  - text: Actual peas from this harvest, shown inside opened pods.
+  - generic: 2 illustrated pods · Five seeds per illustrated pod; real pods can vary.
+  - text: ↓
+  - strong: 10 offspring collected
+  - generic: 10 total in this experiment
+  - generic "Actual offspring in this harvest":
+    - img "round green pea"
+    - img "round green pea"
+    - img "round green pea"
+    - img "wrinkled green pea"
+    - img "round green pea"
+    - img "wrinkled green pea"
+    - img "round green pea"
+    - img "wrinkled green pea"
+    - img "round green pea"
+    - img "round green pea"
+  - button "These are the same offspring, now counted below. See their counts below":
+    - generic: These are the same offspring, now counted below.
+    - strong: See their counts below ↓
+  - heading "10 offspring" [level=3]
+  - 'button "Help: Why not exact ratios?"':
+    - generic: "?"
+    - text: Why not exact ratios?
+  - paragraph: Your first ten are recorded. Collect 90 more to see how the percentages change.
+  - region "Shape prediction and results":
+    - heading "Shape" [level=4]
+    - paragraph:
+      - text: "Your prediction:"
+      - strong: 50% round, 50% wrinkled
+    - table "Observed shape, compared with your prediction":
+      - caption: Observed shape, compared with your prediction
+      - rowgroup:
+        - row "Appearance Observed":
+          - columnheader "Appearance"
+          - columnheader "Observed"
+      - rowgroup:
+        - row "round 70.0% 7/10":
+          - rowheader "round"
+          - cell "70.0% 7/10":
+            - strong: 70.0%
+            - generic: 7/10
+        - row "wrinkled 30.0% 3/10":
+          - rowheader "wrinkled"
+          - cell "30.0% 3/10":
+            - strong: 30.0%
+            - generic: 3/10
+    - paragraph: Includes peas of both colors.
+  - region "Color prediction and results":
+    - heading "Color" [level=4]
+    - paragraph:
+      - text: "Your prediction:"
+      - strong: 100% green
+    - table "Observed color, compared with your prediction":
+      - caption: Observed color, compared with your prediction
+      - rowgroup:
+        - row "Appearance Observed":
+          - columnheader "Appearance"
+          - columnheader "Observed"
+      - rowgroup:
+        - row "yellow 0.0% 0/10":
+          - rowheader "yellow"
+          - cell "0.0% 0/10":
+            - strong: 0.0%
+            - generic: 0/10
+        - row "green 100.0% 10/10":
+          - rowheader "green"
+          - cell "100.0% 10/10":
+            - strong: 100.0%
+            - generic: 10/10
+    - paragraph: Includes peas of both shapes.
+  - generic "See shape + color combinations"
+  - generic: The harvested peas are the offspring. Planting one makes it a parent in the next cross.
+  - generic "Review your predicted letters in action"
+  - 'generic "Your recorded prediction: 50% round, 50% wrinkled · 100% green"'
+  - option "Choose a prediction"
+  - option "Round · use R/r" [selected]
+  - option "Wrinkled · use W/w"
+  - option "Choose a prediction"
+  - option "Yellow · use Y/y"
+  - option "Green · use G/g" [selected]
+  - paragraph: All of these offspring remain in your seed collection. You can save favorites for later crosses now.
+  - button "Open seed tray"
+  - 'button "Next: explain the starting peas" [disabled]'
+  - status: Collect at least 100 offspring first (10 collected).
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"
