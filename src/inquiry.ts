@@ -86,14 +86,14 @@ export function cross2NextActions(s: Session): { target: string; message: string
     const p = upgradePrediction(e.firstPrediction ?? e.prediction);
     const choice = s.notes.reviewChoice;
     if (!["keep", "revise"].includes(choice))
-      actions.push({ target: "review-keep", message: "Choose Keep my key or Revise my dominance idea." });
+      actions.push({ target: "review-keep", message: "Choose whether to keep your letter choices or change which version you think is dominant." });
     else {
       const shape = choice === "keep" ? p.shapeDominant : s.notes.reviewShape;
       const color = choice === "keep" ? p.colorDominant : s.notes.reviewColor;
       if (!["round", "wrinkled"].includes(shape))
-        actions.push({ target: choice === "revise" ? "review-shape" : "review-revise", message: "Choose a shape dominance idea under Revise." });
+        actions.push({ target: choice === "revise" ? "review-shape" : "review-revise", message: "Choose which shape you think is dominant: round (R/r) or wrinkled (W/w)." });
       if (!["yellow", "green"].includes(color))
-        actions.push({ target: choice === "revise" ? "review-color" : "review-revise", message: "Choose a color dominance idea under Revise." });
+        actions.push({ target: choice === "revise" ? "review-color" : "review-revise", message: "Choose which color you think is dominant: yellow (Y/y) or green (G/g)." });
     }
     if (!noteReady(s.notes.reviewReason))
       actions.push({ target: "review-reason", message: s.notes.reviewReason?.trim()

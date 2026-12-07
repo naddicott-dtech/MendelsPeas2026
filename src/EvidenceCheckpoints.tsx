@@ -204,24 +204,24 @@ function KeyFields({
     <div class="two-fields">
       <SelectField
         id={prefix + "-shape"}
-        label="Shape dominance idea"
+        label="I think this shape is dominant"
         value={shape}
         disabled={disabled}
         onChange={(v) => onChange("Shape", v)}
         options={[
-          ["round", "Round · R/r"],
-          ["wrinkled", "Wrinkled · W/w"],
+          ["round", "Round · use R/r"],
+          ["wrinkled", "Wrinkled · use W/w"],
         ]}
       />
       <SelectField
         id={prefix + "-color"}
-        label="Color dominance idea"
+        label="I think this color is dominant"
         value={color}
         disabled={disabled}
         onChange={(v) => onChange("Color", v)}
         options={[
-          ["yellow", "Yellow · Y/y"],
-          ["green", "Green · G/g"],
+          ["yellow", "Yellow · use Y/y"],
+          ["green", "Green · use G/g"],
         ]}
       />
     </div>
@@ -240,13 +240,13 @@ export function ModelReview({
     setSession((prev) => ({ ...prev, notes: { ...prev.notes, [key]: value } }));
   return (
     <section class="model-review" data-testid="model-review">
-      <h2>Before Cross 3: keep or revise?</h2>
+      <h2>Keep or change your letter choices before Cross 3?</h2>
       <p>
-        A matching result supports a model, but one cross may fit more than one
-        explanation. Check it against your earlier evidence.
+        Check your letter choices and proposed parent allele pairs against your
+        earlier evidence. One cross may fit more than one explanation.
       </p>
       <details class="recorded-prediction" open>
-        <summary>Your recorded Cross 2 model</summary>
+        <summary>Your recorded Cross 2 choices</summary>
         {predictionLines(p)
           .slice(0, 3)
           .map((line) => (
@@ -261,12 +261,12 @@ export function ModelReview({
               <strong>
                 Recorded:{" "}
                 {s.modelReview.choice === "keep"
-                  ? "keep my key"
-                  : "revise my key"}
+                  ? "keep my letter choices"
+                  : "change my letter choices"}
               </strong>
               <p>{s.modelReview.reason}</p>
               <p>
-                Next key: {s.modelReview.shapeDominant} dominant;{" "}
+                Letter choices for Cross 3: {s.modelReview.shapeDominant} dominant;{" "}
                 {s.modelReview.colorDominant} dominant. Your earlier guesses
                 stay in your report.
               </p>
@@ -274,11 +274,11 @@ export function ModelReview({
           ) : (
             <>
               <fieldset>
-                <legend>What will you do with your letter key?</legend>
+                <legend>What will you do with your letter choices?</legend>
                 <div class="two-fields">
                   {[
-                    ["keep", "Keep my key and test it again"],
-                    ["revise", "Revise my dominance idea"],
+                    ["keep", "Keep these letter choices"],
+                    ["revise", "Change which version I think is dominant"],
                   ].map(([value, label]) => (
                     <label class="radio-choice">
                       <input
@@ -316,7 +316,7 @@ export function ModelReview({
               )}
               <TextAnswer
                 id="review-reason"
-                label="Pick one experiment. What did your current idea lead you to expect? What happened? If you don’t know how to predict this yet, say so; name the step you need help with if you can."
+                label="Pick one experiment. What did your letter choices and proposed parent allele pairs lead you to expect? What happened? If you don’t know how to predict this yet, say so; name the step you need help with if you can."
                 placeholder="Name the experiment you are thinking about. A comparison or an honest uncertainty is useful."
                 value={s.notes.reviewReason ?? ""}
                 onChange={(v) => setNote("reviewReason", v)}
@@ -325,8 +325,8 @@ export function ModelReview({
                   : undefined}
               />
               <p class="small muted">
-                Continue records this decision. Cross 3 has a different child:
-                you will still choose that child’s allele pairs.
+                You’ll choose allele pairs for each Cross 3 parent next. Your
+                original guesses stay in your report.
               </p>
             </>
           )}

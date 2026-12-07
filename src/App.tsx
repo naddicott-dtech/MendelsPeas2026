@@ -547,7 +547,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
                   ? "Now cross the original round yellow seed with the original wrinkled green seed. Predict the two traits separately."
                   : s.step === 3
                     ? "Take a yellow offspring from Cross 1 and cross it with the original wrinkled green starter. Which allele pairs could explain what you have seen?"
-                    : "This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Use this comparison to test your explanation."}
+                    : "This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Your letter choices carry forward. Now propose allele pairs for each of these two parent peas."}
               </p>
             )}
             {s.step === 3 && !checkpointActive && (

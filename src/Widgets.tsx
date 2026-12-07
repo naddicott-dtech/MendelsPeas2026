@@ -534,8 +534,8 @@ export function PredictionEditor({
       {isModel ? (
         <>
           <p class="muted">
-            Build a hypothesis. These letters describe what <em>you think</em>{" "}
-            is inside the parents.
+            First choose which version of each trait you think is dominant.
+            Then use those letters to propose allele pairs for each parent pea.
           </p>
           <div class="two-fields">
             <SelectField
@@ -1169,7 +1169,7 @@ export function ExperimentPanel({
             onClick={onReview}
           >
             {e.id === "cross-2"
-              ? "Next: keep or revise your model"
+              ? "Next: keep or change your letter choices"
               : "Next: explain the starting peas"}
           </button>
           <p class="gate-hint" role="status">

@@ -95,9 +95,9 @@ describe("evidence checkpoints", () => {
         key === STORAGE_KEY ? JSON.stringify(s) : null,
     });
     expect(loadSession()).toEqual(s);
-    expect(reportText(s)).toContain("G means green");
+    expect(reportText(s)).toContain("G = green");
     expect(reportText(s)).toContain(
-      "Decision: revise. Next key: round dominant; yellow dominant.",
+      "Decision: revise. Letter choices for Cross 3: round dominant; yellow dominant.",
     );
   });
   it("requires sufficient data before recording a review or submitting a debrief", () => {

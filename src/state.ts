@@ -643,8 +643,8 @@ export function predictionLines(raw: Prediction): string[] {
     const a = p.shapeDominant === "round" ? "R" : "W",
       b = p.colorDominant === "yellow" ? "Y" : "G";
     return [
-      `Hypothesis: ${a} means ${p.shapeDominant}; ${b} means ${p.colorDominant}.`,
-      `Parent 1: ${compactAlleles(p.leftShape)}${compactAlleles(p.leftColor)}; Parent 2: ${compactAlleles(p.rightShape)}${compactAlleles(p.rightColor)}.`,
+      `Your letter choices: ${a} = ${p.shapeDominant}; ${b} = ${p.colorDominant}. Uppercase marks the version you think is dominant.`,
+      `Proposed allele pairs — Parent 1: ${compactAlleles(p.leftShape)}${compactAlleles(p.leftColor)}; Parent 2: ${compactAlleles(p.rightShape)}${compactAlleles(p.rightColor)}.`,
       `Model predicts ${predictionTraitText(p, "shape")} · ${predictionTraitText(p, "color")}.`,
       ...(p.attempts ?? []).map((x) => {
         const fieldNames: Record<AlleleField, string> = {
@@ -745,9 +745,9 @@ export function reportText(s: Session): string {
   if (s.modelReview) {
     const r = s.modelReview;
     lines.push(
-      "BEFORE CROSS 3 · KEEP OR REVISE",
+      "BEFORE CROSS 3 · LETTER CHOICES",
       ...predictionLines(r.previous),
-      `Decision: ${r.choice}. Next key: ${r.shapeDominant} dominant; ${r.colorDominant} dominant.`,
+      `Decision: ${r.choice}. Letter choices for Cross 3: ${r.shapeDominant} dominant; ${r.colorDominant} dominant.`,
       `Reason: ${r.reason}`,
       "",
     );

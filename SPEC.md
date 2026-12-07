@@ -245,3 +245,8 @@ No required writing, response validation, report mutation, completion state, or 
 ### Honors prerequisite correction — teacher clarification, 2026-12-04
 
 NONE of the students have been taught crossing over/meiosis before this lesson. Treat recombination as a new concept for all honors students, not optional review of prior meiosis knowledge. A compact explanation of how recombination happens is appropriate; a full treatment of meiosis is out of scope for the one-day lesson. The optional diagram must not rely on unexplained chromosome/chromatid mechanics. Some students will retain partial understanding within the available time; do not add mandatory writing or claim mastery from successful completion. Prior virtual learners disclosed existing genetics knowledge, so their success does not establish that the current sequence teaches this prerequisite from scratch.
+
+
+### Real-student wording correction — 2026-12-07
+
+Teacher observed one student reach about Cross 3 in roughly15 minutes. The keep/revise checkpoint’s vague “model” and “it” language obscured the requested decision. This is one observation, not a timing or learning validation. Checkpoint and transition now explicitly ask whether to keep/change letter choices (R/r vs W/w; Y/y vs G/g), separately label the proposed allele pairs in each parent, and explain that Cross 3 requires parent allele pairs next. Nearby prediction/debrief selectors use the same dominance wording. Original guesses, uncertainty path, validation, report data and progression behavior are preserved.
