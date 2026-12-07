@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useModelAttention } from "./useModelAttention";
+import { useEffect, useRef } from "preact/hooks";
 import { ContributionTrace } from "./ContributionTracePanel";
 import { Pea } from "./Garden";
 import { aggregateCounts } from "./genetics";
 import { Help, SelectField, TextAnswer } from "./Widgets";
 import {
   alleleFields,
-  alleleCount,
   coreComplete,
   coreSeeds,
   getExperiment,
@@ -352,28 +352,11 @@ export function DebriefPanel({
   };
   const last = d.attempts.at(-1),
     checked = debriefModelChecked(s);
-  // Only notation/copy-count blockers get a nudge, never a wrong biological guess.
-  const unfinished = alleleFields.filter((field) => {
-    const dominant = field.endsWith("Shape") ? p.shapeDominant : p.colorDominant;
-    const letter = field.endsWith("Shape")
-      ? dominant === "round" ? "R" : "W"
-      : dominant === "yellow" ? "Y" : "G";
-    return !!dominant && !!p[field].trim() && alleleCount(p[field], letter) === null;
-  });
-  const editSignature = JSON.stringify([p.shapeDominant, p.colorDominant, ...alleleFields.map(field => p[field])]);
-  const [nudgedEdit, setNudgedEdit] = useState("");
-  const needsNudge = unfinished.length > 0 && !d.complete;
-  const nudged = needsNudge && nudgedEdit === editSignature;
-  useEffect(() => {
-    setNudgedEdit("");
-    if (!needsNudge) return;
-    const timer = window.setTimeout(() => setNudgedEdit(editSignature), 8000);
-    return () => window.clearTimeout(timer);
-  }, [editSignature, needsNudge]);
+  const { fields: unfinished, nudged, nudgeNow } = useModelAttention(experiment, !d.complete, true);
   const fieldName = (field: (typeof alleleFields)[number]) =>
     `${field.startsWith("left") ? "Original round yellow starter" : "Original wrinkled green starter"} · ${field.endsWith("Shape") ? "shape" : "color"}`;
   const goToField = (field: (typeof alleleFields)[number]) => {
-    setNudgedEdit(editSignature);
+    nudgeNow();
     const input = document.getElementById("debrief-" + field);
     input?.scrollIntoView({ block: "center", behavior: s.reduceMotion ? "instant" : "smooth" });
     input?.focus({ preventScroll: true });

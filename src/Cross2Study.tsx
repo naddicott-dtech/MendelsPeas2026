@@ -2,7 +2,7 @@ import { aggregateCounts } from "./genetics";
 import { commitHonors, finishHonorsReview } from "./honorsInquiry";
 import { commitReview } from "./inquiry";
 import { App } from "./App";
-import { emptyPrediction, getExperiment, harvest, newSession, type Session } from "./state";
+import { coreSeeds, makeExperiment, emptyPrediction, getExperiment, harvest, newSession, type Session } from "./state";
 
 // DEV-only, synthetic earlier work. Mounted only under a checkpoint-* trial namespace.
 // Uses the real lesson, controls and gates; never imports or copies browser records.
@@ -77,3 +77,15 @@ export function transitionStudySession(): Session {
   return { ...s, step: 4, maxStep: 4 };
 }
 export function TransitionStudy() { return <App makeInitialSession={transitionStudySession} />; }
+
+// Synthetic near-limit sample for collection-control QA, never a learner record.
+export function CollectionStudy() {
+  const makeInitialSession = () => {
+    let s: Session = { ...honorsStudySession(), route: "regular" };
+    const e = makeExperiment("custom-1", "Custom cross 1", coreSeeds());
+    e.prediction = { ...emptyPrediction(), shape: "50", color: "50" };
+    s = harvest(s, e, 9995);
+    return s;
+  };
+  return <App makeInitialSession={makeInitialSession} />;
+}

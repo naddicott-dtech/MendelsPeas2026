@@ -237,11 +237,12 @@ export function getExperiment(s: Session, id: string): Experiment {
   );
 }
 export const GUIDED_SAMPLE_LIMIT = 300;
+export const EXPLORATION_SAMPLE_LIMIT = 10_000;
 export function isGuidedExperiment(e: Experiment): boolean {
   return ["self-yellow", "self-green", "cross-1", "cross-2", "cross-3"].includes(e.id) && !e.linked;
 }
 export function collectionRemaining(e: Experiment): number {
-  return isGuidedExperiment(e) ? Math.max(0, GUIDED_SAMPLE_LIMIT - e.offspring.length) : Infinity;
+  return Math.max(0, (isGuidedExperiment(e) ? GUIDED_SAMPLE_LIMIT : EXPLORATION_SAMPLE_LIMIT) - e.offspring.length);
 }
 export function harvest(s: Session, e: Experiment, n: number): Session {
   n = Math.min(n, collectionRemaining(e));

@@ -13,6 +13,7 @@ import {
 } from "./AlleleModel";
 import {
   collectionRemaining,
+  EXPLORATION_SAMPLE_LIMIT,
   isGuidedExperiment,
   predictionTraitText,
   upgradePrediction,
@@ -985,7 +986,7 @@ export function ExperimentPanel({
                 onClick={() => onHarvest(Math.min(10, remaining))}
               >
                 {e.offspring.length
-                  ? "Collect 10 more"
+                  ? `Collect ${remaining > 0 ? Math.min(10, remaining) : 10} more`
                   : "Collect the first 10"}
               </button>
             )}
@@ -1005,7 +1006,7 @@ export function ExperimentPanel({
                 }
               >
                 {remaining === 0 ? "Collection complete" : honors
-                  ? "Collect and grow 500"
+                  ? `Collect and grow ${Math.min(500, remaining)}`
                   : e.offspring.length < 100
                     ? "Collect " +
                       (100 - e.offspring.length) +
@@ -1019,6 +1020,13 @@ export function ExperimentPanel({
                 percentages.
               </span>
             )}
+            {!isGuidedExperiment(e) && remaining === 0 && <div class="sample-ready-cue" role="status" data-testid="exploration-cap">
+              <div><strong>Collection limit reached · {EXPLORATION_SAMPLE_LIMIT.toLocaleString()} peas per experiment.</strong>
+                <p>You have a large sample to compare. {honors ? "A larger sample does not guarantee an exact match to the RF setting." : "Even a predicted 50/50 split may never land on exactly 50/50. Larger samples tend to get closer in percentage; each new pea can move the result either way."}</p>
+                <p>Keep these results, save any seeds you want, and continue below. You can start another experiment.</p>
+              </div>
+            </div>}
+            {!isGuidedExperiment(e) && !honors && e.offspring.length >= 1000 && remaining > 0 && <p class="gate-hint" data-testid="exploration-sample-hint">Exploring a 50/50 prediction? Bigger samples tend to get closer in percentage, but do not guarantee an exact split. You can keep exploring, up to {EXPLORATION_SAMPLE_LIMIT.toLocaleString()} peas in this experiment.</p>}
             {guidedSampleReady ? (
               <div class="sample-ready-cue" role="status" data-testid="sample-ready-cue">
                 <div>

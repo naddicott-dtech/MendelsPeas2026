@@ -20,7 +20,7 @@ export function nextGardenAction(e: Experiment): GardenAction {
   const remaining = collectionRemaining(e);
   if (remaining === 0) return {kind:'harvest', label:'Sample complete · enough to see the pattern', disabled:true, count:0};
   const count = Math.min(remaining, !e.offspring.length ? 10 : e.linked ? 500 : e.offspring.length < 100 ? 100-e.offspring.length : 100);
-  return {kind:'harvest', label: !e.offspring.length ? 'Collect the first 10' : e.linked ? 'Collect and grow 500' : e.offspring.length < 100 ? `Collect ${count} more · reach 100` : `Collect ${count} more`, disabled:false, count};
+  return {kind:'harvest', label: !e.offspring.length ? 'Collect the first 10' : e.linked ? `Collect and grow ${count}` : e.offspring.length < 100 ? `Collect ${count} more · reach 100` : `Collect ${count} more`, disabled:false, count};
 }
 
 // Pod grouping is only a display convention. It never samples or changes seeds.

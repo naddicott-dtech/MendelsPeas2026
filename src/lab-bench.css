@@ -130,3 +130,7 @@ thead th { background: #edf2f8; color: #42566b; }
 @keyframes notation-nudge { 50% { box-shadow: 0 0 0 6px #d8982938; } }
 .reduce-motion .needs-attention { animation: none; }
 @media (prefers-reduced-motion: reduce) { .needs-attention { animation: none !important; } }
+.allele-attention.needs-attention { background: #fff3ce; outline: 2px solid #a96617; outline-offset: 3px; animation: notation-nudge 1.4s ease-in-out 2; }
+.model-next-action.needs-attention { padding: 8px; }
+.gene-entry.needs-attention .field-nudge { color: #774810; font-weight: 700; }
+.reduce-motion .allele-attention.needs-attention { animation: none; }

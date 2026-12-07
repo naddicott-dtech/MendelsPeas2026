@@ -69,6 +69,17 @@ describe("optional RF experiments", () => {
     expect(restored.rfExploration!.trials[1].experiment.firstPrediction?.reason).toBe(rfPredictions[3][0]);
     expect(reportText(restored)).toBe(before);
   });
+  it("stops optional RF collection at the limit without losing the trial or its check", () => {
+    let s = plantAndCollect(startRFTrial(complete(), 17, predict), 10_500);
+    const id = s.rfExploration!.selectedId;
+    expect(s.rfExploration!.trials[0].experiment.offspring).toHaveLength(10_000);
+    s = updateRFTrial(s, id, trial => ({ ...trial, estimate: "17" }));
+    s = checkRFTrial(s, id);
+    const trial = s.rfExploration!.trials[0];
+    expect(harvestRFTrial(s, id, 500)).toBe(s);
+    expect(s.rfExploration!.trials[0]).toBe(trial);
+    expect(trial.check).toBeDefined();
+  });
   it("checks optional calculations against the sample, and invalidates feedback when more offspring arrive", () => {
     let s = plantAndCollect(startRFTrial(complete(), 17, predict), 500);
     const id = s.rfExploration!.selectedId;

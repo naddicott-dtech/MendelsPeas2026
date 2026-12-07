@@ -1,6 +1,6 @@
 import { aggregateCounts } from "./genetics";
 import { honorsReady } from "./honorsInquiry";
-import { harvest, honorsSeeds, makeExperiment, noteReady, type Experiment, type Session } from "./state";
+import { collectionRemaining, harvest, honorsSeeds, makeExperiment, noteReady, type Experiment, type Session } from "./state";
 
 export type RFTrial = { experiment: Experiment; estimate: string; check?: { total: number; estimate: string; correct: boolean } };
 export type RFExploration = { open: boolean; selectedId: string; trials: RFTrial[] };
@@ -34,7 +34,7 @@ export function updateRFTrial(s: Session, id: string, update: (trial: RFTrial) =
 }
 export function harvestRFTrial(s: Session, id: string, count: number): Session {
   const trial = s.rfExploration?.trials.find(trial => trial.experiment.id === id);
-  if (!trial || !["fertilized", "harvested"].includes(trial.experiment.phase)) return s;
+  if (!trial || !["fertilized", "harvested"].includes(trial.experiment.phase) || collectionRemaining(trial.experiment) === 0) return s;
   // Reuse the engine but retain only this optional experiment, never its temporary
   // placement in the required experiment dictionary or any required report fields.
   const experiment = harvest(s, trial.experiment, count).experiments[id];

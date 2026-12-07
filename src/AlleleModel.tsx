@@ -1,3 +1,4 @@
+import { useModelAttention } from "./useModelAttention";
 import { useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { phenotype } from "./genetics";
@@ -31,9 +32,11 @@ function goToField(id: string) {
 }
 export function ModelNextAction({ experiment: e }: { experiment: Experiment }) {
   const next = modelNextStep(e);
+  const { fields, nudged } = useModelAttention(e, e.phase === "choose");
+  const highlight = nudged && fields.some(field => alleleFieldId(e.id, field) === next?.target);
   if (!next) return null;
   return (
-    <div class="model-next-action" data-testid="model-next-action">
+    <div class={`model-next-action allele-attention${highlight ? " needs-attention" : ""}`} data-testid="model-next-action">
       <span>Next:</span>
       <button
         type="button"
@@ -175,6 +178,7 @@ export function AlleleModel({
     typeof location !== "undefined" &&
     new URLSearchParams(location.search).get("modelIntro") === "copies";
   const model = { ...e, prediction: p };
+  const { fields: blockedFields, nudged } = useModelAttention(model, !locked);
   const problem = modelFieldProblem(model, active);
   const dominant = trait === "shape" ? p.shapeDominant : p.colorDominant;
   const letter =
@@ -195,6 +199,7 @@ export function AlleleModel({
         : "yellow";
   return (
     <div class="model-workbench">
+      <span class="sr-only" role="status">{nudged ? "Plant is waiting for an allele-field update. The highlighted fields and the Next link beside Plant explain what needs attention." : ""}</span>
       <div class="model-parent-fields">
         {e.parents.map((parent, i) => (
           <fieldset disabled={locked}>
@@ -212,11 +217,11 @@ export function AlleleModel({
                 const show =
                   !locked &&
                   !!issue &&
-                  (!!touched[field] ||
+                  ((nudged && blockedFields.includes(field)) || !!touched[field] ||
                     issue.kind === "key-conflict" ||
                     issue.kind === "notation");
                 return (
-                  <div class="gene-entry">
+                  <div class={`gene-entry allele-attention${nudged && blockedFields.includes(field) ? " needs-attention" : ""}`}>
                     <label class="field" for={id}>
                       <span>
                         {t === "shape" ? "Shape alleles" : "Color alleles"}

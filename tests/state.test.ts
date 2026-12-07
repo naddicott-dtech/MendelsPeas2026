@@ -53,6 +53,26 @@ describe("lesson integrity", () => {
     }
   });
 
+  it("bounds exploration at 10,000 without truncating existing samples or disabling new experiments", () => {
+    for (const id of ["custom-1", "explore-1", "honors-observe"]) {
+      let s = session();
+      const e = makeExperiment(id, "Synthetic exploration", coreSeeds(), id.startsWith("honors"));
+      s = harvest(s, e, 6000);
+      const earlier = s.experiments[id].offspring.slice();
+      s = harvest(s, s.experiments[id], 3995);
+      s = harvest(s, s.experiments[id], 500);
+      expect(s.experiments[id].offspring).toHaveLength(10_000);
+      expect(s.experiments[id].lastBatchSize).toBe(5);
+      expect(s.experiments[id].offspring.slice(0, 6000)).toEqual(earlier);
+      expect(harvest(s, s.experiments[id], 100)).toBe(s);
+      const legacy = { ...s.experiments[id], offspring: [...s.experiments[id].offspring, ...earlier.slice(0, 5)] };
+      const restored = { ...s, experiments: { ...s.experiments, [id]: legacy } };
+      expect(harvest(restored, legacy, 100)).toBe(restored);
+      expect(restored.experiments[id].offspring).toHaveLength(10_005);
+      expect(harvest(s, makeExperiment("custom-2", "Another cross", coreSeeds()), 100).experiments["custom-2"].offspring).toHaveLength(100);
+    }
+  });
+
   it("collects same-looking offspring in observed order without choosing favorable hidden alleles", () => {
     const e = makeExperiment("self-yellow", "Yellow self", coreSeeds());
     const mixed = makeSeed({
