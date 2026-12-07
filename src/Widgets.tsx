@@ -830,6 +830,7 @@ export function ExperimentPanel({
   onReview,
   predictionChoices,
   allowSeedSaving = true,
+  collectionNotice,
 }: {
   experiment: Experiment;
   onChange: (e: Experiment) => void;
@@ -841,6 +842,7 @@ export function ExperimentPanel({
   onReview?: () => void;
   predictionChoices?: [string, string][];
   allowSeedSaving?: boolean;
+  collectionNotice?: ComponentChildren;
 }) {
   const [tray, setTray] = useState(false),
     [page, setPage] = useState(0),
@@ -1027,6 +1029,7 @@ export function ExperimentPanel({
               </div>
             </div>}
             {!isGuidedExperiment(e) && !honors && e.offspring.length >= 1000 && remaining > 0 && <p class="gate-hint" data-testid="exploration-sample-hint">Exploring a 50/50 prediction? Bigger samples tend to get closer in percentage, but do not guarantee an exact split. You can keep exploring, up to {EXPLORATION_SAMPLE_LIMIT.toLocaleString()} peas in this experiment.</p>}
+            {collectionNotice}
             {guidedSampleReady ? (
               <div class="sample-ready-cue" role="status" data-testid="sample-ready-cue">
                 <div>

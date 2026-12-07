@@ -1,3 +1,4 @@
+import { customOutcomeText, type CustomReportChoice } from "./customInquiry";
 import type { RFExploration } from "./rfExploration";
 import { traceReport } from "./contributionTrace";
 import { honorsReady, pairNames, type HonorsDecision } from "./honorsInquiry";
@@ -73,6 +74,7 @@ export type Session = {
   honorsFamilySeen?: boolean;
   honorsExplorationOpen?: boolean;
   rfExploration?: RFExploration;
+  customReportChoice?: CustomReportChoice;
 };
 export const STORAGE_KEY =
   "mendels-peas-2026-v1" +
@@ -753,6 +755,13 @@ export function reportText(s: Session): string {
       if (e.note) lines.push(`Experiment note: ${e.note}`);
       lines.push("");
     });
+  if (s.customReportChoice) {
+    const choice = s.customReportChoice;
+    lines.push("CUSTOM INVESTIGATION · COMPLETION PATH",
+      `Reported cross: ${s.experiments[choice.experimentId]?.title ?? choice.experimentId}`,
+      customOutcomeText(choice.outcome),
+      ...(choice.outcome === "repeat" ? ["Student continued after the notice that demonstrating a new pattern earns more credit."] : []), "");
+  }
   if (s.modelReview) {
     const r = s.modelReview;
     lines.push(

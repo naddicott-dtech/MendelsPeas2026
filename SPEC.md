@@ -1,6 +1,6 @@
 # Mendel’s Peas 2026 — working specification
 
-Updated 2026-12-03. Neal authorized implementation and virtual student testing in chat. This document records teacher decisions and the current prototype defaults; it supersedes the initial planning status in PLAN.md. Publishing is a separate step.
+Updated 2026-12-07. Neal authorized implementation and virtual student testing in chat. This document records teacher decisions and the current prototype defaults; it supersedes the initial planning status in PLAN.md. Publishing is a separate step.
 
 ## Purpose and instructional constraints
 
@@ -30,7 +30,7 @@ These are instructional stages, not a measured timing claim. Classroom timing re
 | Cross 1 | Original round yellow × original wrinkled green. Predict separate shape/color appearances; collect 10 then 90; explain. | 100 offspring, both offspring colors available, and explanation. Save an actual child of each color automatically. |
 | Cross 2 | Actual yellow child of Cross 1 × original wrinkled green starter. Choose dominance shorthand and propose both parents’ allele pairs; test. | 100 offspring, explicit keep/revise decision with evidence reason, and sample-size reflection. |
 | Cross 3 | Actual green child of Cross 1 × original wrinkled green starter. Use the reviewed key; enter fresh allele pairs, test, then reconcile the original starters. | 100 offspring, checked starter model, and one evidence/revision explanation. |
-| Investigation | Biology: custom cross with a new expected pattern. Honors: linkage/RF investigation. | Route-specific data and explanations. |
+| Investigation | Biology: aim for a new expected pattern; wrinkled-yellow alternative or explicit repeat continuation also permitted (2026-12-07). Honors: linkage/RF investigation. | Route-specific data and explanations. |
 | Report | Review preserved guesses, model revisions and data; copy/download. No repeat conclusion questions. | Completed debrief and route-specific investigation; optional exploration is separate. |
 
 ### Sample-size progression — teacher correction during live review
@@ -164,7 +164,7 @@ Teacher correction: “Design a different outcome” overemphasized completing o
 
 Students save an actual individual of an observed appearance into the two parent lists. A repeated pick takes the next unsaved matching individual in collection order; selection never favors a hidden genotype. Two visually identical seeds remain different individuals. No genotype, inferred purity, or “true breeding” badge is exposed. Earlier harvests and descendants remain available for more generations; honors source families stay separate from core breeding. Optional ideas invite crossing offspring, testing a line by self-pollination, or comparing same-looking seeds.
 
-Neal reaffirmed that an original self-cross or any earlier guided expected pattern must not satisfy the required custom investigation. Repeats remain available as experiments; they are explicitly labeled as not meeting the report challenge. The existing finish gate requires 100 offspring, a new underlying expected joint distribution relative to the guided experiments (not merely different random counts), and an explanation. An optional hint asks whether the student could produce roughly 75% round / 25% wrinkled without identifying the parents. Other experiments remain in the record.
+**Historical rule, superseded by the 2026-12-07 correction below:** Neal reaffirmed that an original self-cross or any earlier guided expected pattern must not satisfy the required custom investigation. Repeats remain available as experiments; they are explicitly labeled as not meeting the report challenge. The existing finish gate requires 100 offspring, a new underlying expected joint distribution relative to the guided experiments (not merely different random counts), and an explanation. An optional hint asks whether the student could produce roughly 75% round / 25% wrinkled without identifying the parents. Other experiments remain in the record.
 
 ## Focused checkpoint workspace — implemented, 2026-12-03
 
@@ -262,3 +262,15 @@ At100, collection becomes secondary and a gold “Find next step” cue beside c
 Teacher decision: preserve buttons and direct plant interaction, colocating the primary plant/grow/pollinate/collect controls immediately beneath the garden picture. Put tray/results and prediction details after those controls. When a prediction is ready, a return-to-garden link scrolls/focuses the unlocked plant action. Collection focus prefers Find next step once the required sample is complete. No duplicate distant primary controls or gate bypass.
 
 Debrief separates (1) choosing dominance and letter families from (2) typing two shape alleles and two color alleles for each original starter. Explicitly name the original peas, label each input as two alleles, and say the two letters can match or differ. Preserve original guesses and all existing help/uncertainty paths. After submitting a starter model, bring its feedback into view so collapsing the editor cannot hide the explanation introducing the earlier-key trace. No extra required writing.
+
+## Time-bounded custom completion — teacher correction, 2026-12-07
+
+Real tester feedback: one learner recreated Cross1 and could not see why progression was blocked; another used a new-looking wrinkled-yellow parent but reproduced an earlier expected mix. The new-pattern goal remains, but is no longer an absolute report gate.
+
+- Put the goal at investigation entry and a result/finish cue next to collection controls after100 offspring. Examples:75% round/25% wrinkled;75/25 for both shape and color;100% yellow. Other new expected joint distributions also count.75/25 color alone may repeat the yellow starter self-cross.
+- Require at least100 offspring and the existing explanation. Allow finishing a repeated pattern with a visible notice that demonstrating a new mix earns more credit. The explicit report button records this continuation path; there is no numerical grading automation.
+- Any sampled/documented custom cross with a wrinkled-yellow parent qualifies as the alternative exploration, even if its expected distribution matches a guided cross. It can be the first choice or a safe second attempt; no forced third attempt. Label it accepted exploration, not proof of novelty.
+- Report distinguishes new pattern, accepted wrinkled-yellow exploration, and continued repeat. Preserve all earlier tries, counts, predictions and explanations. Prefer genuinely new documented work when present.
+- While viewing an unfinished later attempt, request its explanation instead of displaying a completed earlier attempt's lower-credit warning. Navigation back to an existing report preserves the recorded completion path.
+
+This replaces only the earlier custom-pattern hard gate; core lesson, debrief and honors requirements remain.

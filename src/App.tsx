@@ -1,3 +1,4 @@
+import { customOutcome, customReportChoice, matchingEarlierCross } from "./customInquiry";
 import { RFExplorationPanel } from "./RFExplorationPanel";
 import { requiredHonorsComplete } from "./rfExploration";
 import { ChromosomeModel } from "./ChromosomeModel";
@@ -22,7 +23,6 @@ import {
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
   aggregateCounts,
-  expectedDistribution,
   phenotype,
   type Seed,
 } from "./genetics";
@@ -60,30 +60,8 @@ const steps = [
   "Your investigation",
   "Report",
 ];
-function isDifferent(e: Experiment, s: Session): boolean {
-  const d = expectedDistribution(...e.parents).shapeColor;
-  return !["self-yellow", "self-green", "cross-1", "cross-2", "cross-3"].some(
-    (id) => {
-      const old = s.experiments[id];
-      if (!old) return false;
-      const ref = expectedDistribution(...old.parents).shapeColor;
-      return Object.keys(d).every(
-        (k) =>
-          Math.abs(d[k as keyof typeof d] - ref[k as keyof typeof d]) < 1e-8,
-      );
-    },
-  );
-}
 function routeDone(s: Session): boolean {
-  if (s.route === "regular")
-    return Object.values(s.experiments).some(
-      (e) =>
-        e.id.startsWith("custom-") &&
-        e.offspring.length >= 100 &&
-        isDifferent(e, s) &&
-        noteReady(e.note || s.notes.custom),
-    );
-  return requiredHonorsComplete(s);
+  return s.route === "regular" ? !!customReportChoice(s) : requiredHonorsComplete(s);
 }
 function download(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
@@ -96,6 +74,7 @@ function download(text: string, name: string) {
 export function App({ makeInitialSession = newSession }: { makeInitialSession?: () => Session } = {}) {
   const [stored] = useState(() => loadSession());
   const [s, setS] = useState<Session>(() => stored ?? makeInitialSession());
+  const [reportCustomId, setReportCustomId] = useState("");
   const [resume, setResume] = useState(!!stored),
     [reset, setReset] = useState(false),
     [history, setHistory] = useState(false);
@@ -129,9 +108,13 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
     }));
   const setNote = (key: string, value: string) =>
     setS((prev) => ({ ...prev, notes: { ...prev.notes, [key]: value } }));
-  function go(step: number) {
+  function go(step: number, recordCustomChoice = false) {
     setS((prev) => {
       if (step === 4 && prev.step === 3) prev = commitReview(prev);
+      if (recordCustomChoice && step === 6 && prev.step === 5 && prev.route === "regular") {
+        const choice = customReportChoice(prev, reportCustomId);
+        if (choice) prev = { ...prev, customReportChoice: choice };
+      }
       const firstNotes = { ...prev.firstNotes };
       for (const [k, v] of Object.entries(prev.notes))
         if (noteReady(v) && !firstNotes[k]) firstNotes[k] = v;
@@ -192,7 +175,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
           class={"button primary" + (ready ? " next-ready" : "")}
           data-testid="continue"
           disabled={!ready}
-          onClick={() => go(step)}
+          onClick={() => go(step, step === 6)}
         >
           {label}
         </button>
@@ -653,20 +636,28 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
                 saveSeed={saveSeed}
               />
             ) : (
-              <CustomGarden session={s} setSession={setS} required />
+              <CustomGarden session={s} setSession={setS} required onActiveCross={setReportCustomId} />
             )}
             <section class="reflection">
               <h2>Ready to make your case?</h2>
               <p>
                 Your report brings your experiments and explanations together.
               </p>
+              {s.route === "regular" && customReportChoice(s, reportCustomId)?.outcome === "repeat" && (
+                <aside class="custom-completion-warning" role="status" data-testid="repeat-report-warning">
+                  <strong>You can finish without a new offspring pattern.</strong>
+                  <p>Continuing with this repeated pattern earns less credit than demonstrating a new mix of offspring. Your report will clearly record what you tried and that the new-pattern goal was not met.</p>
+                  <p>You can try another cross, or build your report now.</p>
+                </aside>
+              )}
+              {s.route === "regular" && customReportChoice(s, reportCustomId)?.outcome === "wrinkled-yellow" && <p class="checkpoint" data-testid="alternative-report-ready">Your wrinkled-yellow exploration counts. You can build your report; another attempt is optional.</p>}
               {next(
                 6,
-                routeDone(s),
+                s.route === "regular" ? !!customReportChoice(s, reportCustomId) : routeDone(s),
                 s.route === "honors"
                   ? "Finish your RF experiment, calculation, and explanations."
-                  : "Collect 100 offspring from a cross with a new expected pattern, and explain your choice.",
-                "Build my report",
+                  : "Collect at least 100 offspring and explain the cross you are viewing. A repeated pattern does not prevent you from finishing.",
+                s.route === "regular" && customReportChoice(s, reportCustomId)?.outcome === "repeat" ? "Build report with this repeated pattern" : "Build my report",
               )}
             </section>
           </>
@@ -844,10 +835,12 @@ function CustomGarden({
   session: s,
   setSession,
   required = false,
+  onActiveCross,
 }: {
   session: Session;
   setSession: SessionSetter;
   required?: boolean;
+  onActiveCross?: (id: string) => void;
 }) {
   const prefix = required ? "custom-" : "explore-";
   const [active, setActive] = useState(
@@ -859,7 +852,15 @@ function CustomGarden({
   const [left, setLeft] = useState(""),
     [right, setRight] = useState("");
   const seeds = availableSeeds(s);
+  useEffect(() => { onActiveCross?.(active); }, [active, onActiveCross]);
   const e = s.experiments[active];
+  const finishRef = useRef<HTMLDivElement>(null);
+  const outcome = e ? customOutcome(e, s) : undefined;
+  const matched = e ? matchingEarlierCross(e, s)?.title : undefined;
+  function seeFinishOptions() {
+    finishRef.current?.scrollIntoView({ block: "start", behavior: s.reduceMotion ? "instant" : "smooth" });
+    finishRef.current?.focus({ preventScroll: true });
+  }
   const setExp = (next: Experiment) =>
     setSession((prev) => ({
       ...prev,
@@ -891,17 +892,13 @@ function CustomGarden({
       </p>
       {required && (
         <aside class="breeding-challenge">
-          <strong>One cross for your report</strong>
-          <p>
-            Document a cross that produces a pattern you have not seen yet. You
-            can try other crosses along the way; each stays in your record.
-          </p>
+          <strong>Your goal: a NEW mix of offspring</strong>
+          <p>Look for different proportions from the earlier crosses—not just a new-looking parent or slightly different random counts. Collect at least 100 offspring and explain what you tried.</p>
+          <p>If your first try repeats a pattern, try a wrinkled-yellow parent next: that exploration also counts. You can also finish with a repeated pattern for less credit; the report will record that choice.</p>
           <details class="challenge-hint">
             <summary>Need a starting idea?</summary>
             <p>
-              Could you produce roughly 75% round and 25% wrinkled? Use your
-              allele model to think about possible parents. Different random
-              counts alone do not make a new pattern.
+              Some targets: roughly 75% round and 25% wrinkled; 75/25 for both shape and color; or 100% yellow offspring. These are examples—other new mixes count too. Use your allele model to choose possible parents. Different random counts alone do not make a new pattern.
             </p>
           </details>
         </aside>
@@ -969,20 +966,20 @@ function CustomGarden({
           }
           session={s}
           free
+          collectionNotice={required && e.offspring.length >= 100 ? <div class="custom-progress-cue" role="status" data-testid="custom-progress-cue">
+            <strong>{outcome === "new-pattern" ? "New offspring pattern found — ready to explain." : outcome === "wrinkled-yellow" ? "Wrinkled-yellow exploration counts — another attempt is optional." : `This mix repeats ${matched ?? "an earlier cross"}. You can still finish.`}</strong>
+            <button class="button primary" onClick={seeFinishOptions}>Review this result and finish ↓</button>
+          </div> : undefined}
         />
       )}
+      <div ref={finishRef} tabIndex={-1} class="custom-finish-options" data-testid="custom-finish-options">
       {required && e && e.offspring.length >= 100 && (
         <aside class="checkpoint" data-testid="custom-pattern-feedback">
-          <strong>
-            {isDifferent(e, s)
-              ? "A new expected pattern."
-              : "This expected pattern matches an earlier cross."}
-          </strong>
-          <p>
-            {isDifferent(e, s)
-              ? "Explain how your parent choices account for the offspring."
-              : "This cross is saved for exploration, but it does not meet the report challenge. Different random counts alone do not make a new pattern. Try another pair from your seed collection."}
-          </p>
+          <strong>{outcome === "new-pattern" ? "A new offspring pattern." : outcome === "wrinkled-yellow" ? "Wrinkled-yellow exploration accepted." : `This pattern matches ${matched ?? "an earlier cross"}.`}</strong>
+          <p>{outcome === "new-pattern" ? "Explain how your parent choices account for the offspring, then build your report."
+            : outcome === "wrinkled-yellow" ? "You tested a wrinkled-yellow parent. This counts as the alternative exploration, even though its expected proportions match an earlier cross. Explain what happened; you do not need another attempt."
+            : "A new parent can still produce a familiar mix of offspring. Explain what you tried below. You can try again with a wrinkled-yellow parent, or finish now for less credit without meeting the new-pattern goal."}</p>
+          {outcome === "repeat" && <p class="custom-target-hint"><strong>Want a target?</strong> Try for roughly <strong>75% round / 25% wrinkled</strong>, <strong>75/25 for both shape and color</strong>, or <strong>100% yellow offspring</strong>. Other new mixes count too. Use your parent allele ideas to plan the cross.</p>}
         </aside>
       )}
       {required && e ? (
@@ -1002,6 +999,7 @@ function CustomGarden({
           />
         )
       )}
+      </div>
     </section>
   );
 }

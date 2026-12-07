@@ -1,4 +1,4 @@
-import { aggregateCounts } from "./genetics";
+import { aggregateCounts, makeSeed } from "./genetics";
 import { commitHonors, finishHonorsReview } from "./honorsInquiry";
 import { commitReview } from "./inquiry";
 import { App } from "./App";
@@ -83,8 +83,31 @@ export function CollectionStudy() {
   const makeInitialSession = () => {
     let s: Session = { ...honorsStudySession(), route: "regular" };
     const e = makeExperiment("custom-1", "Custom cross 1", coreSeeds());
-    e.prediction = { ...emptyPrediction(), shape: "50", color: "50" };
+    e.prediction = { ...emptyPrediction(), shape: "50% round", color: "50% yellow" };
     s = harvest(s, e, 9995);
+    return s;
+  };
+  return <App makeInitialSession={makeInitialSession} />;
+}
+
+// Focused custom-completion QA: no real learner data or implied learner work.
+export function CustomStudy() {
+  const makeInitialSession = () => {
+    let s: Session = { ...honorsStudySession(), route: "regular" };
+    const first = makeExperiment("custom-1", "Custom cross 1", coreSeeds());
+    first.prediction = { ...emptyPrediction(), shape: "100% round", color: "50% yellow" };
+    first.firstPrediction = { ...first.prediction };
+    s = harvest(s, first, 100);
+    if (new URLSearchParams(location.search).get("customCase") === "wrinkled-yellow") {
+      s.experiments["custom-1"].note = "My first pair repeated the original cross.";
+      const second = makeExperiment("custom-2", "Custom cross 2", [
+        makeSeed({id:"qa-wy",shape:[0,0],color:[1,0],origin:"Cross 2"}),
+        makeSeed({id:"qa-rg",shape:[1,0],color:[0,0],origin:"Cross 1"}),
+      ]);
+      second.prediction = { ...emptyPrediction(), shape: "50% round", color: "50% yellow" };
+      second.firstPrediction = { ...second.prediction };
+      s = harvest(s, second, 100);
+    }
     return s;
   };
   return <App makeInitialSession={makeInitialSession} />;

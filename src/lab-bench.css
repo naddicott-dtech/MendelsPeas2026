@@ -134,3 +134,8 @@ thead th { background: #edf2f8; color: #42566b; }
 .model-next-action.needs-attention { padding: 8px; }
 .gene-entry.needs-attention .field-nudge { color: #774810; font-weight: 700; }
 .reduce-motion .allele-attention.needs-attention { animation: none; }
+.custom-progress-cue { display: grid; gap: 10px; width: 100%; padding: 14px; border: 2px solid #194cbd; background: #edf2f8; border-radius: 4px; }
+.custom-progress-cue .button { justify-self: start; }
+.custom-completion-warning { padding: 16px; border-left: 4px solid #a96617; background: #fff3ce; margin: 16px 0; }
+.custom-completion-warning p:last-child { margin-bottom: 0; }
+.custom-finish-options { scroll-margin-top: 16px; }
