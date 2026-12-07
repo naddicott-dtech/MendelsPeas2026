@@ -47,6 +47,17 @@ describe('direct garden actions preserve lesson gates',()=>{
     ten.linked=true;
     expect(nextGardenAction(ten).count).toBe(500);
   });
+  it('stops picture collection at the guided cap, including replay, without capping open exploration',()=>{
+    expect(nextGardenAction(experiment(290))).toMatchObject({disabled:false,count:10});
+    const capped=experiment(300);
+    expect(nextGardenAction(capped)).toMatchObject({disabled:true,count:0});
+    capped.phase='fertilized';
+    expect(nextGardenAction(capped).disabled).toBe(true);
+    capped.id='custom-1';
+    expect(nextGardenAction(capped)).toMatchObject({disabled:false,count:100});
+    capped.id='honors-observe'; capped.linked=true;
+    expect(nextGardenAction(capped)).toMatchObject({disabled:false,count:500});
+  });
   it('supports keyboard activation without repeat or disabled-target bypass',()=>{
     const e=experiment(), onAction=vi.fn();
     const scene=(disabled:boolean)=>elements(h(Garden,{experiment:e,action:{kind:'plant',label:'Plant',disabled},onAction})).find(n=>n.props['data-testid']==='scene-action');

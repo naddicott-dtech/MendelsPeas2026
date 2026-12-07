@@ -250,3 +250,9 @@ NONE of the students have been taught crossing over/meiosis before this lesson. 
 ### Real-student wording correction — 2026-12-07
 
 Teacher observed one student reach about Cross 3 in roughly15 minutes. The keep/revise checkpoint’s vague “model” and “it” language obscured the requested decision. This is one observation, not a timing or learning validation. Checkpoint and transition now explicitly ask whether to keep/change letter choices (R/r vs W/w; Y/y vs G/g), separately label the proposed allele pairs in each parent, and explain that Cross 3 requires parent allele pairs next. Nearby prediction/debrief selectors use the same dominance wording. Original guesses, uncertainty path, validation, report data and progression behavior are preserved.
+
+### Collection limit and next-step visibility — 2026-12-07
+
+Teacher/TA observation: students keep collecting100 more instead of noticing the unlocked next section. Guided starter tests and Crosses1–3 now stop at300 offspring; required10→100 sequence remains. Limit applies through the shared harvest operation, normal buttons, direct scene targets, and replay; existing larger saved samples are not truncated. Honors RF and custom/open breeding samples remain uncapped.
+
+At100, collection becomes secondary and a gold “Find next step” cue beside collection scrolls/focuses the actual next starter, explanation section, or end-of-experiment checkpoint action. It does not advance or bypass writing/seed saving. Enabled next actions have a persistent gold outline plus three gentle1.6-second pulses; labels stay visible, and app/system reduced motion removes animation. No timed auto-advance.

@@ -236,7 +236,17 @@ export function getExperiment(s: Session, id: string): Experiment {
     )
   );
 }
+export const GUIDED_SAMPLE_LIMIT = 300;
+export function isGuidedExperiment(e: Experiment): boolean {
+  return ["self-yellow", "self-green", "cross-1", "cross-2", "cross-3"].includes(e.id) && !e.linked;
+}
+export function collectionRemaining(e: Experiment): number {
+  return isGuidedExperiment(e) ? Math.max(0, GUIDED_SAMPLE_LIMIT - e.offspring.length) : Infinity;
+}
 export function harvest(s: Session, e: Experiment, n: number): Session {
+  n = Math.min(n, collectionRemaining(e));
+  if (n <= 0) return s; // Preserve existing larger samples; never truncate them.
+
   const salt = [...e.id].reduce(
     (acc, c) => Math.imul(acc, 31) + c.charCodeAt(0),
     0,

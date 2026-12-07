@@ -2783,3 +2783,34 @@ dialog::backdrop {
 @media (max-width: 480px) { .recombinant-possibilities { gap: .1rem; } .recombinant-possibility { padding: .1rem; } .recombinant-possibility span { font-size: .67rem; } .recombinant-possibility small { font-size: .65rem; } }
 
 .chromosome-interval-note { text-align: center; line-height: 1.4; margin: .25rem 0 .5rem; }
+
+
+/* A persistent next-step highlight; the brief slow pulse never hides the label. */
+.button.next-ready {
+  border: 3px solid #b08727;
+  box-shadow: 0 0 0 4px #f3df9d;
+  animation: next-step-pulse 1.6s ease-in-out 3;
+}
+.button.next-ready::after { content: " →"; }
+@keyframes next-step-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px #f3df9d; }
+  50% { box-shadow: 0 0 0 9px #f3df9d66; }
+}
+.sample-ready-cue {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background: #fff7dc;
+  border: 2px solid #b08727;
+  border-radius: 12px;
+}
+.sample-ready-cue p { margin: 6px 0 0; }
+.sample-ready-cue .button { flex-shrink: 0; }
+.sample-ready-cue .button::after { content: none; }
+.reflection:focus { outline: 3px solid #b08727; outline-offset: 6px; }
+@media (max-width: 700px) {
+  .sample-ready-cue { align-items: flex-start; flex-direction: column; }
+}

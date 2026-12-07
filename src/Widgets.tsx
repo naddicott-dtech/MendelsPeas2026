@@ -12,6 +12,8 @@ import {
   HypothesisInAction,
 } from "./AlleleModel";
 import {
+  collectionRemaining,
+  isGuidedExperiment,
   predictionTraitText,
   upgradePrediction,
   type AlleleIssue,
@@ -900,6 +902,17 @@ export function ExperimentPanel({
       phase: value,
       firstPrediction: e.firstPrediction ?? { ...e.prediction },
     });
+  const remaining = collectionRemaining(e);
+  const guidedSampleReady = isGuidedExperiment(e) && e.offspring.length >= 100;
+  function findNextStep() {
+    const target = hasModel
+      ? scene.current?.querySelector<HTMLElement>('[data-testid="next-checkpoint"]')
+      : scene.current?.closest('main')?.querySelector<HTMLElement>('[data-testid="next-starter"], .reflection');
+    if (!target) return;
+    if (target.tagName !== 'BUTTON') target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center", behavior: s.reduceMotion ? "instant" : "smooth" });
+  }
   const gardenAction = nextGardenAction(e);
   const runGardenAction = () => {
     if (gardenAction.disabled) return;
@@ -1014,7 +1027,8 @@ export function ExperimentPanel({
               <button
                 class={"button " + (e.offspring.length === 0 ? "primary" : "")}
                 data-testid="harvest-10"
-                onClick={() => onHarvest(10)}
+                disabled={remaining === 0}
+                onClick={() => onHarvest(Math.min(10, remaining))}
               >
                 {e.offspring.length
                   ? "Collect 10 more"
@@ -1023,25 +1037,26 @@ export function ExperimentPanel({
             )}
             {(honors || e.offspring.length >= 10) && (
               <button
-                class="button primary"
+                class={"button " + (guidedSampleReady ? "" : "primary")}
                 data-testid="harvest-batch"
+                disabled={remaining === 0}
                 onClick={() =>
                   onHarvest(
-                    honors
+                    Math.min(remaining, honors
                       ? 500
                       : e.offspring.length < 100
                         ? 100 - e.offspring.length
-                        : 100,
+                        : 100),
                   )
                 }
               >
-                {honors
+                {remaining === 0 ? "Collection complete" : honors
                   ? "Collect and grow 500"
                   : e.offspring.length < 100
                     ? "Collect " +
                       (100 - e.offspring.length) +
                       " more · reach 100"
-                    : "Collect 100 more"}
+                    : `Collect ${Math.min(100, remaining)} more`}
               </button>
             )}
             {!honors && e.offspring.length === 10 && (
@@ -1050,11 +1065,18 @@ export function ExperimentPanel({
                 percentages.
               </span>
             )}
-            {!honors && e.offspring.length >= 100 && (
-              <span class="gate-hint">
-                Required sample collected. Compare the first 10 with all{" "}
-                {e.offspring.length} in the table.
-              </span>
+            {guidedSampleReady ? (
+              <div class="sample-ready-cue" role="status" data-testid="sample-ready-cue">
+                <div>
+                  <strong>{remaining === 0 ? "That’s enough offspring to see the pattern." : "Required sample complete — ready for the next step."}</strong>
+                  <p>Use your results to continue the investigation below.</p>
+                </div>
+                <button class="button primary next-ready" data-testid="find-next-step" onClick={findNextStep}>
+                  Find next step ↓
+                </button>
+              </div>
+            ) : !honors && e.offspring.length >= 100 && (
+              <span class="gate-hint">Compare the first 10 with all {e.offspring.length} in the table.</span>
             )}
             <button class="text-button" onClick={() => {
               setReplay((n) => n + 1);
@@ -1163,7 +1185,7 @@ export function ExperimentPanel({
       {onReview && (
         <div class="continue-row">
           <button
-            class="button primary"
+            class={"button primary" + (e.offspring.length >= 100 ? " next-ready" : "")}
             data-testid="next-checkpoint"
             disabled={e.offspring.length < 100}
             onClick={onReview}

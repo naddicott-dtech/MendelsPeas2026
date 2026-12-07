@@ -28,6 +28,31 @@ function session() {
 }
 afterEach(() => vi.unstubAllGlobals());
 describe("lesson integrity", () => {
+  it("caps guided collection at 300 through the shared harvest action without losing earlier evidence", () => {
+    let s = session();
+    s = harvest(s, getExperiment(s, "cross-2"), 10);
+    const firstTen = s.experiments["cross-2"].offspring.slice();
+    s = harvest(s, getExperiment(s, "cross-2"), 285);
+    s = harvest(s, getExperiment(s, "cross-2"), 100);
+    const e = s.experiments["cross-2"];
+    expect(e.offspring).toHaveLength(300);
+    expect(e.lastBatchSize).toBe(5);
+    expect(e.offspring.slice(0, 10)).toEqual(firstTen);
+    expect(harvest(s, e, 10)).toBe(s);
+    expect(harvest(s, { ...e, phase: "fertilized" }, 100)).toBe(s);
+    const legacy = { ...e, offspring: [...e.offspring, ...firstTen] };
+    const older = { ...s, experiments: { ...s.experiments, "cross-2": legacy } };
+    expect(harvest(older, legacy, 100)).toBe(older);
+    expect(older.experiments["cross-2"].offspring).toHaveLength(310);
+  });
+  it("keeps larger samples available for custom and honors experiments", () => {
+    for (const id of ["custom-1", "free-1", "honors-observe", "rf-extra-1"]) {
+      const s = session();
+      const e = makeExperiment(id, "Synthetic exploration", coreSeeds(), id.includes("honors") || id.startsWith("rf-"));
+      expect(harvest(s, e, 500).experiments[id].offspring).toHaveLength(500);
+    }
+  });
+
   it("collects same-looking offspring in observed order without choosing favorable hidden alleles", () => {
     const e = makeExperiment("self-yellow", "Yellow self", coreSeeds());
     const mixed = makeSeed({

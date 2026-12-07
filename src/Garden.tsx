@@ -262,7 +262,7 @@ export function Garden({
       </svg>
       {action && onAction && <div class="scene-action-bar">
         <strong>{action.label}</strong>
-        <span>{action.disabled ? "Finish your prediction below to unlock the seed." : action.kind === "plant" ? "Or click the seed or pot." : action.kind === "grow" ? "Or click the planted pot." : action.kind === "pollinate" ? "Or click a flower on the pod-bearing plant." : e.phase === "fertilized" ? "Or click the new seed in the flower." : "Or click the pod-bearing plant to grow and harvest again."}</span>
+        <span>{action.disabled ? action.kind === "harvest" ? "Use your results below, then find the next step." : "Finish your prediction below to unlock the seed." : action.kind === "plant" ? "Or click the seed or pot." : action.kind === "grow" ? "Or click the planted pot." : action.kind === "pollinate" ? "Or click a flower on the pod-bearing plant." : e.phase === "fertilized" ? "Or click the new seed in the flower." : "Or click the pod-bearing plant to grow and harvest again."}</span>
       </div>}
       {e.phase === "harvested" && pods.length > 0 && <div class="pod-caption" data-testid="pod-caption">
         <span><strong>From this plant to your tray.</strong> Actual peas from this harvest, shown inside opened pods.</span>

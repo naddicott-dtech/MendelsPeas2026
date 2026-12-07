@@ -189,7 +189,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
     return (
       <div class="continue-row">
         <button
-          class="button primary"
+          class={"button primary" + (ready ? " next-ready" : "")}
           data-testid="continue"
           disabled={!ready}
           onClick={() => go(step)}
@@ -460,7 +460,7 @@ export function App({ makeInitialSession = newSession }: { makeInitialSession?: 
                       which is true breeding for both traits.
                     </p>
                     <button
-                      class="button primary"
+                      class="button primary next-ready"
                       data-testid="next-starter"
                       onClick={() => {
                         setSelfTab(
