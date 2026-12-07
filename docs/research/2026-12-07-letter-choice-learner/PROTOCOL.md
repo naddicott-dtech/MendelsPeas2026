@@ -1,0 +1,9 @@
+# Fresh checkpoint learner — 2026-12-07
+
+App frozen at70f2036 (published wording revision). Teacher asks whether a fresh struggling learner understands the checkpoint's decision and the following Cross3 task. No app edits during study.
+
+Fresh no-history agent `/root/fresh_checkpoint_learner_1207`; no prior trial context, corrected genotypes, or tested distinction in its initial instructions. Allowed prerequisites: played Pigeonetics, one contribution per parent, two copies per gene in a plant, uppercase/lowercase used for dominance. Uncertain how to infer genes or predict ratios. Explicit evidence ledger; no scripted wrong answers, mandated choice, or claimed erasure of pretraining. This is a diagnostic roleplay, not a validated human cognitive simulation.
+
+Starts at DEV-only synthetic Cross2 checkpoint using a fresh checkpoint-* browser namespace. Earlier predictions/data assigned, not learner-earned. Root operates learner-chosen controls and relays actual screenshots/full DOM; therefore cannot establish unassisted navigation, realistic memory load, or15-minute completion. Only synthetic data; normal teacher/browser session untouched. Measured viewport700×850.
+
+Before acting, ask neutral “what does this page want you to do next?” Let learner choose Keep/Change and provide its own written responses. After Continue, capture first interpretation before entries or coaching; let learner attempt the new task/help. At end, close page and give a concrete hypothetical to distinguish retaining a key from retaining a prior pea's genotype, plus a revision hypothetical to test whether changing notation overwrites original records or changes biological peas. Do not reveal desired distinctions before actual choices. Record errors, coaching/help, uncertainties, exact responses, and study limits. No forced full Cross3 harvest/debrief since the question concerns checkpoint→prediction transition.

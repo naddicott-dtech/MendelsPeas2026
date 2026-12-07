@@ -1,0 +1,172 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3" [disabled]:
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation" [disabled]:
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report" [disabled]:
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Biology · Cross 2
+  - heading "Put your explanation to a test." [level=1]
+  - generic "Cross 2 complete · 300 offspring · reopen garden and full results"
+  - text: ↓
+  - option "Choose a prediction"
+  - option "Round · use R/r" [selected]
+  - option "Wrinkled · use W/w"
+  - option "Choose a prediction"
+  - option "Yellow · use Y/y"
+  - option "Green · use G/g" [selected]
+  - group "Save seeds from Cross 2 · optional":
+    - generic "Save seeds from Cross 2 · optional"
+  - heading "Keep or change your letter choices before Cross 3?" [level=2]
+  - paragraph: Check your letter choices and proposed parent allele pairs against your earlier evidence. One cross may fit more than one explanation.
+  - generic "Your recorded Cross 2 choices"
+  - paragraph: "Your letter choices: R = round; G = green. Uppercase marks the version you think is dominant."
+  - paragraph: "Proposed allele pairs — Parent 1: Rrgg; Parent 2: rrGg."
+  - paragraph: Model predicts 50% round, 50% wrinkled · 50% yellow, 50% green.
+  - complementary:
+    - table "Your collected evidence":
+      - caption: Your collected evidence
+      - rowgroup:
+        - row "Experiment Shape Color":
+          - columnheader "Experiment"
+          - columnheader "Shape"
+          - columnheader "Color"
+      - rowgroup:
+        - row "Yellow starter · self-cross 100 offspring 100 round 0 wrinkled 75 yellow 25 green":
+          - rowheader "Yellow starter · self-cross 100 offspring":
+            - text: Yellow starter · self-cross
+            - generic: 100 offspring
+          - cell "100 round 0 wrinkled":
+            - strong: "100"
+            - text: round
+            - strong: "0"
+            - text: wrinkled
+          - cell "75 yellow 25 green":
+            - strong: "75"
+            - text: yellow
+            - strong: "25"
+            - text: green
+        - row "Green starter · self-cross 100 offspring 0 round 100 wrinkled 0 yellow 100 green":
+          - rowheader "Green starter · self-cross 100 offspring":
+            - text: Green starter · self-cross
+            - generic: 100 offspring
+          - cell "0 round 100 wrinkled":
+            - strong: "0"
+            - text: round
+            - strong: "100"
+            - text: wrinkled
+          - cell "0 yellow 100 green":
+            - strong: "0"
+            - text: yellow
+            - strong: "100"
+            - text: green
+        - row "Cross 2 · yellow child + green starter 300 offspring 144 round 156 wrinkled 149 yellow 151 green":
+          - rowheader "Cross 2 · yellow child + green starter 300 offspring":
+            - text: Cross 2 · yellow child + green starter
+            - generic: 300 offspring
+          - cell "144 round 156 wrinkled":
+            - strong: "144"
+            - text: round
+            - strong: "156"
+            - text: wrinkled
+          - cell "149 yellow 151 green":
+            - strong: "149"
+            - text: yellow
+            - strong: "151"
+            - text: green
+  - group "What will you do with your letter choices?":
+    - generic: What will you do with your letter choices?
+    - radio "Keep these letter choices"
+    - text: Keep these letter choices
+    - radio "Change which version I think is dominant"
+    - text: Change which version I think is dominant
+  - generic: Pick one experiment. What did your letter choices and proposed parent allele pairs lead you to expect? What happened? If you don’t know how to predict this yet, say so; name the step you need help with if you can.
+  - textbox "Pick one experiment. What did your letter choices and proposed parent allele pairs lead you to expect? What happened? If you don’t know how to predict this yet, say so; name the step you need help with if you can.":
+    - /placeholder: Name the experiment you are thinking about. A comparison or an honest uncertainty is useful.
+  - paragraph: You’ll choose allele pairs for each Cross 3 parent next. Your original guesses stay in your report.
+  - heading "What changes with a larger sample?" [level=3]
+  - complementary:
+    - table "Cross 2 · the first ten are included in the full sample":
+      - caption: Cross 2 · the first ten are included in the full sample
+      - rowgroup:
+        - row "Appearance First 10 All 300":
+          - columnheader "Appearance"
+          - columnheader "First 10"
+          - columnheader "All 300"
+      - rowgroup:
+        - row "round 30% 3/10 48.0% 144/300":
+          - rowheader "round"
+          - cell "30% 3/10":
+            - strong: 30%
+            - generic: 3/10
+          - cell "48.0% 144/300":
+            - strong: 48.0%
+            - generic: 144/300
+        - row "wrinkled 70% 7/10 52.0% 156/300":
+          - rowheader "wrinkled"
+          - cell "70% 7/10":
+            - strong: 70%
+            - generic: 7/10
+          - cell "52.0% 156/300":
+            - strong: 52.0%
+            - generic: 156/300
+        - row "yellow 40% 4/10 49.7% 149/300":
+          - rowheader "yellow"
+          - cell "40% 4/10":
+            - strong: 40%
+            - generic: 4/10
+          - cell "49.7% 149/300":
+            - strong: 49.7%
+            - generic: 149/300
+        - row "green 60% 6/10 50.3% 151/300":
+          - rowheader "green"
+          - cell "60% 6/10":
+            - strong: 60%
+            - generic: 6/10
+          - cell "50.3% 151/300":
+            - strong: 50.3%
+            - generic: 151/300
+  - generic: Compare the first 10 with all 300 offspring. Which percentages changed or stayed stable? Why trust a larger sample more?
+  - textbox "Compare the first 10 with all 300 offspring. Which percentages changed or stayed stable? Why trust a larger sample more?":
+    - /placeholder: Explain what you think. A specific uncertainty is useful, too.
+  - 'button "Help: Thinking about sample size"':
+    - generic: "?"
+    - text: Thinking about sample size
+  - button "Continue" [disabled]
+  - status:
+    - strong: "To continue:"
+    - list:
+      - button "Choose whether to keep your letter choices or change which version you think is dominant."
+      - button "Pick one experiment to compare your expectation with its result, or say where you need help predicting."
+      - button "Compare the first 10 with your full sample and explain your thinking about sample size."
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"

@@ -1,0 +1,145 @@
+- link "Skip to the investigation":
+  - /url: "#main"
+- banner:
+  - link "Mendel’s garden":
+    - /url: "#main"
+    - text: Mendel’s garden
+    - generic: AN INHERITANCE INVESTIGATION
+  - checkbox "Reduce motion"
+  - text: Reduce motion
+  - 'button "Help: About"':
+    - generic: "?"
+    - text: About
+- navigation "Investigation stages":
+  - button "1 Begin":
+    - generic: "1"
+    - generic: Begin
+  - button "2 Starting seeds":
+    - generic: "2"
+    - generic: Starting seeds
+  - button "3 Cross 1":
+    - generic: "3"
+    - generic: Cross 1
+  - button "4 Cross 2":
+    - generic: "4"
+    - generic: Cross 2
+  - button "5 Cross 3":
+    - generic: "5"
+    - generic: Cross 3
+  - button "6 Your investigation" [disabled]:
+    - generic: "6"
+    - generic: Your investigation
+  - button "7 Report" [disabled]:
+    - generic: "7"
+    - generic: Report
+- main:
+  - generic: Biology · Cross 3
+  - heading "Change one parent. Look again." [level=1]
+  - paragraph: This time, take a green offspring from Cross 1 and cross it with the same original wrinkled green starter. Your letter choices carry forward. Now propose allele pairs for each of these two parent peas.
+  - generic: Cross 3
+  - 'button "Help: Follow the seed"':
+    - generic: "?"
+    - text: Follow the seed
+  - region "From Cross 1 to Cross 3":
+    - generic: Previously · Cross 1
+    - img "round yellow pea"
+    - text: round
+    - text: yellow
+    - img "wrinkled green pea"
+    - text: wrinkled
+    - text: green
+    - generic: offspring
+    - img "round green pea"
+    - strong: round green
+    - generic: Child of Cross 1
+    - generic: Now a parent in Cross 3
+    - paragraph: The same seed keeps its inherited information when you plant it.
+    - button "Follow this seed"
+  - generic "Where these parents came from":
+    - img "round green pea"
+    - strong: round green
+    - generic: Cross 1
+    - img "wrinkled green pea"
+    - strong: wrinkled green
+    - generic: Original wrinkled green starter
+  - 'group "Two parent plants: Cross 1 and Original wrinkled green starter. choose."':
+    - generic: Pollen parent
+    - generic: Egg parent · grows the pods
+    - generic: Start with your prediction below.
+    - button "Plant these seeds"
+    - button "Plant these seeds"
+  - strong: Plant these seeds
+  - generic: Or click the seed or pot.
+  - generic: These are the seeds you will plant. Their genetic information stays hidden.
+  - region "Your prediction":
+    - heading "Predict before planting" [level=3]
+    - 'button "Help: Letter help"':
+      - generic: "?"
+      - text: Letter help
+    - paragraph: First choose which version of each trait you think is dominant. Then use those letters to propose allele pairs for each parent pea.
+    - generic: I think this shape is dominant
+    - combobox "I think this shape is dominant":
+      - option "Choose a prediction"
+      - option "Round · use R/r" [selected]
+      - option "Wrinkled · use W/w"
+    - generic: I think this color is dominant
+    - combobox "I think this color is dominant":
+      - option "Choose a prediction"
+      - option "Yellow · use Y/y"
+      - option "Green · use G/g" [selected]
+    - group "round green pea Selected offspring · round green":
+      - img "round green pea"
+      - text: Selected offspring · round green
+      - generic: Shape alleles
+      - textbox "Shape alleles":
+        - /placeholder: Type your hypothesis
+        - text: Rr
+      - generic: Color alleles
+      - textbox "Color alleles":
+        - /placeholder: Type your hypothesis
+        - text: Gg
+    - group "wrinkled green pea Other parent · wrinkled green":
+      - img "wrinkled green pea"
+      - text: Other parent · wrinkled green
+      - generic: Shape alleles
+      - textbox "Shape alleles":
+        - /placeholder: Type your hypothesis
+        - text: rr
+      - generic: Color alleles
+      - textbox "Color alleles":
+        - /placeholder: Type your hypothesis
+        - text: Gg
+    - complementary "Your prediction setup":
+      - generic "Trait shown in the setup":
+        - button "Shape"
+        - button "Color" [active] [pressed]
+      - paragraph:
+        - strong: "Your key:"
+        - text: G = green (dominant); g = yellow.
+      - paragraph: "Across the top: selected offspring’s contributions"
+      - table "color Punnett setup from your hypothesis. Selected offspring across the top; other parent down the side.":
+        - caption: color Punnett setup from your hypothesis. Selected offspring across the top; other parent down the side.
+        - rowgroup:
+          - row "One from each G g":
+            - columnheader "One from each"
+            - columnheader "G"
+            - columnheader "g"
+        - rowgroup:
+          - row "G Offspring pair left blank Offspring pair left blank":
+            - rowheader "G"
+            - cell "Offspring pair left blank"
+            - cell "Offspring pair left blank"
+          - row "g Offspring pair left blank Offspring pair left blank":
+            - rowheader "g"
+            - cell "Offspring pair left blank"
+            - cell "Offspring pair left blank"
+      - paragraph: "Down the side: other parent’s contributions"
+      - paragraph: Keep the middle blank for now. After you plant, watch what your letters predict.
+      - paragraph: Each parent can pass on one of its two copies.
+    - paragraph: All four allele pairs are entered. Plant to test your prediction.
+  - button "Plant these seeds"
+  - 'button "Next: explain the starting peas" [disabled]'
+  - status: Collect at least 100 offspring first (0 collected).
+  - status: Saved on this device
+  - button "Experiment history"
+  - button "Start a new investigation"
