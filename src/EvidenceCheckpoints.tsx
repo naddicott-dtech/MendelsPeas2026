@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { ContributionTrace } from "./ContributionTracePanel";
 import { Pea } from "./Garden";
 import { aggregateCounts } from "./genetics";
 import { Help, SelectField, TextAnswer } from "./Widgets";
 import {
   alleleFields,
+  alleleCount,
   coreComplete,
   coreSeeds,
   getExperiment,
@@ -351,6 +352,32 @@ export function DebriefPanel({
   };
   const last = d.attempts.at(-1),
     checked = debriefModelChecked(s);
+  // Only notation/copy-count blockers get a nudge, never a wrong biological guess.
+  const unfinished = alleleFields.filter((field) => {
+    const dominant = field.endsWith("Shape") ? p.shapeDominant : p.colorDominant;
+    const letter = field.endsWith("Shape")
+      ? dominant === "round" ? "R" : "W"
+      : dominant === "yellow" ? "Y" : "G";
+    return !!dominant && !!p[field].trim() && alleleCount(p[field], letter) === null;
+  });
+  const editSignature = JSON.stringify([p.shapeDominant, p.colorDominant, ...alleleFields.map(field => p[field])]);
+  const [nudgedEdit, setNudgedEdit] = useState("");
+  const needsNudge = unfinished.length > 0 && !d.complete;
+  const nudged = needsNudge && nudgedEdit === editSignature;
+  useEffect(() => {
+    setNudgedEdit("");
+    if (!needsNudge) return;
+    const timer = window.setTimeout(() => setNudgedEdit(editSignature), 8000);
+    return () => window.clearTimeout(timer);
+  }, [editSignature, needsNudge]);
+  const fieldName = (field: (typeof alleleFields)[number]) =>
+    `${field.startsWith("left") ? "Original round yellow starter" : "Original wrinkled green starter"} · ${field.endsWith("Shape") ? "shape" : "color"}`;
+  const goToField = (field: (typeof alleleFields)[number]) => {
+    setNudgedEdit(editSignature);
+    const input = document.getElementById("debrief-" + field);
+    input?.scrollIntoView({ block: "center", behavior: s.reduceMotion ? "instant" : "smooth" });
+    input?.focus({ preventScroll: true });
+  };
   const feedback = useRef<HTMLDivElement>(null);
   const previousAttempts = useRef(d.attempts.length);
   useEffect(() => {
@@ -465,7 +492,7 @@ export function DebriefPanel({
                       trait) as (typeof alleleFields)[number];
                     const problem = modelFieldProblem(experiment, field);
                     return (
-                      <div>
+                      <div class={unfinished.includes(field) ? `debrief-field-error${nudged ? " needs-attention" : ""}` : undefined}>
                         <label class="field" for={"debrief-" + field}>
                           <span>{trait} · two alleles</span>
                           <input
@@ -514,11 +541,17 @@ export function DebriefPanel({
               Check against my evidence
             </button>
             {!modelReady(p) && (
-              <p class="gate-hint">
-                Choose which shape and color you think are dominant, then type
-                two letters in each of the four boxes.
-              </p>
+              <div class={`gate-hint debrief-blockers${nudged ? " needs-attention" : ""}`} data-testid="debrief-blockers">
+                {unfinished.length ? <>
+                  <p><strong>Before you can check: {unfinished.length === 1 ? "one allele field needs an update" : `${unfinished.length} allele fields need an update`}.</strong></p>
+                  {unfinished.map(field => <div class="debrief-blocker-item">
+                    <span><strong>{fieldName(field)}</strong>: “{p[field]}”. {modelFieldProblem(experiment, field)?.message}</span>
+                    <button type="button" class="text-button" onClick={() => goToField(field)}>Go to {fieldName(field).toLowerCase()}</button>
+                  </div>)}
+                </> : <p>Choose which shape and color you think are dominant, then type two letters in each of the four boxes.</p>}
+              </div>
             )}
+            <span class="sr-only" role="status">{nudged ? "Check is waiting for an allele-field update. Use the Go to field links beside the Check button." : ""}</span>
           </div>
         </div>
       </details>

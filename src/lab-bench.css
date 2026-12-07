@@ -118,3 +118,15 @@ thead th { background: #edf2f8; color: #42566b; }
 .hypothesis-in-action h3 { font-family: inherit; font-size: 20px; }
 .hypothesis-in-action,.cross-origin { border-radius: 4px; }
 .family-steps [aria-current="step"] { background: #194cbd; color: white; }
+/* An idle nudge for overlooked notation errors, not biological correctness. */
+.debrief-field-error { border-left: 3px solid #a96617; padding-left: 9px; }
+.debrief-field-error > p { color: #774810; font-weight: 700; }
+.debrief-blockers { padding: 10px 12px; margin-top: 12px; border-left: 3px solid #a96617; }
+.debrief-blockers p { margin-bottom: 6px; }
+.debrief-blocker-item { margin: 8px 0; }
+.debrief-blocker-item span,.debrief-blocker-item button { display: block; }
+.debrief-blocker-item button { text-align: left; margin-top: 5px; }
+.debrief-field-error.needs-attention,.debrief-blockers.needs-attention { background: #fff3ce; outline: 2px solid #a96617; outline-offset: 3px; animation: notation-nudge 1.4s ease-in-out 2; }
+@keyframes notation-nudge { 50% { box-shadow: 0 0 0 6px #d8982938; } }
+.reduce-motion .needs-attention { animation: none; }
+@media (prefers-reduced-motion: reduce) { .needs-attention { animation: none !important; } }
