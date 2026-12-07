@@ -22,3 +22,5 @@ Existing189 tests and production build passed before the trial and after final f
 
 ## Deployment diagnosis
 Failed run47900749689 for e0845b73454260962c85d5ded039c1c754821e83 stopped at startup with no jobs/check runs/build logs. On retry of the unchanged commit, run47916138742 built and deployed successfully. No app/workflow fix was required for that failure; evidence is consistent with the earlier GitHub incident. Collection cap/next-step highlights became live on that retry. This study's UI changes are a separate subsequent publication.
+
+Published UI commit `a5ac50e` through [successful run47918501585](https://github.com/naddicott-dtech/MendelsPeas2026/actions/runs/47918501585). Hosted HTML referenced the new JS/CSS; SHA-256 comparisons matched both local production assets. The final feedback/focus fixes received root browser QA, not a second learner trial.
